@@ -2,7 +2,7 @@
 
 [Ruang kerja Telaah di GitHub Pages](https://sastrogandul.github.io/telaah-slr/)
 
-Prototipe v0.2.0 untuk menyusun protokol, memeriksa hasil pencarian, mengode artikel, serta menelusuri frekuensi kategori hingga ke rekaman asal. Seluruh artikel, penulis, dan keputusan dalam proyek simulasi bersifat fiktif.
+Prototipe v0.3.0 untuk menyusun protokol, memeriksa hasil pencarian, mengode artikel, serta menelusuri frekuensi kategori hingga ke rekaman asal. Seluruh artikel, penulis, dan keputusan dalam proyek simulasi bersifat fiktif.
 
 ## Mulai dari tema
 
@@ -13,7 +13,7 @@ Prototipe v0.2.0 untuk menyusun protokol, memeriksa hasil pencarian, mengode art
 
 ## Asal saran dan batas AI
 
-Pencocokan lokal menggunakan istilah kunci dan model k-NN dengan contoh tema berbahasa Indonesia dan Inggris. Panduan ditulis sebagai adaptasi awal untuk membantu penelaah memilih kerangka. Koleksi ini berfokus pada pendidikan dan belum melakukan pencarian jurnal secara langsung atau memeriksa peringkat jurnal. Bila tidak ada kerangka khusus yang cocok, periksa desain studi atau masukkan rujukan sendiri. Selalu periksa kecocokan dengan artikel asli.
+Pencocokan lokal menggunakan istilah kunci dan model k-NN dengan contoh tema berbahasa Indonesia dan Inggris. Panduan ditulis sebagai adaptasi awal untuk membantu penelaah memilih kerangka. Koleksi ini berfokus pada pendidikan dan tidak menambahkan kerangka baru secara otomatis dari hasil penelusuran atau menilai peringkat jurnal. Bila tidak ada kerangka khusus yang cocok, periksa desain studi atau masukkan rujukan sendiri. Selalu periksa kecocokan dengan artikel asli.
 
 Opsi **AI generatif** memakai WebLLM dan Qwen 2.5 1.5B di browser. Draf penjelasan memakai panduan dari kerangka terkait jika tersedia. Pengunduhan awal sekitar 1 GB memerlukan WebGPU, HTTPS atau localhost, memori yang memadai dan akses ke jsDelivr, GitHub dan Hugging Face. Tema dan aspek diproses di perangkat. Jika unduhan gagal, panduan dan klasifikasi tetap dapat dipakai. Tinjau draf AI secara kritis.
 
@@ -32,16 +32,26 @@ Opsi **AI generatif** memakai WebLLM dan Qwen 2.5 1.5B di browser. Draf penjelas
 1. Lengkapi pertanyaan dan kriteria di **Protokol review**.
 2. Buka **Strategi pencarian → Impor acuan**. Gunakan satu file berisi artikel acuan yang sudah diperiksa dan dideduplikasi. Impor ini menggantikan daftar acuan terpisah sebelumnya dan tidak menambah pustaka utama. Artikel yang ditandai sebagai acuan di pustaka ikut dihitung. Hindari memasukkan acuan yang sama dua kali.
 3. Lihat frekuensi kata kunci per lima tahun. Pisahkan istilah alternatif dengan tanda `|` dan konsep wajib dengan baris baru. Uji lokal mencocokkan frasa utuh setelah normalisasi pada judul, abstrak, atau kata kunci. Periksa acuan yang luput. Gunakan kumpulan validasi terpisah dari bahan penyusunan strategi.
-4. Sesuaikan draf dengan sintaks tiap platform. Jalankan pencarian secara terpisah dan ekspor hasilnya. Telaah belum terhubung langsung ke layanan database. Uji lokal tidak mengukur recall sebenarnya dan tidak meniru stemming, tesaurus, atau pemeringkatan tiap platform.
-5. Pilih **Impor artikel** untuk setiap sumber. Catat tanggal dan kueri aktual. Periksa jumlah hasil dan kandidat di **Irisan & duplikat**. Hindari mengimpor file yang sama dua kali.
+4. Sesuaikan draf di setiap tab database, lalu pilih **Simpan strategi**. Perubahan kelompok istilah membuat ulang semua draf. **Unduh semua kueri** memuat draf dan suntingan. Uji lokal tidak mengukur recall sebenarnya dan tidak meniru tesaurus atau pemeringkatan tiap platform.
+5. Gunakan **Strategi pencarian** untuk mencari dan mengunduh metadata. Verifikasi di sumber asli, lalu buka **Irisan & duplikat**. Pilih impor file, tempel tabel beserta header atau tambah artikel manual. Jangan mengimpor kembali rekaman yang sudah dimasukkan langsung.
 6. Susun **Klasifikasi** dengan dimensi, kategori, definisi dan referensi. Uji kerangka pada sampel sebelum coding penuh. Contoh dimensi yang dapat dipisahkan adalah model pembelajaran dan interaksi sosial.
 7. Buka judul di **Pustaka artikel**. Tentukan status, kategori, bukti dan lokasi atau alasan eksklusi. Simpan setiap keputusan. Jika mengubah definisi kategori, tinjau ulang coding yang sudah ada.
 8. Di **Analisis**, klik kategori atau sel tabulasi silang untuk memeriksa artikel penyusunnya. Ekspor CSV untuk analisis lanjutan dan JSON untuk menyimpan seluruh proyek aktif. Pulihkan JSON lewat **Proyek saya → Buka cadangan**.
 
+## Pencarian dan pemeriksaan metadata
+
+Kamus istilah awal berfokus pada pendidikan. Sesuaikan istilah untuk setiap tema, cek sinonim dan uji kembali dengan artikel acuan sebelum memakai draf. Catat tanggal, platform, filter dan batas penelusuran.
+
+- [OpenAlex](https://help.openalex.org/api/searching/) mendukung kueri Boolean. [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) menggunakan pencarian bibliografis dengan peringkat relevansi. Draf Crossref menggunakan istilah pertama setiap kelompok. Hasil kedua sumber dapat berbeda. Saat menekan tombol pencarian, browser mengirim kueri dan parameter halaman ke sumber yang dipilih. Akses mengikuti kuota publik.
+- Jalankan draf Scopus dan Web of Science di pencarian lanjutan masing-masing. Uji deskriptor ERIC. Google Scholar menggunakan kombinasi singkat dan perlu diperiksa manual. Tautan ERIC dan Scholar membawa kueri saat dibuka. Telaah tidak mengunduh massal dari platform ini.
+- Untuk pencarian langsung, pilih hingga 100 hasil per halaman dalam batas 10.000 hasil teratas. Klik **Unduh pilihan · CSV**, periksa pratinjau, lalu **Simpan CSV** atau salin tabel ke spreadsheet. Unduh pilihan sebelum mengganti halaman. Angka hasil dari API berbeda dari jumlah rekaman yang benar-benar dikumpulkan.
+- Data mencakup judul, penulis, tahun, DOI, URL, abstrak, jurnal, volume, nomor, halaman, nomor artikel, kata kunci, afiliasi, negara institusi, hubungan penulis dan afiliasi, ORCID, ISSN, penerbit atau organisasi, bahasa, jenis dokumen, tanggal terbit, ID sumber, database, tanggal pencarian, kueri, posisi hasil, asal rekaman dan catatan verifikasi. Ketersediaan bergantung pada sumber. Negara adalah negara afiliasi. Periksa data yang belum lengkap dan hubungan penulis dengan institusi melalui publikasi asli.
+- Periksa DOI dan URL sebelum membuka tautan dari impor pihak ketiga. CSV **Rekaman asli** memuat satu baris per rekaman. CSV **Pustaka dan coding** mengambil metadata dari rekaman pertama dan mencantumkan semua database yang tergabung.
+
 ## Data dan batasan
 
 - CSV atau TSV UTF-8 dengan judul pada kolom Title, Judul, Article Title atau TI. Kolom tambahan meliputi Authors, Year, DOI, Abstract, Keywords. Untuk RIS gunakan TY, TI atau T1, AU, PY, DO, AB, KW, dan ER. Periksa hasil impor karena variasi ekspor antarplatform.
-- Deduplikasi otomatis mensyaratkan DOI yang sesuai pola, judul ternormalisasi, dan tahun yang sama. Kesamaan judul atau DOI lainnya disajikan untuk pemeriksaan manual hingga 100 pasangan per tampilan. Belum ada pencocokan judul samar. Periksa variasi judul secara manual. Gabung manual mempertahankan coding artikel pertama. Cadangkan proyek sebelum menggabungkan.
+- Rekaman baru selalu masuk terpisah. Penggabungan versi lama tetap dipertahankan. Periksa hingga 100 kandidat per tampilan berdasarkan DOI yang sama, judul ternormalisasi yang sama, atau kemiripan judul. Pencocokan mirip mensyaratkan tahun sama, minimal tujuh kata, tiga kata awal sama dan sedikitnya 80% kata unik sama dibanding himpunan yang lebih besar. Variasi lain bisa terlewat. Pilih **Bandingkan manual** untuk memasangkan dua artikel. Keputusan **Berbeda** dapat diperiksa lagi lewat fitur ini. Penggabungan mempertahankan coding artikel pertama dan semua rekaman asal. Cadangkan proyek sebelum menggabungkan.
 - Rekaman sumber asli yang dimaksud adalah metadata yang dipetakan ketika diimpor. Simpan pula file ekspor asli di luar aplikasi. Irisan dihitung berdasarkan kombinasi sumber persis dari rekaman yang tersedia. Jumlah duplikat adalah banyaknya salinan tambahan yang digabung.
 - Unit hitung adalah artikel setelah penggabungan. Kandidat duplikat yang belum diputuskan masih dihitung terpisah. Publikasi yang berbeda dari studi yang sama belum dikelompokkan pada tingkat studi. Grafik tahunan menggunakan tahun rekaman pertama dan mengecualikan tahun kosong.
 - Frekuensi menghitung satu artikel sekali per kategori. Persentase memakai semua artikel inklusi. Coding multi-label memungkinkan total di atas 100%. Tabulasi silang menghitung artikel inklusi yang memiliki dua kode sekaligus.
