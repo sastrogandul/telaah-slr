@@ -1631,8 +1631,162 @@ pre {
 .frame details p {
   margin: 3px 0;
 }
+.discover,
+.hit,
+.comparison,
+.metadata,
+.record {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.discover small,
+.record small,
+.hit small {
+  display: block;
+  line-height: 1.65;
+}
+.discover textarea {
+  min-height: 80px;
+  font-family: inherit;
+  line-height: 1.6;
+}
+.discover h2 {
+  margin-top: 6px;
+}
+.dbtop,
+.platforms {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.platforms {
+  justify-content: start;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 17px;
+  gap: 4px;
+}
+.platforms button {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--grey);
+  padding: 10px 13px;
+  border-bottom: 3px solid transparent;
+}
+.platforms button[aria-pressed="true"] {
+  color: var(--main);
+  border-color: var(--main);
+  background: #eff8f3;
+  border-radius: 7px 7px 0 0;
+}
+.platforms button:hover {
+  background: #f5f8f6;
+}
+.addblock {
+  white-space: normal;
+  margin: 3px;
+}
+.dbactions,
+.resultToolbar {
+  margin: 14px 0;
+}
+.dbactions a,
+.refLinks a {
+  text-decoration: none;
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.refLinks {
+  margin: 8px 0;
+}
+.refLinks a {
+  color: var(--main);
+  font-size: 12px;
+  font-weight: 650;
+}
+.refLinks a:hover {
+  text-decoration: underline;
+}
+#found {
+  margin: 20px 0;
+  scroll-margin-top: 16px;
+}
+.hit {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding: 17px 0 6px;
+  margin-top: 10px;
+}
+.hit details {
+  border: 0;
+  padding: 6px 0;
+}
+.metadata {
+  display: grid;
+  grid-template-columns: minmax(85px, 27%) minmax(0, 1fr);
+  gap: 6px 12px;
+  font-size: 12px;
+}
+.metadata dd {
+  margin: 0;
+}
+.metadata dt {
+  font-weight: 650;
+  color: var(--grey);
+}
+dialog:has(.comparison) {
+  width: min(1020px, 96vw);
+}
+.comparison,
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+dialog:has(.comparison) .actions {
+  position: sticky;
+  bottom: 0;
+  background: white;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+#comparePair label,
+#comparePair select,
+.discover form,
+.discover label {
+  min-width: 0;
+  width: 100%;
+}
+@media (max-width: 700px) {
+  .comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .platforms button {
+    padding: 9px;
+  }
+  .discover .row {
+    gap: 9px;
+  }
+  .discover .primary,
+  .discover .outline {
+    padding: 9px 12px;
+  }
+  .metadata {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .metadata dt {
+    margin-top: 6px;
+  }
+}
 
 </style>
+    
+    
     
     
     
@@ -1755,12 +1909,15 @@ const Engine = (() => {
       .replace(/^(?:doi:\s*|https?:\/\/(?:dx\.)?doi\.org\/)/, "");
   const validDoi = (s) => /^10\.\d{4,9}\/\S+$/.test(s);
   function parseCSV(text, parser) {
-    const result = parser.parse(text.trim(), {
-      header: true,
-      skipEmptyLines: "greedy",
-      delimitersToGuess: [",", ";", "\t"],
-      transformHeader: normalize,
-    });
+    const result = parser.parse(
+      text.replace(/^\uFEFF/, "").replace(/[\r\n]+$/, ""),
+      {
+        header: true,
+        skipEmptyLines: "greedy",
+        delimitersToGuess: [",", ";", "\t"],
+        transformHeader: normalize,
+      },
+    );
     if (result.errors.length)
       throw Error(
         "Struktur CSV bermasalah. Periksa pembatas, tanda petik, dan jumlah kolom setiap baris.",
@@ -1775,7 +1932,60 @@ const Engine = (() => {
       doi: doi(r.doi || r.di),
       abstract: r.abstract || r.abstrak || r.ab || "",
       keywords:
-        r["author keywords"] || r.keywords || r.descriptors || r.de || "",
+        r["author keywords"] ||
+        r.keywords ||
+        r["kata kunci"] ||
+        r.descriptors ||
+        r.de ||
+        r.id ||
+        "",
+      journal:
+        r.journal ||
+        r["source title"] ||
+        r["publication title"] ||
+        r["journal title"] ||
+        r["nama jurnal"] ||
+        r.jurnal ||
+        r.so ||
+        "",
+      url: r.url || r.link || r.tautan || r["article url"] || r.ur || "",
+      volume: r.volume || r.vl || "",
+      issue: r.issue || r.is || r.edisi || r.nomor || "",
+      pages:
+        r.pages ||
+        r.halaman ||
+        [r["page start"] || r.bp, r["page end"] || r.ep]
+          .filter(Boolean)
+          .join("–"),
+      number: r["article number"] || r["art no"] || r.ar || "",
+      issn: r.issn || r.sn || "",
+      affiliation:
+        r.affiliations ||
+        r.affiliation ||
+        r.afiliasi ||
+        r.addresses ||
+        r.c1 ||
+        "",
+      byAuthor:
+        r["authors with affiliations"] || r["author affiliations"] || "",
+      country:
+        r["affiliation countries"] ||
+        r["affiliation country"] ||
+        r["negara afiliasi"] ||
+        r.country ||
+        "",
+      orcid: r.orcid || r["orcid ids"] || r.oi || "",
+      publisher: r.publisher || r.penerbit || r.pu || "",
+      type: r["document type"] || r["jenis dokumen"] || r.dt || "",
+      language: r.language || r["language of original document"] || r.la || "",
+      pubDate: r["publication date"] || r["tanggal terbit"] || r.pd || "",
+      recordId: r["record id"] || r.eid || r.ut || r["accession number"] || "",
+      source: r.database || r["sumber database"] || r.sumber || "",
+      date: r["search date"] || r["tanggal pencarian"] || "",
+      query: r["search query"] || r.kueri || "",
+      batch: r.batch || "",
+      rank: r.rank || "",
+      remarks: r["verification notes"] || r["catatan verifikasi"] || "",
     }));
   }
   function parseRIS(text) {
@@ -1800,6 +2010,18 @@ const Engine = (() => {
           doi: doi(f.DO),
           abstract: f.AB || f.N2 || "",
           keywords: f.KW || "",
+          journal: f.JO || f.JF || f.T2 || f.JA || "",
+          url: f.UR || f.L1 || "",
+          volume: f.VL || "",
+          issue: f.IS || "",
+          pages: [f.SP, f.EP].filter(Boolean).join("–"),
+          issn: f.SN || "",
+          affiliation: f.AD || "",
+          language: f.LA || "",
+          publisher: f.PB || "",
+          recordId: f.AN || f.ID || "",
+          type: block.split(/\r?\n/)[0].trim(),
+          pubDate: f.Y1 || f.DA || "",
         };
       });
   }
@@ -1819,12 +2041,12 @@ const Engine = (() => {
       ? JSON.stringify([r.doi, normalize(r.title), r.year])
       : "";
   }
-  function add(p, rows) {
+  function add(p, rows, automatic = true) {
     const index = new Map(p.items.map((i) => [exact(i.rows[0]), i]));
     let merged = 0;
     for (const r of rows) {
       const key = exact(r);
-      if (key && index.has(key)) {
+      if (automatic && key && index.has(key)) {
         index.get(key).rows.push(r);
         merged++;
         continue;
@@ -1844,31 +2066,52 @@ const Engine = (() => {
   function candidates(p) {
     const seen = new Set(p.separate),
       out = [];
-    const articles = p.items.map((a) => ({
-      a,
-      title: normalize(a.rows[0].title),
-      doi: a.rows[0].doi,
-    }));
-    for (const field of ["doi", "title"]) {
-      for (const [key, items] of group(articles, (i) => i[field])) {
+    function propose(x, y, why) {
+      if (x.id === y.id) return;
+      if (x.id > y.id) [x, y] = [y, x];
+      const id = x.id + "-" + y.id;
+      if (seen.has(id) || seen.has(y.id + "-" + x.id)) return;
+      seen.add(id);
+      out.push({ x, y, id, why });
+    }
+    const records = p.items.flatMap((a) =>
+      a.rows.map((r) => ({ a, r, title: normalize(r.title), doi: doi(r.doi) })),
+    );
+    for (const field of ["doi", "title", "prefix"]) {
+      const groups = group(records, (i) =>
+        field === "prefix"
+          ? i.r.year && i.title.split(" ").length >= 7
+            ? i.r.year + " " + i.title.split(" ").slice(0, 3).join(" ")
+            : ""
+          : i[field],
+      );
+      for (const [key, list] of groups) {
         if (!key || (field === "doi" && !validDoi(key))) continue;
-        for (let j = 1; j < items.length; j++)
+        for (let j = 1; j < list.length; j++)
           for (let k = 0; k < j; k++) {
-            const x = items[k].a,
-              y = items[j].a;
-            const id = x.id + "-" + y.id;
-            if (seen.has(id)) continue;
-            seen.add(id);
-            out.push({
-              x,
-              y,
-              id,
-              why:
-                field === "doi"
-                  ? "DOI sama, metadata berbeda"
-                  : "Judul identik setelah normalisasi",
-            });
-            if (out.length === 101) return out;
+            const a = list[k],
+              b = list[j];
+            if (a.a === b.a) continue;
+            if (field === "prefix") {
+              const x = new Set(a.title.split(" ")),
+                y = new Set(b.title.split(" "));
+              if (
+                [...x].filter((w) => y.has(w)).length /
+                  Math.max(x.size, y.size) <
+                0.8
+              )
+                continue;
+            }
+            propose(
+              a.a,
+              b.a,
+              field === "doi"
+                ? "DOI sama"
+                : field === "title"
+                  ? "Judul sama setelah normalisasi"
+                  : "Judul mirip dan tahun sama",
+            );
+            if (out.length >= 101) return out;
           }
       }
     }
@@ -2873,7 +3116,7 @@ function createFromDraft() {
   );
   task++;
   draft = null;
-  go("protocol");
+  go("query");
 }
 
 async function loadAssistant(report) {
@@ -3224,6 +3467,703 @@ if (typeof document !== "undefined") {
 
 </script>
 <script>
+// search.js
+"use strict";
+const SearchKit = (() => {
+  const eng = typeof module !== "undefined" ? require("./engine.js") : Engine;
+  const fields = {
+    title: "Title",
+    author: "Authors",
+    year: "Year",
+    doi: "DOI",
+    url: "URL",
+    abstract: "Abstract",
+    journal: "Journal",
+    volume: "Volume",
+    issue: "Issue",
+    pages: "Pages",
+    number: "Article Number",
+    keywords: "Keywords",
+    affiliation: "Affiliations",
+    country: "Affiliation Countries",
+    byAuthor: "Authors with affiliations",
+    orcid: "ORCID",
+    issn: "ISSN",
+    publisher: "Publisher",
+    language: "Language",
+    type: "Document Type",
+    pubDate: "Publication Date",
+    recordId: "Record ID",
+    source: "Database",
+    date: "Search Date",
+    query: "Search Query",
+    rank: "Rank",
+    batch: "Batch",
+    remarks: "Verification Notes",
+  };
+  const join = (arr, sep = "; ") => [...new Set(arr.filter(Boolean))].join(sep);
+  const clean = (s) =>
+    String(s ?? "")
+      .replace(/<[^>]*>/g, " ")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/\s+/g, " ")
+      .trim();
+  function doiLink(d) {
+    return eng.validDoi(d)
+      ? "https://doi.org/" + d.split("/").map(encodeURIComponent).join("/")
+      : "";
+  }
+  const toCSV = (r) =>
+    Object.fromEntries(
+      Object.entries(fields).map(([key, label]) => [
+        label,
+        (key === "url" ? r.url || doiLink(r.doi) : r[key]) ?? "",
+      ]),
+    );
+  function fromWork(w, db) {
+    const oa = db === "OpenAlex",
+      loc = w.primary_location || {},
+      src = loc.source || {},
+      b = w.biblio || {};
+    const authors = (oa ? w.authorships : w.author) || [];
+    const people = authors.map((a) => {
+      const name = oa
+        ? a.author?.display_name || a.raw_author_name
+        : a.name || [a.given, a.family].filter(Boolean).join(" ");
+      const orgs = oa ? a.institutions || [] : a.affiliation || [];
+      const aff = oa
+        ? join([
+            ...orgs.map((i) => i.display_name),
+            ...(a.raw_affiliation_strings || []),
+          ])
+        : join(orgs.map((i) => i.name));
+      const country = oa
+        ? join(orgs.map((i) => i.country_code))
+        : join(orgs.map((i) => i.country));
+      return {
+        name,
+        aff,
+        country,
+        id: oa ? a.author?.orcid || a.raw_orcid : a.ORCID,
+      };
+    });
+    const tokens = [];
+    if (oa)
+      for (const [word, positions] of Object.entries(
+        w.abstract_inverted_index || {},
+      ))
+        for (const i of positions) tokens.push([i, word]);
+    const date = w.published?.["date-parts"]?.[0] || [];
+    const doi = eng.doi(oa ? w.doi : w.DOI);
+    const r = {
+      source: db,
+      title: clean(oa ? w.title || w.display_name : w.title?.[0]),
+      author: people
+        .map((a) => a.name)
+        .filter(Boolean)
+        .join("; "),
+      year: oa ? w.publication_year : date[0],
+      doi,
+      url:
+        (oa ? loc.landing_page_url : w.resource?.primary?.URL) ||
+        doiLink(doi) ||
+        (oa ? w.id : w.URL),
+      abstract: clean(
+        oa
+          ? tokens
+              .sort((a, b) => a[0] - b[0])
+              .map((t) => t[1])
+              .join(" ")
+          : w.abstract,
+      ),
+      journal: oa ? src.display_name : w["container-title"]?.[0],
+      volume: oa ? b.volume : w.volume,
+      issue: oa ? b.issue : w.issue,
+      pages: oa ? join([b.first_page, b.last_page], "–") : w.page,
+      number: oa ? b.article_number : w["article-number"],
+      keywords: oa
+        ? join((w.keywords || []).map((k) => k.display_name))
+        : join(w.subject || []),
+      affiliation: join(people.map((a) => a.aff)),
+      country: join(people.map((a) => a.country)),
+      byAuthor: people
+        .filter((a) => a.aff || a.country || a.id)
+        .map((a) =>
+          [a.name, a.aff, a.country, a.id].filter(Boolean).join(" · "),
+        )
+        .join(" | "),
+      orcid: join(people.map((a) => a.id)),
+      issn: join((oa ? src.issn : w.ISSN) || []),
+      publisher: oa ? src.host_organization_name : w.publisher,
+      language: w.language,
+      type: w.type,
+      pubDate: oa
+        ? w.publication_date
+        : date.map((x) => String(x).padStart(2, "0")).join("-"),
+      recordId: oa ? w.id : w.DOI,
+      remarks: [
+        w.is_authors_truncated ? "Daftar penulis terpotong di sumber." : "",
+        w.is_retracted ? "Ditandai ditarik oleh sumber." : "",
+      ]
+        .filter(Boolean)
+        .join(" "),
+    };
+    return Object.fromEntries(
+      Object.entries(r).map(([k, v]) => [k, String(v ?? "")]),
+    );
+  }
+  const lexicon = [
+    [
+      /\b(ai|kecerdasan buatan|kecerdasan artifisial|artificial intelligence|chatgpt|llm|generative ai)\b/,
+      "artificial intelligence | generative AI | ChatGPT | large language model",
+    ],
+    [/\b(fisika|physics)\b/, "physics | fisika"],
+    [/\b(sains|science|ipa|ilmiah|scientific)\b/, "science | sains"],
+    [/\b(kimia|chemistry)\b/, "chemistry | kimia"],
+    [/\b(matematika|mathematics)\b/, "mathematics | matematika"],
+    [
+      /\b(inkuiri|inquiry)\b/,
+      "inquiry-based learning | inquiry learning | scientific inquiry",
+    ],
+    [
+      /\b(kreativitas|creativ\w*)\b/,
+      "creativity | creative thinking | kreativitas",
+    ],
+    [
+      /\b(kolabor\w*|collabor\w*)\b/,
+      "collaboration | collaborative learning | peer interaction",
+    ],
+    [
+      /\b(proyek|pjbl|project based)\b/,
+      "project-based learning | project based instruction | PjBL",
+    ],
+    [
+      /\b(problem based|berbasis masalah)\b/,
+      "problem-based learning | problem based instruction",
+    ],
+    [
+      /\b(pedagog\w*|pendidikan|pembelajaran|pengajaran|mengajar|educat\w*|teaching|instruction\w*|learning)\b/,
+      "pedagogy | teaching | instruction | learning | education",
+    ],
+  ];
+  const aspectWords = {
+    teaching: "inductive teaching | inductive learning",
+    bloom: "cognitive process | Bloom taxonomy",
+    icap: "cognitive engagement | ICAP",
+    aied: "artificial intelligence | intelligent tutoring system",
+    creativity: "scientific creativity | creative thinking",
+    inquiry: "inquiry-based learning | inquiry cycle",
+  };
+  function suggest(project) {
+    const theme = project.plan?.theme || project.name,
+      t = eng
+        .normalize(theme)
+        .replace(
+          /\b(machine|deep|transfer|reinforcement) learning\b/g,
+          "$1learning",
+        );
+    const blocks = lexicon.filter(([re]) => re.test(t)).map((x) => x[1]);
+    if (
+      /\b(pedagog\w*|metode pengajaran|strategi pembelajaran|pendekatan pembelajaran)\b/.test(
+        t,
+      )
+    ) {
+      const idx = blocks.findIndex((b) => b.startsWith("pedagogy"));
+      if (idx >= 0)
+        blocks[idx] =
+          "teaching methods | pedagogical approaches | instructional strategies | teaching approaches | pedagogy";
+    }
+    if (
+      /\b(ilmiah|scientific)\b/.test(t) &&
+      /\b(kreativitas|creativ\w*)\b/.test(t)
+    ) {
+      const idx = blocks.findIndex((b) => b.startsWith("science |"));
+      if (idx >= 0) blocks[idx] = "scientific | science | sains | ilmiah";
+    }
+    if (!blocks.length) blocks.push(theme.replace(/["|?]/g, " ").trim());
+    const more = eng.unique(
+      (project.plan?.aspects || [])
+        .map((a) => (a.key === "methods" ? "" : aspectWords[a.key] || a.name))
+        .filter(Boolean),
+    );
+    return { terms: blocks.join("\n"), more };
+  }
+  const platforms = [
+    "OpenAlex",
+    "Crossref",
+    "Scopus",
+    "Web of Science",
+    "ERIC",
+    "Google Scholar",
+  ];
+  function proposals(terms) {
+    const q = eng.query(terms),
+      words = eng.terms(terms).map((b) => b[0].replaceAll('"', ""));
+    return platforms.map((source, i) => ({
+      source,
+      query: !q
+        ? ""
+        : [
+            q,
+            words.join(" "),
+            `TITLE-ABS-KEY(${q})`,
+            `TS=(${q})`,
+            q,
+            words.map((w) => `"${w}"`).join(" "),
+          ][i],
+      note: [
+        "Pencarian Boolean. Periksa apakah istilah muncul dalam konteks yang sesuai. Negara mengikuti afiliasi yang dilaporkan, bukan kewarganegaraan.",
+        "Pencarian bibliografis berdasarkan relevansi. Draf memakai istilah pertama setiap baris. Ulangi untuk variasi lainnya. Abstrak dan afiliasi sering kosong.",
+        "Gunakan Advanced Search. Pilih ekspor CSV beserta abstrak, kata kunci, dan afiliasi bila tersedia.",
+        "Gunakan Advanced Search di Core Collection. Topic juga mencakup Keywords Plus. Ekspor rekaman lengkap dalam TSV atau RIS.",
+        "Uji di ERIC dan periksa tesaurus untuk istilah deskriptor. Catat filter yang diterapkan.",
+        "Gunakan pencarian singkat per kombinasi. Ganti istilah pertama untuk menguji sinonim lain. Catat batas hasil yang diperiksa. Entri artikel dilakukan manual.",
+      ][i],
+      site: [
+        "",
+        "",
+        "https://www.scopus.com/",
+        "https://www.webofscience.com/",
+        "https://eric.ed.gov/?q=" + encodeURIComponent(q),
+        "https://scholar.google.com/scholar?q=" +
+          encodeURIComponent(words.map((w) => `"${w}"`).join(" ")),
+      ][i],
+    }));
+  }
+  function request(db, q, page, size) {
+    const oa = db === "OpenAlex";
+    const url = new URL(
+      oa ? "https://api.openalex.org/works" : "https://api.crossref.org/works",
+    );
+    url.search = new URLSearchParams(
+      oa
+        ? { search: q, page, per_page: size }
+        : { "query.bibliographic": q, offset: (page - 1) * size, rows: size },
+    );
+    return url.href;
+  }
+  return {
+    fields,
+    doiLink,
+    toCSV,
+    fromWork,
+    suggest,
+    platforms,
+    proposals,
+    request,
+  };
+})();
+if (typeof module !== "undefined") module.exports = SearchKit;
+
+</script>
+<script>
+// retrieve.js
+"use strict";
+const SK = SearchKit;
+let selectedPlatform = 0,
+  requestController,
+  found,
+  activeProject,
+  currentDraft = "";
+function searchPanel() {
+  if (activeProject !== p) {
+    activeProject = p;
+    found = null;
+    currentDraft = p.terms || SK.suggest(p).terms;
+    perDatabase = { ...p.platformQueries };
+    selectedPlatform = 0;
+    requestController?.abort();
+  }
+  const suggested = SK.suggest(p);
+  return `<section class="panel pad form discover">
+ <div class="dbtop"><div><div class="eyebrow">KONSEP PENCARIAN</div><h2>${h(p.plan?.theme || p.name)}</h2></div>${button("lookup-reset", "Lihat saran", "sparkles")}</div>
+ <form id="query" class="form">
+ ${field("Kelompok istilah", "terms", currentDraft || p.terms || suggested.terms, 'required placeholder="physics | fisika&#10;teaching | instruction"', true)}
+ <small>Satu baris per konsep wajib (AND). Pisahkan sinonim dengan tanda | (OR). Sesuaikan saran dengan tema dan artikel acuan. ${!p.terms ? "Draf belum disimpan." : ""}</small>
+ ${suggested.more.length ? `<details><summary>Istilah dari aspek pilihan</summary><p>Uji satu per satu. Mewajibkan semua aspek dapat menghilangkan studi yang relevan.</p>${suggested.more.map((v, i) => button("lookup-add:" + i, h(v) + " +", "", "outline addblock")).join("")}</details>` : ""}
+ <div class="row wrap">${button("lookup-plan", "Unduh semua kueri", "download")}${submit("Simpan strategi")}</div></form>
+ </section>
+ ${panel(
+   "Kueri per database",
+   `<div class="pad discover">
+ <div class="platforms">${SK.platforms.map((name, i) => `<button type="button" aria-pressed="${i === selectedPlatform}" data-do="lookup-db:${i}">${name}</button>`).join("")}</div>
+ <div id="dbdraft"></div></div>`,
+ )}
+ <div id="found">${found ? resultPanel() : ""}</div>
+ ${panel("Verifikasi hasil", `<div class="pad"><p>Unduh CSV, periksa DOI atau situs penerbit, lalu lengkapi metadata yang kosong. Masukkan hasil melalui file atau formulir. Jika sudah dimasukkan langsung, hindari mengimpor salinan yang sama.</p><div class="row wrap">${button("template", "Templat CSV", "download")}${button("manual", "Tambah artikel", "plus")}${button("import", "Impor artikel", "upload")}${link("go:dupes", "Verifikasi duplikasi")}</div></div>`)}`;
+}
+function dbDraft() {
+  if (currentDraft !== $("[name=terms]").value) perDatabase = {};
+  currentDraft = $("[name=terms]").value;
+  const d = SK.proposals($("[name=terms]").value)[selectedPlatform],
+    direct = selectedPlatform < 2;
+  document
+    .querySelectorAll(".platforms button")
+    .forEach((b, i) =>
+      b.setAttribute("aria-pressed", String(i === selectedPlatform)),
+    );
+  $("#dbdraft").innerHTML = `<p>${h(d.note)}</p>
+ <label>Kueri ${d.source}<textarea id="boolean" aria-label="Kueri ${d.source}" rows="3">${h(perDatabase[d.source] ?? d.query)}</textarea></label>
+ <div class="row wrap dbactions">${button("lookup-copy", "Salin kueri", "copy")}${direct ? `<select aria-label="Hasil per halaman" id="perpage">${[10, 25, 50, 100].map((n) => `<option value="${n}">${n} hasil</option>`).join("")}</select>${button("lookup-run", "Cari di " + d.source, "search", "primary")}` : `<a class="primary" href="${h(d.site)}" target="_blank" rel="noopener noreferrer">Buka ${d.source} ${icon("external-link", 14)}</a>`}</div>
+ <small>${direct ? "Saat mencari, hanya kueri dan parameter halaman yang dikirim ke " + d.source + ". Kuota publik berlaku." : "Jalankan kueri di platform terkait. Catat kueri serta tanggal aktual saat mengimpor."} Simpan strategi untuk menyimpan suntingan per database. Mengubah kelompok istilah akan membuat ulang semua kueri.</small>`;
+  refreshExternal();
+}
+function verifiedLink(url, label) {
+  if (!/^https?:[/][/]/i.test(url || "")) return "";
+  try {
+    const u = new URL(url);
+    if (u.username || u.password) return "";
+    return `<a target="_blank" rel="noopener noreferrer" href="${h(u.href)}">${h(label)} ${icon("external-link", 13)}</a>`;
+  } catch {
+    return "";
+  }
+}
+function refLinks(r) {
+  const d = SK.doiLink(r.doi);
+  return `<div class="row wrap refLinks">${verifiedLink(d, r.doi)}${r.url && r.url !== d ? verifiedLink(r.url, "Buka artikel") : ""}${verifiedLink(r.recordId, "Rekaman database")}</div>`;
+}
+const labels3 = {
+  journal: "Jurnal / sumber terbit",
+  volume: "Volume",
+  issue: "Nomor / edisi",
+  pages: "Halaman",
+  number: "Nomor artikel",
+  affiliation: "Afiliasi",
+  country: "Negara afiliasi",
+  byAuthor: "Afiliasi per penulis",
+  orcid: "ORCID",
+  keywords: "Kata kunci",
+  issn: "ISSN",
+  publisher: "Penerbit / organisasi",
+  language: "Bahasa",
+  type: "Jenis dokumen",
+  pubDate: "Tanggal terbit",
+  recordId: "ID rekaman",
+  remarks: "Catatan verifikasi",
+};
+function showRecord(r) {
+  return `<div class="record"><strong>${h(r.title || "Judul belum tersedia")}</strong><small>${h([r.author, r.year, r.doi].filter(Boolean).join(" · "))}</small>
+ ${refLinks(r)}<dl class="metadata">${Object.entries({
+   ...labels3,
+   source: "Database",
+   date: "Tanggal pencarian",
+   query: "Kueri",
+   batch: "Asal rekaman",
+   rank: "Urutan hasil",
+ })
+   .map(([k, v]) => (r[k] ? `<dt>${v}</dt><dd>${h(r[k])}</dd>` : ""))
+   .join(
+     "",
+   )}</dl>${r.abstract ? `<details><summary>Abstrak</summary><p>${h(r.abstract)}</p></details>` : `<small>Abstrak belum tersedia.</small>`}</div>`;
+}
+function resultPanel() {
+  const { source, page, size, rows, total, query, date } = found;
+  return panel(
+    `Hasil ${h(source)}`,
+    `<div class="pad discover"><small>${h(query)} · ${h(date)}</small>
+ <p>${num(total)} hasil dilaporkan sumber. Halaman ${page} menampilkan ${rows.length} rekaman. ${rows.filter((r) => r.abstract).length} memiliki abstrak dan ${rows.filter((r) => r.affiliation).length} memiliki afiliasi.</p>
+ ${
+   rows.length
+     ? `<div class="row wrap resultToolbar"><label class="check"><input type="checkbox" id="allHits" checked> Semua di halaman ini</label>${button("lookup-csv", "Unduh pilihan · CSV", "download", "primary")}${button("lookup-import", "Masukkan ke verifikasi", "plus")}</div>
+ ${p.demo ? '<p class="notice">Proyek simulasi berisi artikel fiktif. Gunakan proyek baru untuk riset.</p>' : ""}<small>Periksa data pada sumber asli. Kolom kosong berarti data belum tersedia. Negara merujuk pada institusi, bukan kewarganegaraan.</small>
+ ${rows.map((r, i) => `<div class="hit"><label class="check"><input type="checkbox" class="markHit" value="${i}" aria-label="Pilih hasil ${r.rank}" checked></label><div><b>${r.rank}. ${h(r.title || "Judul belum tersedia")}</b><small>${h([r.author, r.year, r.journal].filter(Boolean).join(" · "))}</small>${refLinks(r)}<details><summary>Metadata dan abstrak</summary>${showRecord(r)}</details></div></div>`).join("")}`
+     : empty("Tak ada hasil. Coba kurangi satu konsep wajib.")
+ }
+ <div class="row wrap">${page > 1 ? button("lookup-prev", "Sebelumnya", "chevron-left") : ""}${page * size < Math.min(total, 10000) && rows.length ? button("lookup-next", "Berikutnya", "chevron-right") : ""}</div>
+ <small>Unduh pilihan halaman aktif sebelum berpindah halaman. Penelusuran dibatasi hingga 10.000 hasil teratas. Persempit kueri bila perlu.</small></div>`,
+    pill("Halaman " + page, "green"),
+  );
+}
+function currentBoolean() {
+  return ($("#boolean").value ?? $("#boolean").textContent).trim();
+}
+function today() {
+  const d = new Date();
+  return new Date(d.getTime() - d.getTimezoneOffset() * 60000)
+    .toISOString()
+    .slice(0, 10);
+}
+async function runSearch(page, source, query, size) {
+  if (!query) return notify("Masukkan kueri dahulu.");
+  if (query.length > 1500)
+    return notify("Persingkat kueri hingga 1.500 karakter atau kurang.");
+  const host = $("#found"),
+    project = p;
+  requestController?.abort();
+  const control = (requestController = new AbortController());
+  const timer = setTimeout(() => control.abort(), 30000);
+  found = null;
+  host.innerHTML = `<p class="notice" role="status">Mencari di ${h(source)}… ${button("lookup-cancel", "Batalkan", "", "link")}</p>`;
+  host.scrollIntoView({ block: "nearest" });
+  try {
+    const res = await fetch(SK.request(source, query, page, size), {
+      signal: control.signal,
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+    });
+    if (!res.ok) throw Error(String(res.status));
+    const data = await res.json();
+    if (requestController !== control || project !== p || !host.isConnected)
+      return;
+    const works = source === "OpenAlex" ? data.results : data.message.items,
+      total =
+        source === "OpenAlex" ? data.meta.count : data.message["total-results"];
+    const date = today();
+    const rows = works.map((w, i) => ({
+      ...SK.fromWork(w, source),
+      query,
+      date,
+      rank: String((page - 1) * size + i + 1),
+      batch: `${source} · hal. ${page} · ${size} per halaman`,
+    }));
+    found = { source, query, size, rows, date, total, page };
+    save(
+      `${source} · ${query} · ${num(total)} hasil dilaporkan · halaman ${page} · ${rows.length} rekaman ditampilkan.`,
+    );
+    host.innerHTML = resultPanel();
+    host.scrollIntoView({ block: "start", behavior: "smooth" });
+  } catch (err) {
+    if (requestController !== control || !host.isConnected) return;
+    const info = ["401", "403", "429"].includes(err.message)
+      ? "Kuota atau akses dibatasi. Coba lagi nanti atau gunakan sumber lain."
+      : err.message === "400"
+        ? "Periksa kembali sintaks kueri."
+        : "Periksa koneksi atau coba lagi nanti.";
+    host.innerHTML = `<div class="notice" role="alert">${h(source)} belum dapat diakses. ${info} Kamu tetap bisa mengimpor hasil dari file.</div>`;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function searchAction(s) {
+  const [act, index] = s.split(":"),
+    t = $("[name=terms]");
+  switch (act) {
+    case "lookup-tsv": {
+      const tsv = $("#tsv");
+      tsv.focus();
+      tsv.select();
+      navigator.clipboard?.writeText(tsv.value).then(
+        () =>
+          ($("#error").textContent =
+            "Tersalin. Tempelkan pada sel pertama spreadsheet."),
+        () => ($("#error").textContent = "Salin teks terpilih secara manual."),
+      );
+      break;
+    }
+    case "lookup-db":
+      selectedPlatform = +index;
+      dbDraft();
+      break;
+    case "lookup-run":
+      runSearch(
+        1,
+        SK.platforms[selectedPlatform],
+        currentBoolean(),
+        +$("#perpage").value,
+      );
+      break;
+    case "lookup-cancel":
+      requestController.abort();
+      requestController = null;
+      $("#found").innerHTML = "";
+      break;
+    case "lookup-next":
+    case "lookup-prev":
+      runSearch(
+        found.page + (act === "lookup-next" ? 1 : -1),
+        found.source,
+        found.query,
+        found.size,
+      );
+      break;
+    case "lookup-copy":
+      navigator.clipboard?.writeText(currentBoolean()).then(
+        () => notify("Kueri disalin."),
+        () => notify("Salin kueri secara manual."),
+      );
+      break;
+    case "lookup-plan":
+      if (!E.query(t.value)) return notify("Masukkan istilah terlebih dahulu.");
+      csv(
+        "strategi",
+        SK.proposals(t.value).map((d) => ({
+          Database: d.source,
+          "Draf kueri": d.query,
+          "Kueri aktif": perDatabase[d.source] ?? d.query,
+          Petunjuk: d.note,
+        })),
+      );
+      break;
+    case "lookup-reset":
+      modal(
+        "Saran awal",
+        `<pre>${h(SK.suggest(p).terms)}</pre><p>Periksa apakah semua konsep utama sudah terwakili. Saran kamus terbatas. Jika tema tidak dikenali, pecah teksnya menjadi konsep sendiri.</p>${button("lookup-apply", "Ganti draf istilah", "", "primary")}`,
+      );
+      break;
+    case "lookup-apply":
+      dlg.close();
+      t.value = SK.suggest(p).terms;
+      preview();
+      break;
+    case "lookup-add": {
+      const word = SK.suggest(p).more[+index];
+      if (!t.value.split("\n").includes(word))
+        t.value = (t.value.trim() + "\n" + word).trim();
+      preview();
+      break;
+    }
+    case "lookup-csv":
+    case "lookup-import": {
+      const rows = Array.from(
+        document.querySelectorAll(".markHit:checked"),
+        (b) => found.rows[+b.value],
+      );
+      if (!rows.length) return notify("Pilih sedikitnya satu hasil.");
+      if (act === "lookup-csv") {
+        previewCSV(`${found.source}-${found.date}-hal-${found.page}`, rows);
+        break;
+      }
+      if (rows.some((r) => !r.title))
+        return notify("Keluarkan rekaman tanpa judul atau lengkapi lewat CSV.");
+      if (
+        rows.some((r) =>
+          raw().some(
+            (a) =>
+              a.source === r.source && a.recordId && a.recordId === r.recordId,
+          ),
+        )
+      ) {
+        context = rows;
+        modal(
+          "Rekaman sudah ada",
+          `<p>Sebagian pilihan sudah tercatat dengan ID dan database yang sama. Menambahkan kembali dapat mengubah hitungan rekaman.</p>${button("lookup-repeat", "Tetap masukkan " + rows.length + " rekaman", "", "primary")}`,
+        );
+        break;
+      }
+      addResults(rows);
+      break;
+    }
+    case "lookup-repeat":
+      addResults(context);
+      break;
+  }
+}
+function addResults(rows) {
+  E.add(p, rows, false);
+  save(
+    `${rows.length} rekaman ${rows[0].source} masuk untuk verifikasi · ${rows[0].query}`,
+  );
+  found = null;
+  go("dupes");
+  if (local)
+    notify(`${rows.length} rekaman ditambahkan tanpa penggabungan otomatis.`);
+}
+document.addEventListener("change", (e) => {
+  if (e.target.id === "allHits")
+    document
+      .querySelectorAll(".markHit")
+      .forEach((b) => (b.checked = e.target.checked));
+  if (e.target.matches(".markHit")) {
+    const n = document.querySelectorAll(".markHit:checked").length;
+    $("#allHits").checked = n === found.rows.length;
+    $("#allHits").indeterminate = n > 0 && n < found.rows.length;
+  }
+});
+function choosePair() {
+  if (p.items.length < 2) return notify("Masukkan sedikitnya dua artikel.");
+  const byId = p.items
+    .map(
+      (a) =>
+        `<option value="${a.id}">#${a.id} · ${h(a.rows[0].title)} · ${h(E.sources(a).join(", "))}</option>`,
+    )
+    .join("");
+  modal(
+    "Bandingkan manual",
+    `<p>Pilih dua rekaman apa pun, termasuk judul yang ditulis berbeda.</p><label>Artikel pertama<select name="first" required><option value="">Pilih artikel</option>${byId}</select></label><label>Artikel kedua<select name="second" required><option value="">Pilih artikel</option>${byId}</select></label>`,
+    "comparePair",
+    "Bandingkan",
+  );
+}
+function reviewInputs() {
+  return panel(
+    "Masukkan hasil verifikasi",
+    `<div class="pad"><p>Isi data per artikel atau unggah CSV, TSV, atau RIS. Setiap rekaman baru tetap terpisah sampai kamu memutuskan untuk menggabungkannya.</p>
+ <div class="row wrap">${button("manual", "Tambah artikel", "plus", "primary")}${button("import", "Impor artikel", "upload")}${button("template", "Templat CSV", "download")}${button("compare", "Bandingkan manual", "copy")}</div></div>`,
+  );
+}
+function manualInput() {
+  return (
+    sourceField() +
+    field("Judul", "title", "", "required") +
+    field("Penulis", "author") +
+    `<div class="metaGrid">${field("Tahun", "year", "", 'pattern="[0-9]{4}"')}${field("DOI", "doi")}</div>` +
+    field("Tautan artikel", "url", "", 'type="url" placeholder="https://…"') +
+    field("Abstrak", "abstract", "", "", true) +
+    Object.entries(labels3)
+      .map(([k, v]) => field(v, k, "", "", ["byAuthor", "remarks"].includes(k)))
+      .join("") +
+    field("Tanggal pencarian", "date", "", 'type="date"') +
+    field("Kueri aktual", "query", "", "", true)
+  );
+}
+
+function previewCSV(file, rows) {
+  const data = rows.map(SK.toCSV);
+  const content = Papa.unparse(data, { escapeFormulae: true });
+  const parsed = E.parseCSV(content, Papa);
+  if (parsed.length !== rows.length)
+    return notify("Jumlah rekaman tidak cocok. Periksa isi data.");
+  const href = URL.createObjectURL(
+    new Blob(["\uFEFF" + content], { type: "text/csv;charset=utf-8" }),
+  );
+  modal(
+    "Pratinjau unduhan",
+    `<p>${h(found.source)} · ${data.length} rekaman · ${Object.keys(data[0]).length} kolom</p>
+ <div class="scroll"><table><thead><tr>${Object.keys(data[0])
+   .map((c) => `<th>${h(c)}</th>`)
+   .join("")}</tr></thead><tbody>${data
+   .slice(0, 3)
+   .map(
+     (row) =>
+       `<tr>${Object.values(row)
+         .map(
+           (v) =>
+             `<td style="min-width:120px;vertical-align:top">${h(String(v).slice(0, 90))}${String(v).length > 90 ? "…" : ""}</td>`,
+         )
+         .join("")}</tr>`,
+   )
+   .join("")}</tbody></table></div>
+ <p>Pratinjau menampilkan hingga tiga baris. Unduhan menyertakan seluruh teks yang tersedia untuk semua pilihan. Lengkapi data yang kosong sebelum mengimpor ulang.</p>
+ <div class="row wrap dbactions"><a class="primary" href="${href}" download="telaah-${h(file)}.csv">${icon("download", 16)} Simpan CSV</a>${button("lookup-tsv", "Salin untuk spreadsheet", "copy")}</div>
+ <label>Teks tabulasi untuk disalin<textarea readonly id="tsv">${h(Papa.unparse(data, { delimiter: "\t", escapeFormulae: true }))}</textarea></label>`,
+  );
+  dlg.addEventListener("close", () => URL.revokeObjectURL(href), {
+    once: true,
+  });
+}
+let perDatabase = {};
+function refreshExternal() {
+  const a = $("#dbdraft a");
+  if (a && selectedPlatform >= 4) {
+    const u = new URL(a.href);
+    u.searchParams.set("q", currentBoolean());
+    a.href = u.href;
+  }
+}
+document.addEventListener("input", (e) => {
+  if (e.target.id === "boolean") {
+    perDatabase[SK.platforms[selectedPlatform]] = currentBoolean();
+    refreshExternal();
+  }
+});
+
+</script>
+<script>
 // app.js
 "use strict";
 const E = Engine,
@@ -3348,7 +4288,7 @@ function render() {
   <button class="project" data-do="projects">${icon("folder-open", 18)}<span>${p.demo ? "Proyek simulasi" : h(p.name)}</span>${icon("chevrons-up-down", 16)}</button>
   <nav><small>RUANG KERJA</small>${nav("home")}${nav("protocol")}${nav("query")}
   <small>LITERATUR</small>${nav("library")}${nav("dupes")}${nav("codes")}${nav("analysis")}</nav>
-  <footer>${nav("log")}${button("help", "Panduan", "circle-help", "")}<div class="version">Telaah &nbsp; / &nbsp; v0.2.0</div></footer>`;
+  <footer>${nav("log")}${button("help", "Panduan", "circle-help", "")}<div class="version">Telaah &nbsp; / &nbsp; v0.3.0</div></footer>`;
   $("#top").innerHTML =
     `<div class="row">${button("menu", "Menu", "menu", "mobile")}${button("projects", "Proyek saya", "folder-open", "trail")}${icon("chevron-right", 14)}<strong>${menu[view][1]}</strong></div><div class="row"><span class="local ${local ? "" : "warn"}">${icon("hard-drive", 16)}${local ? "Tersimpan lokal" : "Belum tersimpan"}</span>${button("export", "Ekspor", "download")}</div>`;
   $("main").innerHTML = {
@@ -3375,7 +4315,7 @@ function home() {
   const total = raw().length,
     n = p.items.length;
   return `<div class="heading banner"><div><div class="eyebrow">SYSTEMATIC LITERATURE REVIEW ${p.demo ? pill("Data simulasi", "gold") : ""}</div><h1>${h(p.name)}</h1></div>${button("import", "Impor artikel", "plus", "primary")}</div>
- <div class="stats">${metric("Rekaman awal", total, "database", "mint", "go:dupes")}${metric("Duplikat", total - n, "copy", "apricot", "duplicates")}${metric("Artikel unik", n, "book-open", "blue", "go:library")}${metric("Artikel inklusi", articles().length, "circle-check", "leaf", "included")}</div>
+ <div class="stats">${metric("Rekaman awal", total, "database", "mint", "go:dupes")}${metric("Duplikat", total - n, "copy", "apricot", "duplicates")}${metric("Artikel tersimpan", n, "book-open", "blue", "go:library")}${metric("Artikel inklusi", articles().length, "circle-check", "leaf", "included")}</div>
  ${!n ? panel("Mulai review", `<div class="pad"><p>Tentukan pertanyaan penelitian, susun strategi pencarian, lalu impor hasil dari tiap database secara terpisah.</p><div class="row wrap">${link("go:protocol", "Tulis protokol")}${link("go:query", "Susun strategi")}${link("go:codes", "Buat kategori")}</div></div>`) : ""}
  <div class="charts">${yearChart()}${sourcesChart()}</div>
  ${panel("Artikel terbaru", table(p.items.slice(-5).reverse()), link("go:library", "Lihat semua"))}`;
@@ -3441,7 +4381,7 @@ function table(items) {
     .map((a) => {
       const r = a.rows[0],
         s = E.sources(a);
-      return `<tr data-do="article:${a.id}"><td><button class="title">${h(r.title)}</button><div class="by">${h(r.author || "Penulis belum tercatat")}</div></td><td>${h(r.year || "—")}</td><td>${h(s[0])} ${s.length > 1 ? pill("+" + (s.length - 1)) : ""}</td><td>${statusTag(a.status)}</td><td>${icon("chevron-right", 16)}</td></tr>`;
+      return `<tr data-do="article:${a.id}"><td><button class="title">${h(r.title)}</button><div class="by">${h(r.author || "Penulis belum tercatat")}</div><small>#${a.id} · ${h(r.journal || r.doi || r.source)}</small></td><td>${h(r.year || "—")}</td><td>${h(s[0])} ${s.length > 1 ? pill("+" + (s.length - 1)) : ""}</td><td>${statusTag(a.status)}</td><td>${icon("chevron-right", 16)}</td></tr>`;
     })
     .join("")}</tbody></table></div>`;
 }
@@ -3464,7 +4404,17 @@ function refreshLibrary() {
         (!subset || subset.test(a)) &&
         (filter === "" || a.status === Number(filter)) &&
         a.rows.some((r) =>
-          [r.title, r.author, r.doi, r.source]
+          [
+            r.title,
+            r.author,
+            r.doi,
+            r.source,
+            r.journal,
+            r.affiliation,
+            r.country,
+            r.keywords,
+            "#" + a.id,
+          ]
             .join(" ")
             .toLowerCase()
             .includes(search.toLowerCase()),
@@ -3484,7 +4434,8 @@ function protocol() {
   return (
     heading(
       "Protokol review",
-      "Tuliskan apa yang ingin diketahui dan batas studi yang dapat menjawabnya.",
+      "Tuliskan pertanyaan dan batas studi. Simpan protokol sebelum melanjutkan.",
+      button("go:query", "Strategi pencarian", "search", "primary"),
     ) +
     frameworkRecord(p) +
     `<form id="protocol" class="panel pad form">${field("Nama proyek", "name", p.name, 'required maxlength="240"')}${field("Pertanyaan penelitian", "question", p.question, "required", true)}${field("Kriteria inklusi dan eksklusi", "criteria", p.criteria, "required", true)}${submit("Simpan protokol")}</form>`
@@ -3541,10 +4492,11 @@ function query() {
   return (
     heading(
       "Strategi pencarian",
-      "Susun kosakata dari artikel acuan. Gunakan satu baris per konsep dan pisahkan alternatif dengan tanda |.",
+      "Uji istilah pada artikel acuan, sesuaikan kueri, lalu periksa hasil dari tiap sumber.",
+      button("go:dupes", "Verifikasi duplikasi", "layers"),
     ) +
-    `<form class="panel pad form" id="query">${field("Kelompok istilah", "terms", p.terms, 'placeholder="physics | mechanics&#10;learning | teaching" required', true)}<strong>Draf Boolean</strong><pre id="boolean"></pre><div class="row wrap">${button("copy", "Salin kueri", "copy")}${submit("Simpan strategi")}</div></form>
- ${panel("Uji lokal pada artikel acuan", `<div class="pad"><p>Impor acuan terpisah atau tandai artikel di pustaka. Uji ini hanya mencocokkan frasa pada judul, abstrak, dan kata kunci yang tersimpan. Periksa kembali sintaks dan hasil pada tiap database.</p><div id="validation"></div></div>`, link("go:library", "Pilih acuan"))}${keywords()}`
+    searchPanel() +
+    `${panel("Uji lokal pada artikel acuan", `<div class="pad"><p>Impor acuan terpisah atau tandai artikel di pustaka. Uji ini hanya mencocokkan frasa pada judul, abstrak, dan kata kunci yang tersimpan. Periksa kembali sintaks dan hasil pada tiap database.</p><div id="validation"></div></div>`, link("go:library", "Pilih acuan"))}${keywords()}`
   );
 }
 function preview() {
@@ -3552,7 +4504,7 @@ function preview() {
     blocks = E.terms(s),
     seed = refs(),
     lost = seed.filter((a) => !E.matches(a, blocks));
-  $("#boolean").textContent = E.query(s) || "Masukkan istilah untuk mulai.";
+  dbDraft();
   $("#validation").innerHTML =
     `<strong>${seed.length - lost.length} dari ${seed.length} acuan cocok</strong>` +
     (lost.length
@@ -3569,24 +4521,19 @@ function dupes() {
     heading(
       "Irisan & duplikat",
       `${num(count)} rekaman awal − ${num(count - p.items.length)} salinan = ${num(p.items.length)} artikel setelah penggabungan.`,
-      button("import", "Impor artikel", "plus", "primary"),
+      button("raw", "Unduh rekaman", "download"),
     ) +
-    panel(
-      "Irisan sumber",
-      `<div class="pad"><p>Setiap baris menunjukkan kombinasi sumber yang tepat. Pilih baris untuk melihat semua artikel di dalamnya.</p>
- ${sets.map(([key, group]) => button("set:" + key, `<span>${h(JSON.parse(key).join(" ∩ "))}</span><b>${group.length} ${icon("chevron-right", 14)}</b>`, "", "line")).join("") || empty("Belum ada rekaman.")}</div>`,
-      link("duplicates", "Cek gabungan"),
-    ) +
+    reviewInputs() +
     panel(
       "Perlu verifikasi",
-      `<div class="pad"><p>DOI, judul yang dinormalisasi, dan tahun harus sama agar rekaman digabung otomatis. Periksa pasangan dengan judul atau DOI sama di bawah ini. Dua publikasi dari studi yang sama bisa berbeda.</p>${
+      `<div class="pad"><p>Cocokkan DOI, judul, penulis, tahun, jurnal dan halaman. Kandidat mencakup DOI sama, judul sama setelah normalisasi, atau sebagian judul mirip pada tahun yang sama. Publikasi berbeda bisa berasal dari studi yang sama.</p>${
         pairs.length
           ? pairs
               .slice(0, 100)
               .map(({ x, y, id, why }) =>
                 button(
                   "pair:" + id,
-                  `<span>#${x.id} dan #${y.id} · ${h(x.rows[0].title)}<small>${why}</small></span>${icon("chevron-right")}`,
+                  `<span>#${x.id} dan #${y.id} · ${h(x.rows[0].title)}<small>${why} · ${h(E.sources(x).join(", "))} ↔ ${h(E.sources(y).join(", "))}</small></span>${icon("chevron-right")}`,
                   "",
                   "line",
                 ),
@@ -3597,6 +4544,12 @@ function dupes() {
               : "")
           : empty("Tidak ada pasangan yang menunggu verifikasi.")
       }</div>`,
+    ) +
+    panel(
+      "Irisan sumber",
+      `<div class="pad"><p>Setiap baris menunjukkan kombinasi sumber yang tepat. Pilih baris untuk melihat semua artikel di dalamnya.</p>
+ ${sets.map(([key, group]) => button("set:" + key, `<span>${h(JSON.parse(key).join(" ∩ "))}</span><b>${group.length} ${icon("chevron-right", 14)}</b>`, "", "line")).join("") || empty("Belum ada rekaman.")}</div>`,
+      link("duplicates", "Cek gabungan"),
     ) +
     panel(
       "Rekaman asli",
@@ -3610,7 +4563,7 @@ function codes() {
     heading(
       "Klasifikasi",
       "Pisahkan dimensi yang berbeda. Satu artikel bisa memiliki beberapa kategori dalam satu atau beberapa dimensi.",
-      button("cat", "Tambah kategori", "plus", "primary"),
+      `<div class="row wrap">${button("cat", "Tambah kategori", "plus")}${button("go:query", "Susun kueri", "search", "primary")}</div>`,
     ) +
     (dimensions()
       .map((dim) =>
@@ -3703,19 +4656,14 @@ function modal(title, body, form = "", txt = "Simpan") {
   dlg.scrollTop = 0;
 }
 function details(a) {
-  return a.rows
-    .map(
-      (r) =>
-        `<div class="record"><strong>${h(r.title)}</strong><small>${h([r.author, r.year, r.doi].filter(Boolean).join(" · "))}</small><small>${h(r.source)} · ${h(r.batch)}</small></div>`,
-    )
-    .join("");
+  return a.rows.map(showRecord).join("");
 }
 function article(a) {
   context = a;
   const r = a.rows[0];
   modal(
     "Tinjau artikel",
-    `<div><h3>${h(r.title)}</h3><p>${h([r.author, r.year, r.doi].filter(Boolean).join(" · "))}</p>${r.abstract ? `<details><summary>Abstrak</summary><p>${h(r.abstract)}</p></details>` : ""}<details><summary>Rekaman sumber (${a.rows.length})</summary>${details(a)}</details></div>
+    `<div><h3>${h(r.title)}</h3><p>${h([r.author, r.year, r.doi].filter(Boolean).join(" · "))}</p>${refLinks(r)}<small>${h([r.journal, r.volume, r.issue, r.pages].filter(Boolean).join(" · "))}</small>${r.abstract ? `<details><summary>Abstrak</summary><p>${h(r.abstract)}</p></details>` : ""}<details><summary>Rekaman sumber (${a.rows.length})</summary>${details(a)}</details></div>
  <label class="check"><input type="checkbox" name="seed" ${a.seed ? "checked" : ""}> Artikel acuan untuk uji pencarian</label>
  <label>Keputusan<select name="status">${opts(names, a.status)}</select></label>
  <div id="coding" ${a.status === 1 ? "" : "hidden"}>${
@@ -3742,26 +4690,26 @@ function pair(id) {
   context = { a, b, id };
   modal(
     "Periksa dua artikel",
-    `<p>Pastikan keduanya merupakan publikasi yang sama. Jika digabung, keputusan dan kategori artikel pertama dipertahankan. Seluruh rekaman asal tetap tersimpan.</p>${[
+    `<p>Pastikan keduanya merupakan publikasi yang sama. Jika digabung, keputusan dan kategori artikel pertama dipertahankan. Seluruh rekaman asal tetap tersimpan.</p><div class="comparison">${[
       a,
       b,
     ]
       .map(
         (i) =>
-          `<h3>#${i.id} ${statusTag(i.status)}</h3>${details(i)}<p>${h(
+          `<div><h3>#${i.id} ${statusTag(i.status)}</h3>${details(i)}<p>${h(
             cats(i)
               .map((c) => c.name)
               .join(", "),
-          )} ${h(i.note)}</p>`,
+          )} ${h(i.note)}</p></div>`,
       )
       .join(
         "",
-      )}<div class="actions">${button("separate", "Berbeda")}${button("merge", "Gabung ke #" + a.id, "git-merge", "primary")}</div>`,
+      )}</div><div class="actions">${button("separate", "Berbeda")}${button("merge", "Gabung ke #" + a.id, "git-merge", "primary")}</div>`,
   );
 }
 
-const sourceField = () =>
-  `<label>Sumber<input name="source" list="sources" placeholder="Pilih atau ketik nama sumber" required><datalist id="sources">${["Scopus", "Web of Science", "ERIC", "Google Scholar"].map((s) => `<option>${s}</option>`).join("")}</datalist></label>`;
+const sourceField = (optional = false) =>
+  `<label>${optional ? "Database jika tidak tercantum di file" : "Database"}<input name="source" list="sources" placeholder="Pilih atau ketik nama sumber" ${optional ? "" : "required"}><datalist id="sources">${SK.platforms.map((s) => `<option>${s}</option>`).join("")}</datalist></label>`;
 function download(file, content, type) {
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([content], { type }));
@@ -3784,6 +4732,7 @@ function drill(label, test) {
 }
 function action(s) {
   if (welcomeAction(s)) return;
+  if (s.startsWith("lookup-")) return searchAction(s);
   const [k, ...rest] = s.split(":"),
     v = rest.join(":"),
     a = p.items.find((i) => i.id === +v);
@@ -3857,12 +4806,18 @@ function action(s) {
     case "article":
       article(a);
       break;
+    case "compare":
+      choosePair();
+      break;
     case "pair":
       pair(v);
       break;
     case "merge":
     case "separate": {
       const { a, b, id } = context;
+      p.separate = p.separate.filter(
+        (key) => key !== id && key !== b.id + "-" + a.id,
+      );
       if (k === "merge") {
         a.rows.push(...b.rows);
         a.seed = !!(a.seed || b.seed);
@@ -3921,34 +4876,24 @@ function action(s) {
     case "import":
       modal(
         "Impor artikel",
-        `<p>Gunakan satu file per sumber. CSV memerlukan kolom Title atau Judul. RIS menggunakan tag TI atau T1.</p>${p.demo ? `<div class="notice">Proyek ini berisi data fiktif. Buat proyek terpisah untuk data penelitianmu. ${link("new", "Proyek baru")}</div>` : ""}${sourceField()}<label>Berkas CSV, TSV, atau RIS<input type="file" name="file" required accept=".csv,.tsv,.ris"></label>${field("Tanggal pencarian", "date", "", 'type="date"')}${field("Kueri yang benar-benar dijalankan", "query", "", 'placeholder="Opsional"', true)}${button("template", "Contoh CSV", "download")}`,
+        `<p>CSV memerlukan Title atau Judul. Kolom Database boleh berbeda antarbaris dan diutamakan. Untuk RIS, isi database di bawah. Tanggal dan kueri berikut mengisi data yang kosong.</p>${p.demo ? `<div class="notice">Proyek ini berisi data fiktif. Buat proyek terpisah untuk data penelitianmu. ${link("new", "Proyek baru")}</div>` : ""}${sourceField(true)}<label>Berkas CSV, TSV, atau RIS<input type="file" name="file" accept=".csv,.tsv,.ris,.txt"></label>${field("Atau tempel tabel beserta baris judul kolom", "pasted", "", "placeholder='Salin data dari Excel, CSV atau TSV'", true)}${field("Tanggal pencarian", "date", "", 'type="date"')}${field("Kueri yang benar-benar dijalankan", "query", "", 'placeholder="Opsional"', true)}${button("template", "Templat CSV", "download")}`,
         "import",
         "Impor rekaman",
       );
       break;
     case "template":
-      csv("contoh", [
-        {
-          Title: "Contoh artikel simulasi",
-          Authors: "A. Contoh",
-          Year: 2024,
-          DOI: "",
-          Abstract: "Abstrak simulasi",
-          Keywords: "physics",
-        },
-      ]);
+      download(
+        "templat.csv",
+        "\uFEFF" + Papa.unparse([Object.values(SK.fields)]) + "\r\n",
+        "text/csv;charset=utf-8",
+      );
       break;
     case "manual":
       modal(
         "Tambah artikel",
-        sourceField() +
-          field("Judul", "title", "", "required") +
-          field("Penulis", "author") +
-          field("Tahun", "year", "", 'pattern="[0-9]{4}"') +
-          field("DOI", "doi") +
-          field("Abstrak", "abstract", "", "", true),
+        manualInput(),
         "manual",
-        "Tambah",
+        "Masukkan ke verifikasi",
       );
       break;
     case "copy":
@@ -3969,7 +4914,9 @@ function action(s) {
     case "raw":
       csv(
         "rekaman",
-        p.items.flatMap((i) => i.rows.map((r) => ({ id: i.id, ...r }))),
+        p.items.flatMap((i) =>
+          i.rows.map((r) => ({ ArticleID: i.id, ...SK.toCSV(r) })),
+        ),
       );
       break;
     case "exportLib":
@@ -3977,11 +4924,8 @@ function action(s) {
         "pustaka",
         p.items.map((i) => ({
           id: i.id,
-          Title: i.rows[0].title,
-          Authors: i.rows[0].author,
-          Year: i.rows[0].year,
-          DOI: i.rows[0].doi,
-          Sumber: E.sources(i).join(" | "),
+          ...SK.toCSV(i.rows[0]),
+          "Semua database": E.sources(i).join(" | "),
           Status: names[i.status],
           Kategori: cats(i)
             .map((c) => c.dim + " / " + c.name)
@@ -4006,7 +4950,7 @@ function action(s) {
     case "help":
       modal(
         "Panduan singkat",
-        `<div class="guide"><h3>1. Mulai dari proyek baru</h3><p>Pilih Mulai review, tulis tema, lalu pilih aspek atau tambahkan sendiri. Periksa sumber dan centang kategori yang sesuai. Simpan proyek dan lanjutkan ke Protokol review.</p><h3>2. Uji strategi</h3><p>Impor artikel acuan terpisah melalui Strategi pencarian agar tidak masuk hitungan pustaka. Uji istilah, lalu jalankan kueri pada database pilihanmu secara terpisah.</p><h3>3. Impor dan verifikasi</h3><p>Impor CSV atau RIS untuk setiap sumber. Tinjau kandidat duplikat, lalu periksa artikel satu per satu.</p><h3>4. Klasifikasi dan analisis</h3><p>Buat dimensi dan kategori. Buka artikel, pilih Inklusi, tandai kategori, lalu catat bukti. Klik grafik atau angka analisis untuk meninjau daftar artikel.</p><h3>5. Cadangkan data</h3><p>Data berada di browser dan bisa hilang saat data situs dihapus. Ekspor JSON secara rutin. Hindari data sensitif dan publikasi berkas riset di repo.</p>${button("new", "Buat proyek", "plus", "primary")}</div>`,
+        `<div class="guide"><h3>1. Mulai dari proyek baru</h3><p>Pilih Mulai review, tulis tema, lalu pilih aspek atau tambahkan sendiri. Periksa sumber dan centang kategori yang sesuai. Simpan proyek, periksa kueri dan lengkapi Protokol review.</p><h3>2. Uji strategi</h3><p>Impor artikel acuan terpisah melalui Strategi pencarian agar tidak masuk hitungan pustaka. Uji istilah. Cari di OpenAlex atau Crossref dari Telaah. Untuk sumber lain salin kueri dan jalankan di situs masing-masing. Unduh CSV per halaman untuk pemeriksaan.</p><h3>3. Impor dan verifikasi</h3><p>Impor CSV, TSV atau RIS, atau tambah artikel manual di Irisan &amp; duplikat. Hindari memasukkan dua kali rekaman yang sama. Tinjau kandidat duplikat, lalu periksa artikel satu per satu.</p><h3>4. Klasifikasi dan analisis</h3><p>Buat dimensi dan kategori. Buka artikel, pilih Inklusi, tandai kategori, lalu catat bukti. Klik grafik atau angka analisis untuk meninjau daftar artikel.</p><h3>5. Cadangkan data</h3><p>Data berada di browser dan bisa hilang saat data situs dihapus. Ekspor JSON secara rutin. Hindari data sensitif dan publikasi berkas riset di repo.</p>${button("new", "Buat proyek", "plus", "primary")}</div>`,
       );
       break;
   }
@@ -4131,6 +5075,11 @@ document.addEventListener("submit", async (event) => {
         go("home");
         break;
       }
+      case "comparePair": {
+        if (d.first === d.second) fail("Pilih dua artikel berbeda.");
+        pair([+d.first, +d.second].sort((a, b) => a - b).join("-"));
+        break;
+      }
       case "protocol":
         Object.assign(p, d);
         done("Protokol diperbarui. " + p.question + " · " + p.criteria);
@@ -4138,6 +5087,7 @@ document.addEventListener("submit", async (event) => {
       case "query":
         if (!E.query(d.terms)) fail("Isi istilah pencarian.");
         p.terms = d.terms;
+        p.platformQueries = { ...perDatabase };
         done("Strategi disimpan. " + E.query(p.terms));
         break;
       case "decision": {
@@ -4185,17 +5135,24 @@ document.addEventListener("submit", async (event) => {
         let rows,
           batch = "Entri manual";
         if (form.id !== "manual") {
-          const text = await d.file.text();
+          const pasted = d.pasted ? String(data.get("pasted")) : "";
+          if (!pasted && !d.file.size) fail("Pilih file atau tempel tabel.");
+          if (pasted && d.file.size)
+            fail("Gunakan salah satu, berkas atau teks.");
+          const text = pasted || (await d.file.text());
           rows = /\.ris$/i.test(d.file.name)
             ? E.parseRIS(text)
             : E.parseCSV(text, Papa);
-          batch = [d.file.name, d.date, d.query].filter(Boolean).join(" · ");
-        } else rows = [{ ...d, doi: E.doi(d.doi), keywords: "" }];
+          batch = [d.file.name || "Tempel tabel", d.date, d.query]
+            .filter(Boolean)
+            .join(" · ");
+        } else rows = [{ ...d, doi: E.doi(d.doi) }];
         if (!rows.length || rows.some((r) => !r.title))
           fail("Impor dibatalkan. Pastikan semua rekaman memiliki judul.");
         if (form.id === "reference") {
           p.refs = rows.map((r) => ({ rows: [r] }));
           p.terms = $("[name=terms]").value;
+          p.platformQueries = { ...perDatabase };
           done(
             "Acuan terpisah diperbarui. " +
               batch +
@@ -4205,25 +5162,38 @@ document.addEventListener("submit", async (event) => {
           );
           break;
         }
-        const src =
-          raw().find((r) => r.source.toLowerCase() === d.source.toLowerCase())
-            ?.source || d.source;
-        const merged = E.add(
-          p,
-          rows.map((r) => ({ ...r, source: src, batch })),
+        const aliases = new Map(
+          [...SK.platforms, ...raw().map((r) => r.source)].map((v) => [
+            v.toLowerCase(),
+            v,
+          ]),
         );
-        done(
-          `${src} · ${batch} · ${rows.length} rekaman masuk, ${merged} salinan digabung otomatis.`,
-        );
-        if (view === "library") {
-          search = "";
-          filter = "";
-          page = 0;
-          subset = null;
-          render();
+        for (const r of rows) {
+          const key = String(r.source || "").trim() || d.source;
+          if (!key)
+            fail(
+              "Isi nama database di formulir atau di setiap baris kolom Database.",
+            );
+          r.source = aliases.get(key.toLowerCase()) || key;
+          aliases.set(key.toLowerCase(), r.source);
+          r.date = r.date || d.date || "";
+          r.query = r.query || d.query || "";
+          r.batch = [
+            r.batch,
+            form.id === "manual"
+              ? "Entri manual"
+              : d.file.name || "Tempel tabel",
+          ]
+            .filter(Boolean)
+            .join(" · ");
         }
+        E.add(p, rows, false);
+        save(
+          `${E.unique(rows.map((r) => r.source)).join(", ")} · ${batch} · ${rows.length} rekaman masuk untuk verifikasi.`,
+        );
+        go("dupes");
         if (local)
-          notify(`${rows.length} rekaman masuk, ${merged} duplikat digabung.`);
+          notify(`${rows.length} rekaman masuk. Periksa kandidat duplikat.`);
         break;
       }
     }
