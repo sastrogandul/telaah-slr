@@ -1984,8 +1984,218 @@ button:disabled {
     font-size: 13px;
   }
 }
+#side {
+  padding-top: 14px;
+}
+#side .brand {
+  margin-bottom: 8px;
+}
+#side nav button,
+#side footer button {
+  min-height: 33px;
+  padding: 7px 12px;
+  font-size: 12px;
+  gap: 10px;
+  margin-bottom: 1px;
+}
+#side nav small {
+  margin: 13px 12px 5px;
+}
+#side footer {
+  padding-top: 12px;
+}
+.version {
+  padding: 8px 12px;
+  margin-top: 6px;
+}
+#side .project {
+  flex-shrink: 0;
+}
+.journey,
+.stepLine,
+.phaseActions,
+.stageLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0;
+}
+.stepLine {
+  border-bottom: 1px solid var(--line);
+  gap: 5px;
+}
+.stepLine button {
+  padding: 12px 14px;
+  color: var(--grey);
+  border-bottom: 3px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+}
+.stepLine button.current,
+.stepLine button:hover {
+  color: var(--main);
+  border-color: var(--main);
+}
+.phaseStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.phaseStats button {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 16px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+}
+.phaseStats strong {
+  font-size: 26px;
+}
+.phaseStats .ok {
+  background: #e3f4ec;
+  color: #165f51;
+}
+.phaseStats .bad {
+  background: #fff0eb;
+  color: #964034;
+}
+.phaseStats .wait {
+  background: #fff8e6;
+  color: #845810;
+}
+.phaseStats button:hover {
+  border-color: var(--main);
+}
+.phaseTable td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.phaseTable td:first-child {
+  width: 55%;
+}
+.phaseTable td small {
+  display: block;
+  margin-top: 4px;
+}
+.phaseTable .title {
+  white-space: normal;
+  text-align: left;
+}
+.accessBox {
+  padding: 16px;
+  border-radius: 12px;
+  background: #eef5f2;
+  overflow-wrap: anywhere;
+}
+#phaseForm,
+#phaseForm label,
+#phaseForm select {
+  min-width: 0;
+  width: 100%;
+}
+#phaseForm details,
+#phaseForm h3,
+.preserve {
+  overflow-wrap: anywhere;
+}
+dialog:has(#phaseForm),
+dialog:has(#pdfView) {
+  width: min(740px, 96vw);
+}
+#pdfView iframe {
+  width: 100%;
+  height: 65vh;
+  border: 0;
+}
+.flowCanvas {
+  overflow-x: auto;
+}
+.flowCanvas svg {
+  display: block;
+  width: 100%;
+  min-width: 650px;
+  height: auto;
+  max-width: 910px;
+  margin: auto;
+}
+.flowCanvas g[role="button"] {
+  cursor: pointer;
+}
+.flowCanvas g:hover rect,
+.flowCanvas g:focus rect {
+  stroke: #18745f;
+  stroke-width: 2px;
+}
+.reasonGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+.reasonGrid > * {
+  overflow-wrap: anywhere;
+}
+.preserve {
+  white-space: pre-wrap;
+}
+@media (max-width: 900px) {
+  .reasonGrid {
+    grid-template-columns: 1fr;
+  }
+  .stepLine button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .phaseStats {
+    gap: 8px;
+  }
+  .phaseStats button {
+    padding: 11px;
+  }
+}
+#printReport {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+  body > *:not(#printReport) {
+    display: none !important;
+  }
+  body {
+    background: white;
+    overflow: visible;
+  }
+  #printReport {
+    display: block;
+    color: #153e35;
+    overflow-wrap: anywhere;
+  }
+  #printReport svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 270mm;
+  }
+  #printReport details {
+    break-inside: avoid;
+  }
+}
 
 </style>
+    
+    
+    
     
     
     
@@ -2378,6 +2588,9 @@ function project(name) {
     name,
     serial: 0,
     question: "",
+    exclusions: "",
+    methods: "",
+    protocolVersion: 1,
     terms: "",
     criteria: "",
     items: [],
@@ -2389,6 +2602,9 @@ function project(name) {
 function example() {
   const p = project("Pedagogi dalam Pendidikan Fisika");
   p.demo = true;
+  p.exclusions =
+    "Bukan studi empiris\nDesain tidak sesuai\nDi luar pendidikan fisika";
+  p.reviewer = "Simulasi";
   p.question =
     "Bagaimana model pembelajaran dan pola interaksi dalam pendidikan fisika berubah dari 2016 hingga 2025?";
   p.criteria =
@@ -3319,7 +3535,7 @@ function createFromDraft() {
   );
   task++;
   draft = null;
-  go("query");
+  go("protocol");
 }
 
 async function loadAssistant(report) {
@@ -3982,6 +4198,12 @@ const Harvest = (() => {
     if (oa) {
       const params = {
         search: part.query,
+        ...(part.journals
+          ? {
+              filter:
+                "has_doi:true,type:article,primary_location.source.type:journal",
+            }
+          : {}),
         per_page: batchSize,
         select:
           "id,ids,doi,title,publication_year,publication_date,primary_location,authorships,abstract_inverted_index,type,keywords,language,biblio,is_authors_truncated,is_retracted",
@@ -3992,12 +4214,22 @@ const Harvest = (() => {
       } else if (part.cursor) throw Error("key");
       else params.page = part.page;
       url.search = new URLSearchParams(params);
-    } else
+    } else {
+      const identifier = engine.doi(part.query);
+      const exact = part.journals && engine.validDoi(identifier);
+      if (exact && identifier.includes(",")) throw Error("doiComma");
       url.search = new URLSearchParams({
-        "query.bibliographic": part.query,
+        ...(exact ? {} : { "query.bibliographic": part.query }),
+        ...(part.journals
+          ? {
+              filter:
+                "type:journal-article" + (exact ? ",doi:" + identifier : ""),
+            }
+          : {}),
         rows: batchSize,
         cursor: part.cursor || "*",
       });
+    }
     return url.href;
   }
   function newJob(project, sources) {
@@ -4007,7 +4239,8 @@ const Harvest = (() => {
       created: new Date().toISOString(),
       count: 0,
       valid: 0,
-      parts: sources.map(({ source, query }) => ({
+      parts: sources.map(({ source, query, journals = false }) => ({
+        journals,
         source,
         query,
         count: 0,
@@ -4394,7 +4627,7 @@ function drawStatus() {
   const progress = j.parts
     .map(
       (x) =>
-        `<div class="sourceProgress"><div class="dbtop"><strong>${x.source}</strong><span>${num(x.count)} tersimpan · ${x.total === null ? "menunggu jumlah dari sumber" : num(x.total) + " dilaporkan"}</span></div><progress ${x.total !== null ? `value="${x.count}" max="${Math.max(x.count, x.total, 1)}"` : ""} aria-label="${x.source}"></progress><small>${h(x.query)}</small>${x.error ? `<div class="notice">${h(issues[x.error])}</div>` : ""}</div>`,
+        `<div class="sourceProgress"><div class="dbtop"><strong>${x.source}</strong><span>${num(x.count)} tersimpan · ${x.total === null ? "menunggu jumlah dari sumber" : num(x.total) + " dilaporkan"}</span></div><progress ${x.total !== null ? `value="${x.count}" max="${Math.max(x.count, x.total, 1)}"` : ""} aria-label="${x.source}"></progress><small>${h(x.query)}${x.journals ? " · Filter artikel jurnal ber-DOI" : ""}</small>${x.error ? `<div class="notice">${h(issues[x.error])}</div>` : ""}</div>`,
     )
     .join("");
   host.innerHTML = `<div class="dbtop"><h2>${h(bySource(j))}</h2>${pill(stateLabel(j), done ? "green" : "gold")}</div><div class="sheetStats">${[
@@ -4570,8 +4803,23 @@ async function startHarvest() {
     );
   const sources = Array.from(
     document.querySelectorAll("[data-direct]"),
-    (field) => ({ source: field.dataset.direct, query: field.value.trim() }),
+    (field) => ({
+      source: field.dataset.direct,
+      query: field.value.trim(),
+      journals: true,
+    }),
   );
+  if (
+    sources.some(
+      (x) =>
+        x.source === "Crossref" &&
+        E.validDoi(E.doi(x.query)) &&
+        x.query.includes(","),
+    )
+  )
+    return notify(
+      "DOI dengan koma perlu diperiksa melalui tautan penerbit dan diimpor manual.",
+    );
   if (!sources.length) return notify("Pilih OpenAlex atau Crossref.");
   if (sources.some((x) => !x.query))
     return notify("Lengkapi kueri untuk sumber terpilih.");
@@ -4589,7 +4837,7 @@ async function startHarvest() {
     await H.saveJob(job);
     if (owner !== p) return;
     save(
-      `Pencarian · ${sources.map((x) => x.source + " · " + x.query).join(" / ")}`,
+      `Pencarian · artikel jurnal ber-DOI · ${sources.map((x) => x.source + " · " + x.query).join(" / ")}`,
     );
     selectedJob = job;
     sheetFilter = "all";
@@ -4681,15 +4929,30 @@ async function moveSheet(job, mode) {
           skipped++;
           continue;
         }
-        prepared.push({ ...row, sheetRow });
+        prepared.push({ ...row, sheetRow, partialSearch: !H.complete(job) });
       }
     }
     if (owner !== p) return;
-    if (!prepared.length)
+    let refreshed = false;
+    if (H.complete(job))
+      for (const row of raw()) {
+        if (row.sheetRow?.startsWith(job.id + "-") && row.partialSearch) {
+          row.partialSearch = false;
+          refreshed = true;
+        }
+      }
+    if (!prepared.length) {
+      if (refreshed)
+        save(
+          "Datasheet " +
+            bySource(job) +
+            " selesai. Penanda hasil parsial diperbarui.",
+        );
       return notify("Semua baris sudah dipindahkan atau belum memiliki judul.");
+    }
     E.add(p, prepared, false);
     save(
-      `${prepared.length} rekaman dari datasheet ${bySource(job)} masuk ke verifikasi. ${skipped} baris sudah dipindahkan atau tanpa judul.`,
+      `${prepared.length} rekaman dari datasheet ${bySource(job)} masuk ke verifikasi. Filter ${mode}, ${job.count} rekaman di datasheet. ${skipped} baris sudah dipindahkan atau tanpa judul.`,
     );
     go("dupes");
     if (local)
@@ -4775,8 +5038,8 @@ function searchPanel() {
  <form id="query" class="form">
  ${field("Kelompok istilah", "terms", currentDraft || p.terms || suggested.terms, 'required placeholder="physics | fisika&#10;teaching | instruction"', true)}
  <small>Satu baris per konsep wajib (AND). Pisahkan sinonim dengan tanda | (OR). Mengubah istilah menyusun ulang draf kueri.</small>
- <div class="row wrap directOptions"><label class="check"><input id="useOA" type="checkbox" ${p.searchSources?.includes("OpenAlex") || !p.searchSources?.length ? "checked" : ""}>OpenAlex</label><label class="check"><input id="useCR" type="checkbox" ${p.searchSources?.includes("Crossref") ? "checked" : ""}>Crossref</label>${button("harvest-start", "Cari semua artikel", "search", "primary")}</div>
- <small>Telaah mengirim kueri ke sumber terpilih dan mengumpulkan seluruh hasil secara bertahap ke datasheet. Kuota sumber dan ruang perangkat berlaku.</small>
+ <div class="row wrap directOptions"><label class="check"><input id="useOA" type="checkbox" ${p.searchSources?.includes("OpenAlex") ? "checked" : ""}>OpenAlex</label><label class="check"><input id="useCR" type="checkbox" ${p.searchSources?.includes("Crossref") || !p.searchSources?.length ? "checked" : ""}>Crossref</label>${button("harvest-start", "Cari semua artikel", "search", "primary")}</div>
+ <small>Crossref mencari artikel jurnal berdasarkan relevansi. Kueri tema bisa menghasilkan jutaan rekaman. Periksa hasil awal dan gunakan Jeda pencarian bila perlu. Untuk mencari satu artikel di Crossref, masukkan DOI saja. OpenAlex memakai filter artikel ber-DOI dari jurnal. Periksa jenis publikasi saat skrining. Telaah mengirim kueri ke sumber terpilih dan mengumpulkan seluruh hasil secara bertahap ke datasheet. Kuota sumber dan ruang perangkat berlaku.</small>
  <div id="onlineDraft"></div>
  ${suggested.more.length ? `<details><summary>Istilah dari aspek pilihan</summary><p>Uji satu per satu. Mewajibkan semua aspek dapat menghilangkan studi yang relevan.</p>${suggested.more.map((v, i) => button("lookup-add:" + i, h(v) + " +", "", "outline addblock")).join("")}</details>` : ""}
  <div class="row wrap">${button("lookup-plan", "Unduh semua kueri", "download")}${submit("Simpan strategi")}</div></form>
@@ -5000,6 +5263,1077 @@ document.addEventListener("input", (e) => {
 
 </script>
 <script>
+// selection.js
+"use strict";
+const Selection = (() => {
+  const engine =
+    typeof module !== "undefined" ? require("./engine.js") : Engine;
+  const stages = ["meta", "access", "full"];
+  const labels = {
+    meta: "Skrining metadata",
+    access: "Perolehan full text",
+    full: "Skrining full text",
+    ready: "Siap direview",
+  };
+  const choices = {
+    meta: ["Belum ditinjau", "Include", "Exclude", "Pending"],
+    access: ["Belum dicari", "Diperoleh", "Tidak diperoleh", "Dalam pencarian"],
+    full: ["Belum ditinjau", "Include", "Exclude", "Pending"],
+  };
+  const doi = (a) => a.rows.find((r) => engine.validDoi(r.doi))?.doi || "";
+  const allows = (a, stage) =>
+    stage === "meta" ||
+    (a.meta?.state === 1 &&
+      (stage === "access" ||
+        (a.access?.state === 1 && (stage === "full" || a.full?.state === 1))));
+  const eligible = (a) => allows(a, "ready");
+  function ids(a) {
+    return String(a.full?.study || "")
+      .split(/[;\n]/)
+      .map((v) => v.trim())
+      .filter(Boolean);
+  }
+  function migrate(q) {
+    if (q.selectionVersion === 1) return;
+    q.selectionVersion = 1;
+    q.protocolVersion ||= 1;
+    q.exclusions =
+      q.exclusions ||
+      (q.demo ? "Bukan studi empiris\nDesain tidak sesuai" : "");
+    for (const a of q.items) {
+      if (q.demo && a.rows[0].batch === "Simulasi") {
+        const record = (state, reason = "") => ({
+          state,
+          reason,
+          reviewer: "Simulasi",
+          date: "",
+          note: "Data fiktif",
+        });
+        a.simulated = true;
+        if (a.status === 1) {
+          a.meta = record(1);
+          a.access = { ...record(1), location: "Contoh simulasi" };
+          a.full = { ...record(1), study: "SIM-" + a.id, checked: true };
+        } else if (a.status === 2) {
+          if (a.id % 2) {
+            a.meta = record(2, "Bukan studi empiris");
+          } else {
+            a.meta = record(1);
+            a.access = { ...record(1), location: "Contoh simulasi" };
+            a.full = { ...record(2, "Desain tidak sesuai"), checked: true };
+          }
+        } else if (a.id % 3 === 0) {
+          a.meta = record(1);
+          a.access = record(2, "Tidak tersedia setelah penelusuran");
+        } else if (a.id % 5 === 0) {
+          a.meta = record(1);
+          a.access = { ...record(1), location: "Contoh simulasi" };
+        } else if (a.id % 4 === 1) a.meta = record(1);
+      } else if (a.status) {
+        a.legacy = { state: a.status, note: a.note, codes: [...a.codes] };
+        a.status = 0;
+      }
+    }
+  }
+  function revise(a, stage, decision) {
+    if (!stages.includes(stage) || !allows(a, stage))
+      throw Error("Lengkapi tahap sebelumnya dahulu.");
+    if (![1, 2, 3].includes(decision.state)) throw Error("Pilih keputusan.");
+    if (!decision.reviewer?.trim()) throw Error("Isi nama penelaah.");
+    if (decision.state === 2 && !decision.reason?.trim())
+      throw Error("Tentukan alasan utama.");
+    if (stage === "access") {
+      if (decision.state === 1 && !decision.file && !decision.location?.trim())
+        throw Error(
+          "Unggah PDF atau catat lokasi teks lengkap yang telah diperoleh.",
+        );
+      if (decision.state === 2 && !decision.note?.trim())
+        throw Error("Catat upaya memperoleh teks lengkap.");
+    }
+    if (stage === "full" && decision.state !== 3) {
+      if (!decision.checked)
+        throw Error(
+          "Periksa identitas dan kelengkapan naskah terlebih dahulu.",
+        );
+      if (decision.state === 1 && !doi(a) && !a.simulated)
+        throw Error("Lengkapi DOI di tahap metadata sebelum inklusi akhir.");
+      if (decision.state === 1 && !ids({ full: decision }).length)
+        throw Error("Isi ID studi.");
+    }
+    if (stage === "meta" && decision.state === 1 && !doi(a) && !a.simulated)
+      throw Error("Lengkapi DOI dahulu atau tandai Pending.");
+    if (stage === "meta" && decision.state !== 1) {
+      delete a.access;
+      delete a.full;
+    }
+    if (
+      stage === "access" &&
+      (decision.state !== 1 ||
+        decision.file !== a.access?.file ||
+        decision.location !== a.access?.location)
+    )
+      delete a.full;
+    a[stage] = decision;
+    a.status = eligible(a)
+      ? 1
+      : [a.meta?.state, a.full?.state].includes(2)
+        ? 2
+        : 0;
+  }
+  const reasonGroups = (items, key) => [
+    ...engine.group(items, (a) => a[key].reason || "Belum dicatat"),
+  ];
+  function summarize(q) {
+    const all = q.items,
+      master = all.flatMap((a) => a.rows),
+      dup = all.flatMap((a) => a.rows.slice(1));
+    const list = { all, master, dup };
+    for (const s of stages) {
+      const group = all.filter((a) => allows(a, s));
+      list[s] = group;
+      for (const [suffix, state] of [
+        ["In", 1],
+        ["Out", 2],
+        ["Pending", 3],
+        ["New", 0],
+      ])
+        list[s + suffix] = group.filter((a) => (a[s]?.state || 0) === state);
+      list[s + "Done"] = group.filter((a) => [1, 2].includes(a[s]?.state));
+      list[s + "Wait"] = group.filter((a) => ![1, 2].includes(a[s]?.state));
+    }
+    list.ready = list.fullIn;
+    const studies = new Map();
+    for (const a of list.ready)
+      for (const id of new Set(ids(a))) {
+        if (!studies.has(id)) studies.set(id, []);
+        studies.get(id).push(a);
+      }
+    const counts = Object.fromEntries(
+      Object.entries(list).map(([k, v]) => [k, v.length]),
+    );
+    counts.studies = studies.size;
+    const waiting = counts.metaWait + counts.accessWait + counts.fullWait;
+    return {
+      list,
+      counts,
+      studies,
+      waiting,
+      reasons: reasonGroups(list.fullOut, "full"),
+      sources: engine.group(master, (r) => r.source),
+    };
+  }
+  return {
+    labels,
+    choices,
+    stages,
+    migrate,
+    doi,
+    eligible,
+    allows,
+    revise,
+    summarize,
+    reasonGroups,
+    ids,
+  };
+})();
+if (typeof module !== "undefined") module.exports = Selection;
+
+</script>
+<script>
+// stages.js
+"use strict";
+const Sel = Selection;
+let phaseFilter = "",
+  phaseSearch = "",
+  phasePage = 0,
+  phaseContext,
+  viewList;
+const phaseSteps = ["meta", "access", "full", "ready"];
+const phaseTitle = (s) => Sel.labels[s];
+const stageStatus = (stage, n) =>
+  pill(Sel.choices[stage][n], ["", "green", "red", "gold"][n]);
+const stageField = (text, name, value, options, extra = "") =>
+  `<label>${text}<select name="${name}" ${extra}>${options.map(([key, label]) => `<option value="${h(key)}" ${String(key) === String(value) ? "selected" : ""}>${h(label)}</option>`).join("")}</select></label>`;
+function resetPhase() {
+  phaseFilter = "";
+  phaseSearch = "";
+  phasePage = 0;
+}
+const showCounts = (arr) =>
+  `<div class="phaseStats">${arr.map(([label, n, cmd, color]) => `<button data-do="${h(cmd)}" class="${color || ""}"><span>${h(label)}</span><strong>${num(n)}</strong></button>`).join("")}</div>`;
+function nextStage(s) {
+  return phaseSteps[phaseSteps.indexOf(s) + 1];
+}
+function stageScreen(s) {
+  const result = Sel.summarize(p),
+    c = result.counts;
+  const actions =
+    s === "ready"
+      ? button("go:prisma", "Laporan PRISMA", "workflow")
+      : button(
+          "go:" + nextStage(s),
+          phaseTitle(nextStage(s)),
+          "arrow-right",
+          "primary",
+        );
+  const intro = {
+    meta: "Periksa judul, abstrak, dan DOI. Include meneruskan artikel ke pencarian full text.",
+    access:
+      "Temukan naskah lengkap dan catat upaya akses. Tautan yang ditemukan masih perlu diperiksa.",
+    full: "Baca naskah lengkap, cocokkan dengan protokol, lalu tentukan kelayakan akhir.",
+    ready: `${num(c.ready)} publikasi · ${num(c.studies)} studi unik. Buka judul untuk melakukan coding dan mencatat bukti.`,
+  };
+  const pairs = s === "meta" ? E.candidates(p) : [];
+  const tools =
+    s !== "ready"
+      ? [
+          [`Semua`, c[s], "sel-filter:", ""],
+          ...["In", "Out", "Pending", "New"].map((suffix, i) => [
+            Sel.choices[s][[1, 2, 3, 0][i]],
+            c[s + suffix],
+            "sel-filter:" + [1, 2, 3, 0][i],
+            ["ok", "bad", "wait", ""][i],
+          ]),
+        ]
+      : [];
+  return (
+    heading(phaseTitle(s), intro[s], actions) +
+    `<div class="stepLine">${phaseSteps.map((k, i) => `<button class="${s === k ? "current" : ""}" data-do="go:${k}">${i + 1}. ${phaseTitle(k)}</button>`).join("")}</div>` +
+    (s === "ready"
+      ? `<div class="row wrap phaseActions">${button("go:codes", "Klasifikasi", "tags")}${button("go:analysis", "Analisis", "chart-column")}${button("sel-review", "Mulai review artikel", "book-open", "primary")}</div>`
+      : showCounts(tools)) +
+    (pairs.length
+      ? `<div class="notice">Masih ada kandidat duplikasi. ${link("go:dupes", "Periksa pasangan")}</div>`
+      : "") +
+    (!p.criteria || !p.exclusions
+      ? `<div class="notice">Periksa kriteria inklusi dan eksklusi sebelum seleksi. ${link("go:protocol", "Buka protokol")}</div>`
+      : "") +
+    (s === "meta" && p.items.some((a) => a.legacy && !a.meta)
+      ? `<div class="notice">Keputusan dari versi lama tersimpan di setiap artikel. Tinjau ulang per tahap untuk mengisi laporan.</div>`
+      : "") +
+    `<section class="panel"><div class="tools"><input type="search" id="phaseSearch" value="${h(phaseSearch)}" aria-label="Cari dalam tahap" placeholder="Cari judul, penulis, jurnal, DOI…">${s === "ready" ? "" : `<select id="phaseFilter" aria-label="Filter keputusan"><option value="">Semua keputusan</option>${opts(Sel.choices[s], phaseFilter === "" ? -1 : +phaseFilter)}</select>`}${button("sel-csv:" + s, "Unduh tahap · CSV", "download")}</div><div id="phaseRows"></div></section>`
+  );
+}
+function renderPhase() {
+  const host = $("#phaseRows");
+  if (!host) return;
+  const s = view,
+    list = p.items.filter(
+      (a) =>
+        Sel.allows(a, s) &&
+        (phaseFilter === "" || String(a[s]?.state || 0) === phaseFilter) &&
+        (!phaseSearch ||
+          a.rows.some((r) =>
+            [r.title, r.author, r.doi, r.journal]
+              .join(" ")
+              .toLowerCase()
+              .includes(phaseSearch.toLowerCase()),
+          )),
+    );
+  phasePage = Math.min(phasePage, Math.max(0, Math.ceil(list.length / 20) - 1));
+  const jump = s === "meta" ? "dupes" : phaseSteps[phaseSteps.indexOf(s) - 1];
+  host.innerHTML =
+    (list.length
+      ? `<div class="scroll"><table class="phaseTable"><thead><tr><th>Artikel</th><th>${s === "ready" ? "ID studi" : "Status"}</th><th>${s === "ready" ? "Coding" : "Penelaah"}</th><th></th></tr></thead><tbody>${list
+          .slice(phasePage * 20, phasePage * 20 + 20)
+          .map((a) => {
+            const r = a.rows[0],
+              d = a[s],
+              cmd = s === "ready" ? "article:" + a.id : `sel-open:${s}:${a.id}`;
+            return `<tr data-do="${cmd}"><td><button class="title">${h(r.title)}</button><small>${h([r.author, r.year, r.journal].filter(Boolean).join(" · "))}</small><small>#${a.id} · ${h(Sel.doi(a) || "DOI belum tersedia")}${s === "meta" && !a.rows.some((x) => x.abstract) ? " · Abstrak kosong" : ""}</small></td><td>${s === "ready" ? h(Sel.ids(a).join(", ")) : stageStatus(s, d?.state || 0)}<small>${h(d?.reason || d?.fileName || "")}</small></td><td>${s === "ready" ? a.codes.length + " kategori" : h(d?.reviewer || "—")}<small>${h(d?.date?.slice(0, 10) || "")}</small></td><td>${icon("chevron-right")}</td></tr>`;
+          })
+          .join("")}</tbody></table></div>`
+      : empty(
+          "Belum ada artikel yang sesuai. " +
+            link("go:" + jump, "Periksa tahap sebelumnya"),
+        )) +
+    `<div class="tools"><span>${num(list.length)} rekaman · Halaman ${phasePage + 1}</span><div class="row">${phasePage ? button("sel-prev", "Sebelumnya", "chevron-left") : ""}${list.length > (phasePage + 1) * 20 ? button("sel-next", "Berikutnya", "chevron-right") : ""}</div></div>`;
+}
+function phaseDialog(a, s) {
+  if (!a || !Sel.allows(a, s)) return;
+  const r = a.rows[0],
+    d = a[s] || {},
+    file = a.access?.file,
+    doi = Sel.doi(a);
+  phaseContext = { a, s, project: p };
+  const reasons = E.unique(
+    [
+      ...(p.exclusions || "")
+        .split(/\r?\n/)
+        .map((v) => v.trim())
+        .filter(Boolean),
+      ...(s === "meta" ? ["DOI tidak tersedia", "Bukan artikel jurnal"] : []),
+      d.reason,
+    ].filter(Boolean),
+  );
+  const exclusion =
+    s === "access"
+      ? [
+          "Akses terbatas",
+          "Tautan tidak tersedia",
+          "Permintaan tidak terpenuhi",
+          "Naskah tidak lengkap",
+          d.reason,
+        ].filter(Boolean)
+      : reasons;
+  const info = `<div><h3>${h(r.title)}</h3><p>${h([r.author, r.year, r.journal].filter(Boolean).join(" · "))}</p>${refLinks({ ...r, doi })}
+ ${a.legacy ? `<p class="notice">Keputusan lama · ${h(names[a.legacy.state])} · ${h(a.legacy.note)}</p>` : ""}
+ <details ${s === "meta" ? "open" : ""}><summary>Abstrak dan kata kunci</summary><p>${h(a.rows.find((x) => x.abstract)?.abstract || "Abstrak belum tersedia. Pertimbangkan full text jika kelayakan belum jelas.")}</p><small>${h(r.keywords)}</small></details>
+ <details><summary>Semua rekaman sumber (${a.rows.length})</summary>${details(a)}</details>
+ <details ${s === "access" ? "" : "open"}><summary>Kriteria dalam protokol</summary><p class="preserve"><b>Inklusi</b><br>${h(p.criteria || "Belum diisi")}</p><p class="preserve"><b>Eksklusi</b><br>${h(p.exclusions || "Belum diisi")}</p></details></div>`;
+  let inputs = "";
+  if (s === "meta" && !doi && !a.simulated)
+    inputs = field(
+      "Tambahkan DOI setelah diperiksa",
+      "verifiedDoi",
+      "",
+      "placeholder='10.… atau https://doi.org/…'",
+    );
+  if (s === "access") {
+    inputs = `<div class="accessBox"><b>Cari naskah lengkap</b><p>Periksa penerbit lewat tautan di atas atau temukan salinan akses terbuka melalui OpenAlex. Hanya DOI yang dikirim saat tombol ditekan.</p>${doi ? button("sel-find", "Cari akses terbuka", "search") : ""}<div id="oaLinks"></div>${file ? button("sel-file", "Buka PDF tersimpan", "file-text") : ""}</div>
+ <label>Unggah PDF dari perangkat<input name="pdf" type="file" accept=".pdf,application/pdf"></label>
+ <small>${h(d.fileName || "PDF bersifat opsional jika lokasi naskah dicatat.")} PDF disimpan di browser ini, terpisah dari cadangan JSON. Simpan juga berkas asli.</small>
+ ${field("Lokasi naskah atau tautan yang sudah diakses", "location", d.location)}
+ ${stageField(
+   "Jalur akses",
+   "route",
+   d.route || "",
+   [
+     "",
+     "Akses terbuka",
+     "Langganan institusi",
+     "Repositori",
+     "Dari penulis",
+     "Lainnya",
+   ].map((x) => [x, x || "Pilih jalur"]),
+ )}`;
+  }
+  if (s === "full")
+    inputs = `<div class="accessBox"><b>Dokumen yang diperoleh</b><p>${h(a.access.fileName || "")} ${h(a.access.location || "")}</p>${verifiedLink(a.access.location, "Buka naskah")}${file ? button("sel-file", "Buka PDF", "file-text") : ""}${button("sel-open:access:" + a.id, "Perbaiki akses", "", "link")}</div>
+ <label class="check"><input type="checkbox" name="checked" ${d.checked ? "checked" : ""}>Saya sudah membaca teks lengkap dan memeriksa kecocokan judul, penulis, DOI, dan kelengkapan dokumen.</label>`;
+  const state = d.state || 0;
+  modal(
+    phaseTitle(s) + " · #" + a.id,
+    info +
+      inputs +
+      field(
+        "Penelaah",
+        "reviewer",
+        d.reviewer || p.reviewer || "",
+        "required maxlength=90",
+      ) +
+      stageField("Keputusan", "state", state, [
+        [0, "Pilih keputusan"],
+        ...[1, 2, 3].map((k) => [k, Sel.choices[s][k]]),
+      ]) +
+      `<div id="whyExclude" ${state === 2 ? "" : "hidden"}>${stageField("Alasan utama", "reason", d.reason || "", [["", "Pilih alasan"], ...E.unique(exclusion).map((x) => [x, x]), ["__other", "Tulis alasan lain"]])}<div id="newReason" hidden>${field("Alasan lain", "other")}</div></div>` +
+      (s === "full"
+        ? `<div id="studyID" ${state === 1 ? "" : "hidden"}>${field("ID studi", "study", d.study || "S-" + a.id)}<small>Gunakan ID yang sama untuk laporan dari studi yang sama. Pisahkan beberapa ID dengan titik koma.</small></div>`
+        : "") +
+      field(
+        s === "access"
+          ? "Catatan upaya dan tanggal akses"
+          : "Catatan atau kutipan bukti dan halaman",
+        "note",
+        d.note || "",
+        "",
+        true,
+      ) +
+      (s !== "full" && (a.full || (s === "meta" && a.access))
+        ? `<div class="notice">Jika status tidak lagi meloloskan artikel atau dokumen diganti, keputusan tahap berikutnya harus diperiksa ulang. Riwayat tetap tersedia.</div>`
+        : ""),
+    "phaseForm",
+    "Simpan keputusan",
+  );
+}
+function pdfStore(method, key, value) {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open("telaah-pdf-v1", 1);
+    req.onupgradeneeded = () => req.result.createObjectStore("files");
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const db = req.result,
+        t = db.transaction(
+          ["files"],
+          method === "get" ? "readonly" : "readwrite",
+        ),
+        store = t.objectStore("files");
+      const q = method === "put" ? store.put(value, key) : store.get(key);
+      t.oncomplete = () => {
+        db.close();
+        resolve(q.result);
+      };
+      t.onabort = () => {
+        db.close();
+        reject(t.error);
+      };
+    };
+  });
+}
+async function obtainLinks() {
+  const { a } = phaseContext,
+    host = $("#oaLinks"),
+    doi = Sel.doi(a);
+  host.textContent = "Mencari tautan akses terbuka…";
+  try {
+    const res = await fetch(
+      "https://api.openalex.org/works/" +
+        SK.doiLink(doi) +
+        "?select=doi,locations,open_access",
+      {
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        signal: AbortSignal.timeout(18000),
+      },
+    );
+    if (res.status === 429 || res.status === 403 || res.status === 401) {
+      host.textContent =
+        "OpenAlex membatasi akses saat ini. Coba lagi nanti atau gunakan DOI untuk memeriksa akses melalui penerbit atau perpustakaan.";
+      return;
+    }
+    if (!res.ok) throw Error();
+    const data = await res.json();
+    const urls = E.unique(
+      (data.locations || [])
+        .filter((x) => x.is_oa)
+        .flatMap((x) => [x.pdf_url, x.landing_page_url])
+        .concat(data.open_access?.oa_url)
+        .filter(Boolean),
+    );
+    const links = urls.map((u) => verifiedLink(u, u)).join("");
+    host.innerHTML = links
+      ? `<p>Periksa versi, DOI, dan isi berkas sebelum menandai Diperoleh.</p>${links}`
+      : "Tautan terbuka belum ditemukan. Periksa penerbit atau akses institusi.";
+  } catch {
+    host.textContent =
+      "Pencarian tautan belum berhasil. Coba lagi atau buka DOI melalui penerbit.";
+  }
+}
+async function openPDF(file) {
+  const pdf = await pdfStore("get", file);
+  if (!pdf)
+    throw Error(
+      "PDF tidak ada di browser ini. Unggah kembali melalui Perolehan full text.",
+    );
+  const href = URL.createObjectURL(pdf),
+    host = $("#pdfView") || document.createElement("div");
+  host.id = "pdfView";
+  host.innerHTML = `<a href="${href}" target="_blank" rel="noopener">Buka di tab terpisah</a><iframe title="PDF artikel" src="${href}"></iframe>`;
+  if (!host.isConnected) $("dialog .pad").prepend(host);
+  dlg.scrollTop = 0;
+  dlg.addEventListener("close", () => URL.revokeObjectURL(href), {
+    once: true,
+  });
+}
+async function decide(d) {
+  const { a, s, project } = phaseContext;
+  if (p !== project) throw Error("Proyek berubah.");
+  const state = +d.state;
+  const decision = {
+    state,
+    reviewer: d.reviewer,
+    date: new Date().toISOString(),
+    reason: state === 2 ? (d.reason === "__other" ? d.other : d.reason) : "",
+    note: d.note,
+    protocol: p.protocolVersion || 1,
+  };
+  let added = E.doi(d.verifiedDoi);
+  if (added && !E.validDoi(added)) throw Error("Format DOI belum sesuai.");
+  if (s === "access") {
+    Object.assign(decision, {
+      route: d.route,
+      location: d.location,
+      file: a.access?.file,
+      fileName: a.access?.fileName,
+    });
+    if (d.pdf?.name) {
+      if (state !== 1)
+        throw Error("Periksa naskah lalu pilih Diperoleh untuk menyimpan PDF.");
+      if (!(await d.pdf.slice(0, 1024).text()).includes("%PDF-"))
+        throw Error("Berkas tidak memiliki penanda PDF.");
+      decision.file = crypto.randomUUID();
+      decision.fileName = d.pdf.name;
+    }
+  }
+  if (s === "full")
+    Object.assign(decision, {
+      checked: !!d.checked,
+      study: state === 1 ? d.study : "",
+    });
+  const next = { ...a };
+  if (added)
+    next.rows = [
+      { ...a.rows[0], doi: added, originalDoi: a.rows[0].doi },
+      ...a.rows.slice(1),
+    ];
+  Sel.revise(next, s, decision);
+  if (s === "access" && d.pdf?.name)
+    await pdfStore(
+      "put",
+      decision.file,
+      d.pdf.slice(0, d.pdf.size, "application/pdf"),
+    );
+  if (p !== project || !dlg.open || phaseContext.a !== a) return;
+  a.history = a.history || [];
+  a.history.push({ stage: s, ...decision, doi: Sel.doi(next) });
+  for (const k of Sel.stages) delete a[k];
+  Object.assign(a, next);
+  p.reviewer = d.reviewer;
+  save(
+    `#${a.id} · ${phaseTitle(s)} · ${Sel.choices[s][state]} · ${decision.reviewer} · ${decision.reason || decision.note || "—"}`,
+  );
+  dlg.close();
+  render();
+  if (local) notify("Keputusan tersimpan.");
+}
+
+function listDecisions(key, idx) {
+  const result = Sel.summarize(p);
+  if (idx !== undefined) {
+    const [title, items] = Sel.reasonGroups(result.list[key + "Out"], key)[
+      +idx
+    ];
+    viewList = { title, items };
+  } else if (key === "studies") {
+    viewList = {
+      title: flowLabels[key],
+      items: [...result.studies].map(([study, group]) => ({ study, group })),
+    };
+  } else viewList = { title: flowLabels[key], items: result.list[key] };
+  viewList.page = 0;
+  showListPage();
+}
+function showListPage() {
+  const { title, items, page: n } = viewList;
+  const body = items
+    .slice(n * 40, n * 40 + 40)
+    .map((item) => {
+      if (item.group)
+        return `<div class="record"><b>${h(item.study)}</b>${item.group.map((a) => button("article:" + a.id, h(a.rows[0].title), "", "line")).join("")}</div>`;
+      if (!item.rows) return showRecord(item);
+      return button(
+        "article:" + item.id,
+        `<span>#${item.id} · ${h(item.rows[0].title)}<small>${h(Sel.doi(item) || item.rows[0].source)}</small></span>${icon("chevron-right")}`,
+        "",
+        "line",
+      );
+    })
+    .join("");
+  modal(
+    h(title) + " · " + num(items.length),
+    body +
+      `<div class="actions">${n ? button("sel-listprev", "Sebelumnya") : ""}${items.length > (n + 1) * 40 ? button("sel-listnext", "Berikutnya") : ""}</div>`,
+  );
+}
+function stageLinks(a) {
+  return `<div class="stageLinks">${Sel.stages
+    .filter((s) => Sel.allows(a, s))
+    .map((s) =>
+      button(
+        `sel-open:${s}:${a.id}`,
+        `${phaseTitle(s)} ${stageStatus(s, a[s]?.state || 0)}`,
+        "",
+        "line",
+      ),
+    )
+    .join("")}
+ ${a.access?.file ? button("sel-file", "Buka PDF", "file-text") : ""}
+ ${verifiedLink(a.access?.location, "Buka full text")}${a.full?.study ? `<p>ID studi · ${h(a.full.study)}</p>` : ""}
+ ${a.history?.length ? `<details><summary>Riwayat seleksi</summary>${a.history.map((x) => `<div class="record">${h([x.date, x.reviewer, phaseTitle(x.stage), Sel.choices[x.stage]?.[x.state], x.reason, x.note, x.study, x.location, x.fileName].filter(Boolean).join(" · "))}</div>`).join("")}</details>` : ""}
+ </div>`;
+}
+async function stageAction(cmd) {
+  const [action, k, id] = cmd.split(":");
+  switch (action) {
+    case "sel-open":
+      phaseDialog(
+        p.items.find((a) => a.id === +id),
+        k,
+      );
+      break;
+    case "sel-file":
+      return openPDF(phaseContext.a.access.file);
+    case "sel-find":
+      return obtainLinks();
+    case "sel-prev":
+    case "sel-next":
+      phasePage += action === "sel-next" ? 1 : -1;
+      renderPhase();
+      break;
+    case "sel-filter":
+      phaseFilter = k;
+      phasePage = 0;
+      $("#phaseFilter").value = k;
+      renderPhase();
+      break;
+    case "sel-review": {
+      const a = articles().find((a) => !a.codes.length) || articles()[0];
+      if (!a) return notify("Belum ada artikel yang lolos full text.");
+      article(a);
+      break;
+    }
+    case "sel-list":
+    case "sel-reason":
+      listDecisions(k, id);
+      break;
+    case "sel-listnext":
+    case "sel-listprev":
+      viewList.page += action === "sel-listnext" ? 1 : -1;
+      showListPage();
+      break;
+    case "sel-svg":
+    case "sel-png":
+      return saveFigure(action.slice(4));
+    case "sel-csv":
+      stageCSV(k);
+      break;
+    case "sel-print":
+      printReport(k);
+      break;
+  }
+}
+document.addEventListener("keydown", (e) => {
+  const g = e.target.closest("g[data-do]");
+  if (g && ["Enter", " "].includes(e.key)) {
+    e.preventDefault();
+    action(g.dataset.do);
+  }
+});
+document.addEventListener("input", (e) => {
+  if (e.target.id === "phaseSearch") {
+    phaseSearch = e.target.value;
+    phasePage = 0;
+    renderPhase();
+  }
+});
+document.addEventListener("change", (e) => {
+  const t = e.target;
+  if (t.id === "phaseFilter") {
+    phaseFilter = t.value;
+    phasePage = 0;
+    renderPhase();
+  }
+  if (t.name === "state") {
+    $("#whyExclude").hidden = t.value !== "2";
+    if ($("#studyID")) $("#studyID").hidden = t.value !== "1";
+  }
+  if (t.name === "reason") $("#newReason").hidden = t.value !== "__other";
+});
+
+</script>
+<script>
+// prisma.js
+"use strict";
+const flowLabels = {
+  master: "Rekaman dari semua sumber",
+  dup: "Salinan duplikat",
+  all: "Setelah penggabungan",
+  metaDone: "Rekaman selesai diskrining",
+  metaOut: "Eksklusi metadata",
+  metaIn: "Lolos metadata",
+  metaWait: "Menunggu keputusan metadata",
+  access: "Naskah yang dicari",
+  accessIn: "Naskah diperoleh",
+  accessOut: "Naskah tidak diperoleh",
+  accessWait: "Akses belum diputuskan",
+  fullDone: "Naskah selesai dinilai",
+  fullOut: "Eksklusi full text",
+  fullWait: "Menunggu penilaian full text",
+  ready: "Publikasi terinklusi",
+  studies: "Studi unik",
+};
+function summaryIssues(result) {
+  const notes = [];
+  if (!p.items.length) notes.push("Belum ada rekaman.");
+  if (result.waiting)
+    notes.push(`${num(result.waiting)} keputusan masih terbuka.`);
+  if (E.candidates(p).length)
+    notes.push("Ada kandidat duplikasi yang belum diperiksa.");
+  if (!p.criteria || !p.exclusions)
+    notes.push("Kriteria protokol belum lengkap.");
+  if (
+    p.items.some((a) =>
+      Sel.stages.some(
+        (s) =>
+          a[s] && a[s].protocol && a[s].protocol !== (p.protocolVersion || 1),
+      ),
+    )
+  )
+    notes.push(
+      "Ada keputusan berdasarkan versi protokol lama. Tinjau kembali.",
+    );
+  if (p.items.some((a) => a.rows.some((r) => r.partialSearch)))
+    notes.push(
+      "Ada hasil pencarian parsial. Pastikan cakupan dan dokumentasikan batasnya.",
+    );
+  if (p.demo) notes.push("Data simulasi.");
+  return notes;
+}
+function flowSVG(result, issues, interactive = true) {
+  const { counts: c, reasons, sources } = result;
+  const parts = [],
+    width = 910;
+  function txt(x, y, text, size = 15, weight = 500, color = "#203d38") {
+    parts.push(
+      `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}">${h(text)}</text>`,
+    );
+  }
+  function connect(x, y, x2, y2) {
+    parts.push(
+      `<path d="M${x} ${y} L${x2} ${y2}" stroke="#689086" stroke-width="2" marker-end="url(#tip)" fill="none"/>`,
+    );
+  }
+  function box(x, y, w, k, kind = "normal", sub = "") {
+    const fill =
+        kind === "end" ? "#126958" : kind === "out" ? "#fff5e9" : "#edf7f3",
+      ink = kind === "end" ? "#ffffff" : "#143d36";
+    const label = flowLabels[k];
+    parts.push(
+      `<g ${interactive ? `data-do="sel-list:${k}" tabindex="0" role="button" aria-label="${h(label)} ${c[k]}"` : ""}><rect x="${x}" y="${y}" width="${w}" height="78" rx="12" fill="${fill}" stroke="${kind === "out" ? "#ecd9be" : "#b2d7ca"}"/>`,
+    );
+    txt(x + 17, y + 30, label, 16, 650, ink);
+    txt(x + 17, y + 60, "n = " + num(c[k]), 20, 700, ink);
+    if (sub) txt(x + w - 170, y + 58, sub, 12, 500, ink);
+    parts.push("</g>");
+  }
+  const wrap = (s, n) =>
+    String(s)
+      .replace(/\s+/g, " ")
+      .match(new RegExp(".{1," + n + "}(?:\\s|$)|.{1," + n + "}", "gu")) || [
+      "",
+    ];
+  txt(28, 40, "Seleksi literatur · PRISMA 2020", 24, 700);
+  txt(720, 38, issues.length ? "DRAF" : "SELEKSI SELESAI", 13, 700, "#98601d");
+  let y = 72;
+  for (const line of wrap(p.name, 84)) {
+    txt(28, y, line, 16, 600);
+    y += 23;
+  }
+  y += 15;
+  for (const [title, k, b, wait] of [
+    ["IDENTIFIKASI", "master", "dup"],
+    ["SKRINING METADATA", "metaDone", "metaOut", "metaWait"],
+    ["PEROLEHAN FULL TEXT", "access", "accessOut", "accessWait"],
+    ["KELAYAKAN FULL TEXT", "fullDone", "fullOut", "fullWait"],
+    ["INKLUSI", "ready", "studies"],
+  ]) {
+    txt(28, y, title, 12, 700, "#51736c");
+    y += 12;
+    box(28, y, 378, k, k === "ready" ? "end" : "normal");
+    connect(406, y + 39, 492, y + 39);
+    box(498, y, 384, b, b === "studies" ? "end" : "out");
+    if (k !== "ready") connect(215, y + 78, 215, y + 127);
+    if (wait && c[wait])
+      txt(
+        244,
+        y + 99,
+        flowLabels[wait] + " · " + num(c[wait]),
+        13,
+        600,
+        "#955222",
+      );
+    y += 122;
+  }
+  const entries = [
+    ["Rekaman per sumber", [...sources]],
+    ["Alasan eksklusi full text", reasons],
+  ];
+  for (const [title, groups] of entries) {
+    txt(28, y, title, 16, 700);
+    y += 26;
+    if (!groups.length) {
+      txt(28, y, "—");
+      y += 23;
+    }
+    for (const [reason, items] of groups) {
+      for (const line of wrap(`${num(items.length)}  ·  ${reason}`, 92)) {
+        txt(28, y, line, 14);
+        y += 20;
+      }
+    }
+    y += 14;
+  }
+  for (const msg of issues) {
+    txt(28, y, msg, 13, 500, "#955222");
+    y += 21;
+  }
+  txt(
+    28,
+    y + 6,
+    "Adaptasi PRISMA 2020 · Page dkk. (2021) · CC BY 4.0 · prisma-statement.org",
+    12,
+    500,
+    "#51736c",
+  );
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${y + 30}" viewBox="0 0 ${width} ${y + 30}" font-family="Arial, sans-serif" aria-label="Diagram seleksi PRISMA"><defs><marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6Z" fill="#689086"/></marker></defs><rect width="100%" height="100%" fill="white"/>${parts.join("")}</svg>`;
+}
+function prisma() {
+  const result = Sel.summarize(p),
+    issues = summaryIssues(result),
+    { counts: c } = result;
+  const stats = [
+    ["master", "Rekaman awal", ""],
+    ["metaIn", "Lolos metadata", "ok"],
+    ["accessIn", "Diperoleh", ""],
+    ["ready", "Publikasi inklusi", "ok"],
+    ["studies", "Studi unik", ""],
+  ];
+  const reasons = ["meta", "access", "full"]
+    .map(
+      (s) =>
+        `<div><h3>${s === "access" ? "Tidak diperoleh" : phaseTitle(s)}</h3>${
+          Sel.reasonGroups(result.list[s + "Out"], s)
+            .map(([reason, items], i) =>
+              button(
+                `sel-reason:${s}:${i}`,
+                `<span>${h(reason)}</span><b>${num(items.length)}</b>`,
+                "",
+                "line",
+              ),
+            )
+            .join("") || "<small>Belum ada alasan tercatat.</small>"
+        }</div>`,
+    )
+    .join("");
+  return (
+    heading(
+      "Laporan PRISMA",
+      "Pilih kotak atau angka untuk membuka daftar penyusunnya.",
+      button("go:ready", "Siap direview", "book-open", "primary"),
+    ) +
+    showCounts(stats.map(([k, l, t]) => [l, c[k], "sel-list:" + k, t])) +
+    (issues.length
+      ? `<div class="notice"><b>Draf seleksi</b> · ${h(issues.join(" "))}</div>`
+      : "") +
+    panel(
+      "Alur seleksi",
+      `<div class="pad"><p>Hitungan dimulai dari rekaman yang masuk ke proyek. Hasil API yang belum dipindahkan tidak ikut dihitung. Angka skrining menunjukkan keputusan Include dan Exclude yang sudah tersimpan.</p>
+ <div class="row wrap">${button("sel-svg", "SVG", "download")}${button("sel-png", "PNG", "download")}${button("sel-print:prisma", "Cetak / PDF", "file-text")}${button("sel-csv:summary", "Ringkasan CSV", "download")}</div><div class="flowCanvas">${flowSVG(result, issues)}</div>
+ <small>Diadaptasi dari <a target="_blank" rel="noopener noreferrer" href="https://www.prisma-statement.org/prisma-2020-flow-diagram">PRISMA 2020 untuk database dan register</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small></div>`,
+    ) +
+    panel(
+      "Pemeriksaan hitungan",
+      `<div class="pad">${["all", "metaWait", "accessWait", "fullWait"].map((k) => button("sel-list:" + k, `<span>${flowLabels[k]}</span><b>${num(c[k])}</b>`, "", "line")).join("")}<div class="reasonGrid">${reasons}</div></div>`,
+    ) +
+    panel(
+      "Berkas seleksi",
+      `<div class="pad row wrap">${button("sel-print:protocol", "Protokol · PDF", "file-text")}${["master", "dup", ...phaseSteps, "audit"].map((key) => button("sel-csv:" + key, `${phaseTitle(key) || { master: "Rekaman awal", dup: "Duplikasi", audit: "Jejak keputusan" }[key]} · CSV`, "download")).join("")}</div>`,
+    )
+  );
+}
+function decisionRow(a) {
+  const r = {
+    ID: a.id,
+    ...SK.toCSV({ ...a.rows[0], doi: Sel.doi(a) }),
+    "Semua sumber": E.sources(a).join(" | "),
+  };
+  for (const s of Sel.stages) {
+    const d = a[s],
+      label = phaseTitle(s);
+    r[label] = Sel.allows(a, s) ? Sel.choices[s][d?.state || 0] : "";
+    for (const [key, name] of Object.entries({
+      reason: "Alasan",
+      note: "Catatan",
+      reviewer: "Penelaah",
+      date: "Waktu",
+      protocol: "Versi protokol",
+    }))
+      r[label + " · " + name] = d?.[key] || "";
+  }
+  return {
+    ...r,
+    "Jalur akses": a.access?.route || "",
+    Lokasi: a.access?.location || "",
+    Berkas: a.access?.fileName || "",
+    "Naskah diperiksa": a.full?.checked ? "Ya" : "",
+    "ID studi": Sel.ids(a).join(" | "),
+    "Siap direview": Sel.eligible(a) ? "Ya" : "Tidak",
+    Kategori: cats(a)
+      .map((c) => c.name)
+      .join(" | "),
+    "Bukti coding": a.note,
+  };
+}
+function previewExport(name, blob, info = "") {
+  const url = URL.createObjectURL(blob);
+  const picture = blob.type.startsWith("image/");
+  modal(
+    "Pratinjau ekspor",
+    `<p>${h(name)} · ${num(Math.ceil(blob.size / 1024))} KB</p><div class="row wrap"><a class="primary" download="${h(name)}" href="${url}">${icon("download", 16)} Simpan ${h(name.split(".").pop().toUpperCase())}</a></div>${picture ? `<img alt="Pratinjau diagram PRISMA" src="${url}" style="width:100%;height:auto;margin-top:12px">` : info}`,
+  );
+  dlg.addEventListener("close", () => URL.revokeObjectURL(url), { once: true });
+}
+function stageCSV(key) {
+  const csv = (name, rows) => {
+    if (!rows.length) return notify("Belum ada data untuk diekspor.");
+    const blob = new Blob(
+      ["\uFEFF", Papa.unparse(rows, { escapeFormulae: true })],
+      { type: "text/csv;charset=utf-8" },
+    );
+    const headings = Object.keys(rows[0]);
+    const data = rows
+      .slice(0, 4)
+      .map(
+        (row) =>
+          `<div class="record">${headings
+            .slice(0, 3)
+            .map((k) => h(row[k]))
+            .join(" · ")}</div>`,
+      )
+      .join("");
+    previewExport(
+      "telaah-" + name + ".csv",
+      blob,
+      `<p>${num(rows.length)} baris · ${num(headings.length)} kolom</p><small>Contoh isi berkas</small>${data}`,
+    );
+  };
+  const result = Sel.summarize(p);
+  if (key === "summary") {
+    const rows = Object.entries(flowLabels).map(([k, Indikator]) => ({
+      Indikator,
+      Jumlah: result.counts[k],
+    }));
+    for (const [source, items] of result.sources)
+      rows.push({ Indikator: "Database · " + source, Jumlah: items.length });
+    for (const s of Sel.stages)
+      for (const [reason, items] of Sel.reasonGroups(result.list[s + "Out"], s))
+        rows.push({
+          Indikator: phaseTitle(s) + " · " + reason,
+          Jumlah: items.length,
+        });
+    return csv(
+      "prisma",
+      rows.map((r) => ({
+        ...r,
+        Proyek: p.name,
+        Catatan: summaryIssues(result).join(" "),
+      })),
+    );
+  }
+  if (key === "master" || key === "dup") {
+    return csv(
+      key,
+      p.items.flatMap((a) =>
+        a.rows
+          .map((r, i) => ({
+            ID: a.id,
+            Urutan: i + 1,
+            Duplikat: i ? "Ya" : "Tidak",
+            ...SK.toCSV(r),
+            "DOI awal": r.originalDoi ?? r.doi,
+          }))
+          .filter((r) => key === "master" || r.Urutan > 1),
+      ),
+    );
+  }
+  if (key === "audit")
+    return csv(
+      "riwayat",
+      [
+        ...p.log.map((x) => ({
+          Waktu: x.time,
+          Peristiwa: x.msg,
+          ID: "",
+          DOI: "",
+          Tahap: "",
+          Keputusan: "",
+          Penelaah: "",
+          Alasan: "",
+          Catatan: "",
+          Protokol: "",
+          "ID studi": "",
+          Lokasi: "",
+          Berkas: "",
+        })),
+        ...p.items.flatMap((a) =>
+          [a, ...(a.archived || [])].flatMap((i) =>
+            (i.history || []).map((x) => ({
+              Waktu: x.date,
+              Peristiwa: "Detail keputusan",
+              ID: i.id,
+              DOI: x.doi || Sel.doi(a),
+              Tahap: phaseTitle(x.stage),
+              Keputusan: Sel.choices[x.stage]?.[x.state],
+              Penelaah: x.reviewer,
+              Alasan: x.reason,
+              Catatan: x.note,
+              Protokol: x.protocol,
+              "ID studi": x.study,
+              Lokasi: x.location,
+              Berkas: x.fileName,
+            })),
+          ),
+        ),
+      ].sort((a, b) => String(b.Waktu).localeCompare(a.Waktu)),
+    );
+  csv(key, result.list[key].map(decisionRow));
+}
+function printReport(key) {
+  const result = Sel.summarize(p);
+  const doc = document.createElement("article");
+  doc.id = "printReport";
+  const content =
+    key === "protocol"
+      ? `<h1>${h(p.name)}</h1><h3>Protokol review · versi ${p.protocolVersion || 1}</h3>${[
+          ["Pertanyaan penelitian", p.question],
+          ["Kriteria inklusi", p.criteria],
+          ["Kriteria eksklusi", p.exclusions],
+          ["Istilah", p.terms],
+          ["Prosedur seleksi", p.methods],
+        ]
+          .map(
+            ([k, v]) => `<h3>${k}</h3><p class="preserve">${h(v || "—")}</p>`,
+          )
+          .join("")}
+ <h3>Kueri per sumber</h3>${SK.proposals(p.terms)
+   .map(
+     (d) =>
+       `<p>${h(d.source)} · ${h(p.platformQueries?.[d.source] ?? d.query)}</p>`,
+   )
+   .join("")}
+ <h3>Klasifikasi</h3>${p.cats.map((c) => `<p>${h(c.dim + " · " + c.name + " · " + c.def + " · " + c.ref)}</p>`).join("")}
+ <h3>Riwayat penelusuran</h3>${p.log
+   .filter((r) => /Pencarian ·|Datasheet |rekaman masuk/.test(r.msg))
+   .map((r) => `<p>${h(r.time + " · " + r.msg)}</p>`)
+   .join("")}`
+      : flowSVG(result, summaryIssues(result), false);
+  doc.innerHTML = content;
+  document.body.append(doc);
+  try {
+    window.print();
+  } finally {
+    doc.remove();
+  }
+}
+async function saveFigure(format) {
+  const data = Sel.summarize(p),
+    svg = flowSVG(data, summaryIssues(data), false);
+  if (format === "svg")
+    return previewExport(
+      "telaah-prisma.svg",
+      new Blob([svg], { type: "image/svg+xml" }),
+    );
+  const url = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
+  try {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = img.width * 2;
+    canvas.height = img.height * 2;
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise((resolve) =>
+      canvas.toBlob(resolve, "image/png"),
+    );
+    if (!blob) throw Error("PNG terlalu besar. Gunakan SVG.");
+    previewExport("telaah-prisma.png", blob);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
+</script>
+<script>
 // app.js
 "use strict";
 const E = Engine,
@@ -5024,7 +6358,7 @@ const button = (act, txt, ic = "", cls = "outline") =>
 const link = (act, txt) =>
   button(act, txt + icon("arrow-right", 15), "", "link");
 const pill = (s, c = "") => `<span class="pill ${c}">${h(s)}</span>`;
-const names = ["Belum ditinjau", "Inklusi", "Eksklusi"],
+const names = ["Belum inklusi atau eksklusi", "Inklusi", "Eksklusi"],
   statusTag = (i) => pill(names[i], ["gold", "green", "red"][i]);
 const empty = (txt) =>
   `<div class="empty">${icon("book-open", 28)}<p>${txt}</p></div>`;
@@ -5068,7 +6402,7 @@ let p = workspace.projects[workspace.current],
   range = 0,
   toastId,
   context = null;
-const articles = () => p.items.filter((a) => a.status === 1);
+const articles = () => p.items.filter(Sel.eligible);
 const raw = () => p.items.flatMap((i) => i.rows);
 const cats = (i) => p.cats.filter((c) => i.codes.includes(c.id));
 const dimensions = () => E.unique(p.cats.map((c) => c.dim));
@@ -5121,10 +6455,16 @@ const menu = {
   dupes: ["layers", "Irisan & duplikat"],
   codes: ["tags", "Klasifikasi"],
   analysis: ["chart-column", "Analisis"],
+  meta: ["list-filter", "Skrining metadata"],
+  access: ["files", "Perolehan full text"],
+  full: ["file-check-2", "Skrining full text"],
+  prisma: ["workflow", "Laporan PRISMA"],
+  ready: ["book-marked", "Siap direview"],
   log: ["history", "Riwayat"],
 };
 function go(v, s = null) {
   view = v;
+  resetPhase();
   subset = s;
   page = 0;
   filter = "";
@@ -5135,6 +6475,7 @@ function go(v, s = null) {
   scrollTo(0, 0);
 }
 function render() {
+  Sel.migrate(p);
   const intro = ["landing", "start", "choose", "review"].includes(view);
   document.body.classList.toggle("intro", intro);
   if (intro) {
@@ -5147,9 +6488,11 @@ function render() {
   $("#side").innerHTML =
     `<button data-do="landing" class="brand" aria-label="Telaah · Halaman utama"><img width="37" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTMgOFExMiA4IDE5IDE1VjM2UTExIDI5IDMgMjlaIiBmaWxsPSIjZTBmOGRjIi8+PHBhdGggZD0iTTIyIDE1UTI4IDggMzcgOFYyOVEyOCAyOSAyMiAzNloiIGZpbGw9IiM3NWNmYjAiLz48cGF0aCBkPSJNOSAyUTE2IDMgMjAgOVEyNSAzIDMyIDJWNlEyNSA4IDIwIDEzUTE1IDggOSA2WiIgZmlsbD0iI2Y1YzU4OCIvPjwvc3ZnPgo=" alt="">Telaah</button>
   <button class="project" data-do="projects">${icon("folder-open", 18)}<span>${p.demo ? "Proyek simulasi" : h(p.name)}</span>${icon("chevrons-up-down", 16)}</button>
-  <nav><small>RUANG KERJA</small>${nav("home")}${nav("protocol")}${nav("query")}${nav("sheet")}
-  <small>LITERATUR</small>${nav("library")}${nav("dupes")}${nav("codes")}${nav("analysis")}</nav>
-  <footer>${nav("log")}${button("help", "Panduan", "circle-help", "")}<div class="version">Telaah &nbsp; / &nbsp; v0.4.0</div></footer>`;
+  <nav><small>PERENCANAAN</small>${nav("home")}${nav("protocol")}${nav("codes")}
+  <small>IDENTIFIKASI</small>${nav("query")}${nav("sheet")}${nav("dupes")}
+  <small>SELEKSI</small>${nav("meta")}${nav("access")}${nav("full")}${nav("prisma")}
+  <small>REVIEW</small>${nav("ready")}${nav("library")}${nav("analysis")}</nav>
+  <footer>${nav("log")}${button("help", "Panduan", "circle-help", "")}<div class="version">Telaah &nbsp; / &nbsp; v0.5.0</div></footer>`;
   $("#top").innerHTML =
     `<div class="row">${button("menu", "Menu", "menu", "mobile")}${button("projects", "Proyek saya", "folder-open", "trail")}${icon("chevron-right", 14)}<strong>${menu[view][1]}</strong></div><div class="row"><span class="local ${local ? "" : "warn"}">${icon("hard-drive", 16)}${local ? "Tersimpan lokal" : "Belum tersimpan"}</span>${button("export", "Ekspor", "download")}</div>`;
   $("main").innerHTML = {
@@ -5161,8 +6504,14 @@ function render() {
     dupes,
     codes,
     analysis,
+    prisma,
+    meta: () => stageScreen("meta"),
+    access: () => stageScreen("access"),
+    full: () => stageScreen("full"),
+    ready: () => stageScreen("ready"),
     log,
   }[view]();
+  if (phaseSteps.includes(view)) renderPhase();
   if (view === "library") refreshLibrary();
   if (view === "query") {
     preview();
@@ -5183,6 +6532,7 @@ function home() {
   return `<div class="heading banner"><div><div class="eyebrow">SYSTEMATIC LITERATURE REVIEW ${p.demo ? pill("Data simulasi", "gold") : ""}</div><h1>${h(p.name)}</h1></div>${button("import", "Impor artikel", "plus", "primary")}</div>
  <div class="stats">${metric("Rekaman awal", total, "database", "mint", "go:dupes")}${metric("Duplikat", total - n, "copy", "apricot", "duplicates")}${metric("Artikel tersimpan", n, "book-open", "blue", "go:library")}${metric("Artikel inklusi", articles().length, "circle-check", "leaf", "included")}</div>
  ${!n ? panel("Mulai review", `<div class="pad"><p>Tentukan pertanyaan penelitian, susun strategi pencarian, lalu impor hasil dari tiap database secara terpisah.</p><div class="row wrap">${link("go:protocol", "Tulis protokol")}${link("go:query", "Susun strategi")}${link("go:codes", "Buat kategori")}</div></div>`) : ""}
+ <div class="panel pad journey"><div><b>Seleksi artikel</b><small>${Sel.summarize(p).waiting} artikel masih menunggu keputusan</small></div><div class="row wrap">${button("go:meta", "Skrining metadata", "list-filter")}${button("go:prisma", "Laporan PRISMA", "workflow", "primary")}</div></div>
  <div class="charts">${yearChart()}${sourcesChart()}</div>
  ${panel("Artikel terbaru", table(p.items.slice(-5).reverse()), link("go:library", "Lihat semua"))}`;
 }
@@ -5256,7 +6606,7 @@ function library() {
   return (
     heading(
       "Pustaka artikel",
-      "Buka judul untuk memeriksa sumber, menetapkan keputusan, dan mencatat bukti.",
+      "Buka judul untuk meninjau keputusan tiap tahap. Coding tersedia setelah inklusi full text.",
       button("import", "Impor artikel", "plus", "primary"),
     ) +
     `<section class="panel">${subset ? `<div class="panel-head"><h2>${h(subset.label)}</h2>${button("go:library", "Hapus filter", "x")}</div>` : ""}
@@ -5301,10 +6651,10 @@ function protocol() {
     heading(
       "Protokol review",
       "Tuliskan pertanyaan dan batas studi. Simpan protokol sebelum melanjutkan.",
-      button("go:query", "Strategi pencarian", "search", "primary"),
+      button("sel-print:protocol", "Cetak protokol", "file-text"),
     ) +
     frameworkRecord(p) +
-    `<form id="protocol" class="panel pad form">${field("Nama proyek", "name", p.name, 'required maxlength="240"')}${field("Pertanyaan penelitian", "question", p.question, "required", true)}${field("Kriteria inklusi dan eksklusi", "criteria", p.criteria, "required", true)}${submit("Simpan protokol")}</form>`
+    `<form id="protocol" class="panel pad form">${field("Nama proyek", "name", p.name, 'required maxlength="240"')}${field("Pertanyaan penelitian", "question", p.question, "required", true)}${field("Kriteria inklusi", "criteria", p.criteria, 'required placeholder="Contoh: Studi empiris pendidikan fisika dalam artikel jurnal ber-DOI."', true)}${field("Kriteria eksklusi · satu alasan per baris", "exclusions", p.exclusions, 'required placeholder="Di luar topik&#10;Bukan penelitian empiris&#10;Populasi tidak sesuai"', true)}<small>Setiap baris menjadi opsi alasan eksklusi saat skrining. Untuk proyek lama, pisahkan kriteria yang sebelumnya digabung.</small>${field("Rencana seleksi dan penyelesaian perbedaan", "methods", p.methods, "", true)}${field("Nama penelaah", "reviewer", p.reviewer)}<div class="row wrap">${submit("Simpan protokol")}<button type="submit" class="primary" value="search">Simpan &amp; lanjut ke pencarian ${icon("arrow-right", 16)}</button></div></form>`
   );
 }
 function refs() {
@@ -5388,6 +6738,11 @@ function dupes() {
       "Irisan & duplikat",
       `${num(count)} rekaman awal − ${num(count - p.items.length)} salinan = ${num(p.items.length)} artikel setelah penggabungan.`,
       button("raw", "Unduh rekaman", "download"),
+    ) +
+    panel(
+      "Tahap berikutnya",
+      `<div class="pad">Periksa semua pasangan sebelum melanjutkan. Rekaman baru tetap terpisah hingga diputuskan.</div>`,
+      link("go:meta", "Skrining metadata"),
     ) +
     reviewInputs() +
     panel(
@@ -5525,13 +6880,14 @@ function details(a) {
   return a.rows.map(showRecord).join("");
 }
 function article(a) {
+  phaseContext = { a, project: p };
   context = a;
   const r = a.rows[0];
   modal(
     "Tinjau artikel",
     `<div><h3>${h(r.title)}</h3><p>${h([r.author, r.year, r.doi].filter(Boolean).join(" · "))}</p>${refLinks(r)}<small>${h([r.journal, r.volume, r.issue, r.pages].filter(Boolean).join(" · "))}</small>${r.abstract ? `<details><summary>Abstrak</summary><p>${h(r.abstract)}</p></details>` : ""}<details><summary>Rekaman sumber (${a.rows.length})</summary>${details(a)}</details></div>
  <label class="check"><input type="checkbox" name="seed" ${a.seed ? "checked" : ""}> Artikel acuan untuk uji pencarian</label>
- <label>Keputusan<select name="status">${opts(names, a.status)}</select></label>
+ ${stageLinks(a)}
  <div id="coding" ${a.status === 1 ? "" : "hidden"}>${
    dimensions()
      .map(
@@ -5545,10 +6901,9 @@ function article(a) {
            .join("")}</fieldset>`,
      )
      .join("") || "<p>Tambahkan kategori di menu Klasifikasi.</p>"
- }</div>
- ${field("Bukti dan lokasi kutipan atau alasan eksklusi", "note", a.note, 'placeholder="Wajib untuk coding dan eksklusi"', true)}`,
+ }${field("Bukti dan lokasi kutipan", "note", a.note, 'placeholder="Wajib untuk coding"', true)}</div>`,
     "decision",
-    "Simpan keputusan",
+    Sel.eligible(a) ? "Simpan coding" : "Simpan acuan",
   );
 }
 function pair(id) {
@@ -5556,7 +6911,7 @@ function pair(id) {
   context = { a, b, id };
   modal(
     "Periksa dua artikel",
-    `<p>Pastikan keduanya merupakan publikasi yang sama. Jika digabung, keputusan dan kategori artikel pertama dipertahankan. Seluruh rekaman asal tetap tersimpan.</p><div class="comparison">${[
+    `<p>Pastikan keduanya merupakan publikasi yang sama. Jika digabung, keputusan dan kategori artikel pertama dipertahankan jika sudah diskrining. Jika belum, keputusan artikel kedua digunakan. Seluruh rekaman asal tetap tersimpan.</p><div class="comparison">${[
       a,
       b,
     ]
@@ -5598,6 +6953,11 @@ function drill(label, test) {
 }
 function action(s) {
   if (welcomeAction(s)) return;
+  if (s.startsWith("sel-"))
+    return stageAction(s).catch((err) => {
+      if (dlg.open) $("#error").textContent = err.message;
+      else notify(err.message);
+    });
   if (s.startsWith("harvest-")) return harvestAction(s).catch(sheetError);
   if (s.startsWith("lookup-")) return searchAction(s);
   const [k, ...rest] = s.split(":"),
@@ -5686,6 +7046,33 @@ function action(s) {
         (key) => key !== id && key !== b.id + "-" + a.id,
       );
       if (k === "merge") {
+        if (!a.meta && b.meta) {
+          for (const key of [
+            "meta",
+            "access",
+            "full",
+            "history",
+            "codes",
+            "note",
+            "status",
+            "legacy",
+          ])
+            if (b[key] !== undefined) a[key] = b[key];
+        }
+        a.archived = [
+          ...(a.archived || []),
+          ...(b.archived || []),
+          {
+            id: b.id,
+            meta: b.meta,
+            access: b.access,
+            full: b.full,
+            history: b.history,
+            note: b.note,
+            codes: b.codes,
+            legacy: b.legacy,
+          },
+        ];
         a.rows.push(...b.rows);
         a.seed = !!(a.seed || b.seed);
         p.items = p.items.filter((i) => i !== b);
@@ -5772,7 +7159,7 @@ function action(s) {
     case "export":
       modal(
         "Ekspor proyek",
-        `<div class="form"><p>Cadangan JSON memuat protokol, pustaka, bukti, dan riwayat proyek. Unduh datasheet pencarian secara terpisah. Simpan secara privat.</p>${button("backup", "Cadangan proyek · JSON", "download", "primary")}${button("exportLib", "Pustaka dan coding · CSV", "library")}${button("raw", "Rekaman asli · CSV", "files")}${button("analysisCsv", "Frekuensi kategori · CSV", "chart-column")}</div>`,
+        `<div class="form"><p>Cadangan JSON memuat protokol, pustaka, bukti, dan riwayat proyek. Unduh datasheet dan simpan PDF secara terpisah. Simpan secara privat.</p>${button("backup", "Cadangan proyek · JSON", "download", "primary")}${button("exportLib", "Pustaka dan coding · CSV", "library")}${button("raw", "Rekaman asli · CSV", "files")}${button("go:prisma", "Berkas seleksi & PRISMA", "workflow")}${button("analysisCsv", "Frekuensi kategori · CSV", "chart-column")}</div>`,
       );
       break;
     case "backup":
@@ -5794,6 +7181,7 @@ function action(s) {
           ...SK.toCSV(i.rows[0]),
           "Semua database": E.sources(i).join(" | "),
           Status: names[i.status],
+          ...decisionRow(i),
           Kategori: cats(i)
             .map((c) => c.dim + " / " + c.name)
             .join(" | "),
@@ -5817,7 +7205,7 @@ function action(s) {
     case "help":
       modal(
         "Panduan singkat",
-        `<div class="guide"><h3>1. Mulai dari proyek baru</h3><p>Pilih Mulai review, tulis tema, lalu pilih aspek atau tambahkan sendiri. Periksa sumber dan centang kategori yang sesuai. Simpan proyek, periksa kueri dan lengkapi Protokol review.</p><h3>2. Uji strategi</h3><p>Impor artikel acuan terpisah melalui Strategi pencarian agar tidak masuk hitungan pustaka. Uji istilah. Pilih OpenAlex atau Crossref dan tekan Cari semua artikel. Buka Datasheet artikel untuk meninjau progres dan DOI. Untuk sumber lain salin kueri dan jalankan di situs masing-masing. Unduh CSV lengkap atau pilih hanya rekaman dengan DOI.</p><h3>3. Impor dan verifikasi</h3><p>Impor CSV, TSV atau RIS, atau tambah artikel manual di Irisan &amp; duplikat. Hindari memasukkan dua kali rekaman yang sama. Tinjau kandidat duplikat, lalu periksa artikel satu per satu.</p><h3>4. Klasifikasi dan analisis</h3><p>Buat dimensi dan kategori. Buka artikel, pilih Inklusi, tandai kategori, lalu catat bukti. Klik grafik atau angka analisis untuk meninjau daftar artikel.</p><h3>5. Cadangkan data</h3><p>Data berada di browser dan bisa hilang saat data situs dihapus. Ekspor JSON secara rutin. Hindari data sensitif dan publikasi berkas riset di repo.</p>${button("new", "Buat proyek", "plus", "primary")}</div>`,
+        `<div class="guide"><h3>1. Mulai dari proyek baru</h3><p>Pilih Mulai review, tulis tema, lalu pilih aspek atau tambahkan sendiri. Periksa sumber dan centang kategori yang sesuai. Lengkapi protokol dan buat daftar alasan eksklusi sebelum menyusun kueri.</p><h3>2. Uji strategi</h3><p>Impor artikel acuan terpisah melalui Strategi pencarian agar tidak masuk hitungan pustaka. Uji istilah. Pilih OpenAlex atau Crossref dan tekan Cari semua artikel. Buka Datasheet artikel untuk meninjau progres dan DOI. Untuk sumber lain salin kueri dan jalankan di situs masing-masing. Unduh CSV lengkap atau pilih hanya rekaman dengan DOI.</p><h3>3. Impor dan verifikasi</h3><p>Impor CSV, TSV atau RIS, atau tambah artikel manual di Irisan &amp; duplikat. Hindari memasukkan dua kali rekaman yang sama. Tinjau kandidat duplikat, lalu periksa artikel satu per satu.</p><h3>4. Klasifikasi dan analisis</h3><p>Lakukan skrining metadata, catat perolehan naskah, lalu periksa full text. Buka Laporan PRISMA. Di Siap direview pilih artikel, tandai kategori dan catat bukti. Klik grafik atau angka analisis untuk meninjau daftar artikel.</p><h3>5. Cadangkan data</h3><p>Data berada di browser dan bisa hilang saat data situs dihapus. Ekspor JSON secara rutin. Hindari data sensitif dan publikasi berkas riset di repo.</p>${button("new", "Buat proyek", "plus", "primary")}</div>`,
       );
       break;
   }
@@ -5843,6 +7231,7 @@ function validProject(q) {
     str(q.question) &&
     str(q.criteria) &&
     arr(q.separate) &&
+    (!q.exclusions || str(q.exclusions)) &&
     arr(q.log) &&
     q.log.every((l) => str(l.msg) && str(l.time)) &&
     arr(q.cats) &&
@@ -5894,7 +7283,7 @@ document.addEventListener("change", (e) => {
     page = 0;
     refreshLibrary();
   }
-  if (t.name === "status") $("#coding").hidden = t.value !== "1";
+
   if (["dim1", "dim2"].includes(t.id))
     $("#cross").innerHTML = cross(+$("#dim1").value, +$("#dim2").value);
 });
@@ -5931,6 +7320,7 @@ document.addEventListener("submit", async (event) => {
             : project(d.name);
         if (!validProject(q)) fail("Format cadangan tidak valid.");
         delete q.searchProject;
+        Sel.migrate(q);
         workspace.projects.push(q);
         workspace.current = workspace.projects.length - 1;
         p = q;
@@ -5948,9 +7338,27 @@ document.addEventListener("submit", async (event) => {
         pair([+d.first, +d.second].sort((a, b) => a - b).join("-"));
         break;
       }
+      case "phaseForm":
+        await decide(d);
+        break;
       case "protocol":
+        if (
+          (p.criteria || p.exclusions || p.items.some((a) => a.meta)) &&
+          (p.criteria !== d.criteria || p.exclusions !== d.exclusions)
+        )
+          p.protocolVersion = (p.protocolVersion || 0) + 1;
         Object.assign(p, d);
-        done("Protokol diperbarui. " + p.question + " · " + p.criteria);
+        done(
+          "Protokol v" +
+            p.protocolVersion +
+            " · " +
+            p.question +
+            " · " +
+            p.criteria +
+            " · Eksklusi · " +
+            p.exclusions,
+        );
+        if (event.submitter?.value === "search") go("query");
         break;
       case "query":
         if (!E.query(d.terms)) fail("Isi istilah pencarian.");
@@ -5964,13 +7372,12 @@ document.addEventListener("submit", async (event) => {
         break;
       case "decision": {
         const a = context,
-          codes = +d.status === 1 ? data.getAll("code").map(Number) : [];
-        if ((codes.length || +d.status === 2) && !d.note)
+          codes = Sel.eligible(a) ? data.getAll("code").map(Number) : a.codes;
+        if (Sel.eligible(a) && codes.length && !d.note)
           fail("Lengkapi bukti atau alasan keputusan.");
         Object.assign(a, {
-          status: +d.status,
           codes,
-          note: d.note,
+          note: Sel.eligible(a) ? d.note : a.note,
           seed: !!d.seed,
         });
         done(
@@ -6088,7 +7495,9 @@ async function initialize() {
         "Pustaka lokal belum dapat dibuka. Periksa akses penyimpanan browser lalu muat ulang. Data lama tidak ditimpa.";
       return;
     }
-  } else save();
+  }
+  for (const q of workspace.projects) Sel.migrate(q);
+  save();
   render();
 }
 initialize();
