@@ -2,7 +2,15 @@
 
 [Ruang kerja Telaah di GitHub Pages](https://sastrogandul.github.io/telaah-slr/)
 
-Prototipe v0.3.0 untuk menyusun protokol, memeriksa hasil pencarian, mengode artikel, serta menelusuri frekuensi kategori hingga ke rekaman asal. Seluruh artikel, penulis, dan keputusan dalam proyek simulasi bersifat fiktif.
+Prototipe v0.4.0 untuk menyusun protokol, memeriksa hasil pencarian, mengode artikel, serta menelusuri frekuensi kategori hingga ke rekaman asal. Seluruh artikel, penulis, dan keputusan dalam proyek simulasi bersifat fiktif.
+
+## Dari kueri ke datasheet
+
+1. Buka **Strategi pencarian**. Pilih OpenAlex, Crossref, atau keduanya. Periksa kueri setiap sumber lalu tekan **Cari semua artikel**. Permintaan dijalankan dari browser tanpa server Telaah.
+2. **Datasheet artikel** menampilkan jumlah yang dilaporkan tiap sumber dan jumlah yang tersimpan. Biarkan tab terbuka. Pilih **Jeda pencarian** untuk berhenti sementara. Buka kembali pencarian di proyek yang sama lalu pilih **Lanjutkan pencarian**. Data dari kelompok yang sudah diterima tetap tersedia.
+3. Tinjau **Semua rekaman**, **Dengan DOI**, atau **Periksa DOI**. Pilih judul untuk memeriksa metadata. DOI dengan format yang sesuai belum tentu menunjuk ke artikel yang benar. Ketiadaan DOI tidak otomatis mengecualikan artikel.
+4. **Unduh datasheet CSV** menyertakan semua halaman untuk filter aktif. Sebanyak 36 kolom mencakup metadata, tautan DOI, status DOI, status pengambilan, keputusan skrining awal, alasan eksklusi, penelaah, dan tanggal skrining. Tetapkan keputusan setelah memeriksa duplikasi. Jika masih berjalan atau terjeda, ekspor ditandai **Parsial**. Untuk berkas besar, browser yang mendukung dapat menyimpan langsung ke disk.
+5. Gunakan **Ke verifikasi duplikasi** untuk meneruskan hasil sesuai filter ke pustaka proyek setelah dijeda atau selesai. Pilih **Semua rekaman** agar baris tanpa DOI ikut ditinjau. Rekaman tanpa judul tetap muncul dalam CSV untuk dilengkapi. Baris dari pencarian yang sama tidak ditambahkan dua kali lewat tombol ini. Impor manual terpisah tidak memeriksa ID baris tersebut. Skrining di aplikasi dilakukan di **Pustaka artikel**. Kolom keputusan dalam CSV untuk skrining eksternal tidak diimpor sebagai keputusan aplikasi.
 
 ## Mulai dari tema
 
@@ -44,7 +52,8 @@ Kamus istilah awal berfokus pada pendidikan. Sesuaikan istilah untuk setiap tema
 
 - [OpenAlex](https://help.openalex.org/api/searching/) mendukung kueri Boolean. [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/) menggunakan pencarian bibliografis dengan peringkat relevansi. Draf Crossref menggunakan istilah pertama setiap kelompok. Hasil kedua sumber dapat berbeda. Saat menekan tombol pencarian, browser mengirim kueri dan parameter halaman ke sumber yang dipilih. Akses mengikuti kuota publik.
 - Jalankan draf Scopus dan Web of Science di pencarian lanjutan masing-masing. Uji deskriptor ERIC. Google Scholar menggunakan kombinasi singkat dan perlu diperiksa manual. Tautan ERIC dan Scholar membawa kueri saat dibuka. Telaah tidak mengunduh massal dari platform ini.
-- Untuk pencarian langsung, pilih hingga 100 hasil per halaman dalam batas 10.000 hasil teratas. Klik **Unduh pilihan · CSV**, periksa pratinjau, lalu **Simpan CSV** atau salin tabel ke spreadsheet. Unduh pilihan sebelum mengganti halaman. Angka hasil dari API berbeda dari jumlah rekaman yang benar-benar dikumpulkan.
+- Telaah tidak menetapkan batas jumlah hasil. Ukuran permintaan API dan jumlah baris di layar hanya untuk pemrosesan dan tampilan. [OpenAlex](https://help.openalex.org/api/paging/) mensyaratkan kunci gratis untuk pengambilan berkursor setelah halaman pertama. Tanpa kunci, penelusuran biasa dapat menjangkau 10.000 hasil sesuai kuota sumber. Kunci yang diisi di formulir hanya digunakan untuk panggilan OpenAlex dan tidak disimpan dalam proyek. Gunakan kunci sendiri pada perangkat tepercaya. [Crossref](https://www.crossref.org/documentation/retrieve-metadata/rest-api/tips-for-using-the-crossref-rest-api/) menggunakan kursor yang dapat kedaluwarsa. Jika diperlukan, lanjutkan untuk memindai ulang dengan melewati ID yang sudah tersimpan.
+- Layanan dapat memperbarui indeks selama pencarian. Telaah mempertahankan ID berbeda dan rekaman lintas database untuk verifikasi. ID yang sama dalam satu sumber dan satu pencarian dihitung sekali. Periksa selisih hitungan, kuota layanan, koneksi dan kapasitas perangkat. Hasil parsial tidak boleh dilaporkan sebagai hasil lengkap.
 - Data mencakup judul, penulis, tahun, DOI, URL, abstrak, jurnal, volume, nomor, halaman, nomor artikel, kata kunci, afiliasi, negara institusi, hubungan penulis dan afiliasi, ORCID, ISSN, penerbit atau organisasi, bahasa, jenis dokumen, tanggal terbit, ID sumber, database, tanggal pencarian, kueri, posisi hasil, asal rekaman dan catatan verifikasi. Ketersediaan bergantung pada sumber. Negara adalah negara afiliasi. Periksa data yang belum lengkap dan hubungan penulis dengan institusi melalui publikasi asli.
 - Periksa DOI dan URL sebelum membuka tautan dari impor pihak ketiga. CSV **Rekaman asli** memuat satu baris per rekaman. CSV **Pustaka dan coding** mengambil metadata dari rekaman pertama dan mencantumkan semua database yang tergabung.
 
@@ -55,7 +64,7 @@ Kamus istilah awal berfokus pada pendidikan. Sesuaikan istilah untuk setiap tema
 - Rekaman sumber asli yang dimaksud adalah metadata yang dipetakan ketika diimpor. Simpan pula file ekspor asli di luar aplikasi. Irisan dihitung berdasarkan kombinasi sumber persis dari rekaman yang tersedia. Jumlah duplikat adalah banyaknya salinan tambahan yang digabung.
 - Unit hitung adalah artikel setelah penggabungan. Kandidat duplikat yang belum diputuskan masih dihitung terpisah. Publikasi yang berbeda dari studi yang sama belum dikelompokkan pada tingkat studi. Grafik tahunan menggunakan tahun rekaman pertama dan mengecualikan tahun kosong.
 - Frekuensi menghitung satu artikel sekali per kategori. Persentase memakai semua artikel inklusi. Coding multi-label memungkinkan total di atas 100%. Tabulasi silang menghitung artikel inklusi yang memiliki dua kode sekaligus.
-- Aplikasi menyimpan proyek di localStorage browser tanpa akun atau sinkronisasi. Kapasitas terbatas, data tidak dienkripsi dan dapat hilang ketika data situs dihapus. Situs pada origin yang sama dapat mengakses penyimpanan itu. Gunakan satu tab, hindari materi sensitif, dan cadangkan JSON secara rutin. Hindari mengunggah data penelitian, token atau cadangan ke repositori.
+- Aplikasi memakai localStorage dan IndexedDB di browser. Datasheet disimpan terpisah dari pustaka dan tidak disertakan dalam cadangan JSON. Unduh CSV tiap pencarian sebelum membersihkan penyimpanan atau berpindah perangkat. Kapasitas terbatas, data tidak dienkripsi dan dapat hilang ketika data situs dihapus. Situs pada origin yang sama dapat mengakses penyimpanan itu. Gunakan satu tab, hindari materi sensitif, dan cadangkan JSON secara rutin. Hindari mengunggah data penelitian, token atau cadangan ke repositori.
 - Prototipe ini belum divalidasi untuk penggunaan penelitian formal. Tinjauan manusia tetap diperlukan.
 
 ## Menjalankan secara lokal
