@@ -2381,8 +2381,280 @@ dialog:has(#pdfView) {
     width: 16px;
   }
 }
+#side nav > button:first-child {
+  margin-top: 5px;
+}
+.chartPlanner h2 {
+  margin: 10px 0;
+  font:
+    600 26px Source,
+    serif;
+}
+.plotIntro p {
+  line-height: 1.7;
+  color: var(--grey);
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+.plotIntro .link {
+  white-space: normal;
+  text-align: left;
+}
+.specList {
+  margin: 20px 0;
+}
+.specItem,
+.plotScope,
+.plotPage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.specItem {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.specItem > div:nth-child(2) {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.specItem strong {
+  font-size: 14px;
+}
+.specItem small,
+.plotScope small {
+  display: block;
+  margin-top: 5px;
+}
+.specItem .minimal,
+.chartStack .minimal {
+  padding: 6px;
+  min-height: 30px;
+  font-size: 12px;
+  gap: 4px;
+}
+.specItem .row {
+  gap: 5px;
+}
+.plotScope {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.plotScope strong {
+  display: block;
+  font-size: 18px;
+}
+#specEditor label,
+#specEditor select,
+#specEditor input {
+  min-width: 0;
+  width: 100%;
+}
+.chartStack {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+.chartStack > div {
+  min-width: 0;
+  scroll-margin-top: 82px;
+}
+.chartStack .panel {
+  margin: 0;
+  height: 100%;
+}
+.wide7 {
+  grid-column: 1/-1;
+}
+.chartStack .panel-head {
+  gap: 10px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+}
+.chartStack .panel-head h2 {
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.chartStack .panel-head .row {
+  gap: 4px;
+}
+.chartBody > small {
+  display: block;
+  line-height: 1.65;
+  margin-bottom: 22px;
+}
+.chartBody .barrow span,
+#profile7 .barrow span {
+  gap: 12px;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.chartBody .barrow b,
+#profile7 .barrow b {
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+.trend7 {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 42px,
+    #edf2ef 42px,
+    #edf2ef 43px
+  );
+  padding: 10px 0;
+}
+.trend7 button {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 0 2px;
+}
+.trend7 b {
+  font-size: 13px;
+  color: #276150;
+}
+.trend7 i {
+  background: linear-gradient(#18816b, #62ac94);
+  width: min(78%, 70px);
+  min-height: 3px;
+  border-radius: 6px 6px 0 0;
+}
+.trend7 button:hover i,
+.barrow:hover i {
+  filter: brightness(0.86);
+}
+.plotPage {
+  justify-content: center;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.matrix7 {
+  width: 100%;
+  font-size: 13px;
+  border-collapse: separate;
+  border-spacing: 3px;
+}
+.matrix7 th,
+.matrix7 td {
+  min-width: 100px;
+  max-width: 285px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  vertical-align: middle;
+  text-align: left;
+  padding: 9px;
+}
+.matrix7 td:first-child {
+  min-width: 160px;
+  font-weight: 600;
+}
+.matrix7 tr:hover td {
+  background: #f4f8f6;
+}
+.cell7 {
+  width: 100%;
+  padding: 11px 8px;
+  text-align: center;
+  border-radius: 7px;
+  color: #103e36;
+  background: rgba(24, 153, 116, var(--shade));
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.cell7:not(:disabled):hover {
+  box-shadow: inset 0 0 0 2px var(--main);
+}
+.quiet7 {
+  background: #f5f7f6;
+  padding: 20px;
+  color: #50645f;
+  font-size: 13px;
+  border-radius: 10px;
+}
+#profile7 h3 {
+  margin: 20px 0 12px;
+}
+@media (max-width: 1120px) {
+  .chartStack {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .specItem {
+    gap: 6px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .specItem .square {
+    display: none;
+  }
+  .specItem > .row {
+    flex-basis: 100%;
+  }
+  .plotScope label {
+    width: 100%;
+  }
+  .chartBody.pad {
+    padding: 15px;
+  }
+  .chartStack .panel-head {
+    padding: 14px;
+  }
+  .specItem .minimal {
+    margin-right: 10px;
+  }
+}
+#readiness {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 12px;
+}
+.readyGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 14px;
+  margin: 16px 0 8px;
+}
+.readyGrid > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--grey);
+}
+.readyGrid b {
+  font-size: 18px;
+  color: var(--main);
+}
+.readyGrid progress {
+  height: 7px;
+  width: 100%;
+  accent-color: var(--main);
+}
+.chartStack .panel-head h2 {
+  flex: 1;
+  min-width: 155px;
+}
+.chartStack .matrix7 th {
+  font-size: 12px;
+  line-height: 1.5;
+}
 
 </style>
+    
+    
     
     
     
@@ -2625,6 +2897,15 @@ const Engine = (() => {
         r.addresses ||
         r.c1 ||
         "",
+      firstAuthor: r["first author"] || r["penulis pertama"] || "",
+      firstAffiliation:
+        r["first author affiliation"] || r["afiliasi penulis pertama"] || "",
+      firstCountry:
+        r["first author country"] ||
+        r["first author affiliation country"] ||
+        r["negara penulis pertama"] ||
+        r["negara afiliasi penulis pertama"] ||
+        "",
       byAuthor:
         r["authors with affiliations"] || r["author affiliations"] || "",
       country:
@@ -2845,6 +3126,38 @@ function project(name) {
     log: [],
   };
 }
+function samplePublication(index) {
+  return {
+    firstCountry: [
+      "ID",
+      "MY",
+      "US",
+      "AU",
+      "JP",
+      "ID",
+      "NL",
+      "GB",
+      "DE",
+      "IN",
+      "",
+    ][index % 11],
+    journal: [
+      "Jurnal Simulasi Fisika",
+      "Buletin Sains Contoh",
+      "Jurnal Eksperimen Fiktif",
+      "Simulasi Pendidikan STEM",
+      "Jurnal Simulasi Fisika",
+    ][index % 5],
+    publisher: [
+      "Penerbit Simulasi A",
+      "Penerbit Simulasi B",
+      "Penerbit Simulasi C",
+      "Penerbit Simulasi A",
+      "Penerbit Simulasi A",
+    ][index % 5],
+    language: ["id", "en", "en"][index % 3],
+  };
+}
 function example() {
   const p = project("Pedagogi dalam Pendidikan Fisika");
   p.demo = true;
@@ -2918,6 +3231,7 @@ function example() {
         models[m] + " in " + topics[t] + " " + ends[Math.floor(n / 50)];
       const row = {
         title,
+        ...samplePublication(n),
         author: authors[n % 6] + " et al.",
         year: String(2016 + y),
         doi: "",
@@ -4095,11 +4409,31 @@ function redrawFocus(to) {
   if (to) $(to)?.scrollIntoView({ block: "start" });
 }
 function updateChoice(key) {
+  const oldDims = chosen().map((f) => f.name);
   draft.wording ||= new Map();
   draft.wording.set(draft.picks.join(","), [draft.question, draft.linkage]);
   if (draft.picks.includes(key))
     draft.picks = draft.picks.filter((k) => k !== key);
   else draft.picks.push(key);
+  if (draft.plots) {
+    const names = chosen().map((f) => f.name);
+    const removed = oldDims.filter(
+      (n) => !names.includes(n) && !(draft.editing && dimensions().includes(n)),
+    );
+    draft.plots = draft.plots.filter(
+      (s) => !removed.some((n) => [s.x, s.y].includes("dim:" + n)),
+    );
+    for (const s of I.suggested(names))
+      if (
+        [s.x, s.y].some((k) =>
+          names.some((n) => !oldDims.includes(n) && k === "dim:" + n),
+        ) &&
+        !draft.plots.some(
+          (o) => s.x === o.x && s.y === o.y && s.style === o.style,
+        )
+      )
+        draft.plots.push(s);
+  }
   draft.all = false;
   [draft.question, draft.linkage] = draft.wording.get(
     draft.picks.join(","),
@@ -4505,7 +4839,8 @@ function reviewStep() {
  </section>`,
    )
    .join("")}
- ${draft.editing ? "<p>Perubahan fokus akan disimpan di proyek ini. Kategori dan coding lama tetap tersedia. Tinjau kembali kecocokannya melalui Klasifikasi.</p>" : ""}<div class="wizardEnd"><span id="selected">${countCodes()?"Pilihan kategori tersimpan di rancangan.":"Kategori dapat ditetapkan kemudian."}</span>${nextButton("create", draft.editing ? "Simpan rencana" : "Buat proyek review")}</div><small>Aspek tanpa kategori tersimpan sebagai rencana dalam protokol.</small>`;
+ ${wizardPlots()}
+ ${draft.editing ? "<p>Perubahan fokus akan disimpan di proyek ini. Kategori dan coding lama tetap tersedia. Tinjau kembali kecocokannya melalui Klasifikasi.</p>" : ""}<div class="wizardEnd"><span id="selected">${countCodes() ? "Pilihan kategori tersimpan di rancangan." : "Kategori dapat ditetapkan kemudian."}</span>${nextButton("create", draft.editing ? "Simpan rencana" : "Buat proyek review")}</div><small>Aspek tanpa kategori tersimpan sebagai rencana dalam protokol.</small>`;
 }
 function countCodes() {
   return chosen().reduce((n, f) => n + (draft.codes[f.key]?.length || 0), 0);
@@ -4550,6 +4885,7 @@ function createFromDraft() {
       date: new Date().toISOString(),
     });
   }
+  q.plots = plotList().map((s) => ({ ...s }));
   q.plan = {
     theme: draft.theme,
     overview: overview(draft.theme),
@@ -4745,6 +5081,7 @@ function runTopic() {
   if (text !== draft.theme)
     Object.assign(draft, {
       theme: text,
+      plots: null,
       wording: new Map(),
       picks: [],
       chat: [],
@@ -4979,6 +5316,9 @@ const SearchKit = (() => {
     keywords: "Keywords",
     affiliation: "Affiliations",
     country: "Affiliation Countries",
+    firstAuthor: "First Author",
+    firstAffiliation: "First Author Affiliation",
+    firstCountry: "First Author Country",
     byAuthor: "Authors with affiliations",
     orcid: "ORCID",
     issn: "ISSN",
@@ -5044,6 +5384,11 @@ const SearchKit = (() => {
         id: oa ? a.author?.orcid || a.raw_orcid : a.ORCID,
       };
     });
+    const primary = authors.findIndex(
+      (a) => (oa ? a.author_position : a.sequence) === "first",
+    );
+    const at = primary >= 0 ? primary : 0,
+      first = people[at] || {};
     const tokens = [];
     if (oa)
       for (const [word, positions] of Object.entries(
@@ -5083,6 +5428,11 @@ const SearchKit = (() => {
         : join(w.subject || []),
       affiliation: join(people.map((a) => a.aff)),
       country: join(people.map((a) => a.country)),
+      firstAuthor: first.name,
+      firstAffiliation: first.aff,
+      firstCountry: oa
+        ? join([first.country, ...(authors[at]?.countries || [])])
+        : first.country,
       byAuthor: people
         .filter((a) => a.aff || a.country || a.id)
         .map((a) =>
@@ -5663,7 +6013,7 @@ async function loadSheet() {
     }
     host.innerHTML = `<section class="panel pad form discover">
  <label>Pencarian tersimpan<select id="jobChoice">${jobList.map((j, i) => `<option value="${i}" ${j === selectedJob ? "selected" : ""}>${h(jobLabel(j))}</option>`).join("")}</select></label>
- <div id="jobStatus"></div><div id="jobControls"></div></section>
+ <div id="jobStatus"></div><div id="jobControls"></div><div id="readiness"></div><div class="row wrap">${button("chart-preview", "Pratinjau metadata", "chart-column")}${button("go:outputs", "Rencana analisis", "arrow-right", "link")}</div></section>
  <section class="panel"><div class="tools"><div class="row wrap"><select id="sheetMode" aria-label="Filter DOI">${[
    ["all", "Semua rekaman"],
    ["doi", "Dengan DOI"],
@@ -5720,6 +6070,7 @@ function drawStatus() {
   ]
     .map(([a, n]) => `<div>${a}<strong>${num(n)}</strong></div>`)
     .join("")}</div>${progress}`;
+  measureReadiness(j);
   const controls = $("#jobControls"),
     state = active ? "running" : done ? "done" : "paused";
   if (controls.dataset.state !== state) {
@@ -5731,6 +6082,7 @@ function drawStatus() {
   $("#jobChoice").selectedOptions[0].textContent = jobLabel(j);
   const count = H.size(j, sheetFilter);
   $("#sheetCount").textContent = num(count) + " rekaman";
+  $('[data-do="chart-preview"]').disabled = !count;
   $('[data-do="harvest-export"]').disabled = !count;
   $('[data-do="harvest-move"]').disabled = !count || active || transferring;
 }
@@ -6203,6 +6555,9 @@ const labels3 = {
   number: "Nomor artikel",
   affiliation: "Afiliasi",
   country: "Negara afiliasi",
+  firstAuthor: "Penulis pertama",
+  firstAffiliation: "Afiliasi penulis pertama",
+  firstCountry: "Negara afiliasi penulis pertama",
   byAuthor: "Afiliasi per penulis",
   orcid: "ORCID",
   keywords: "Kata kunci",
@@ -7368,9 +7723,13 @@ function printReport(key) {
             ([k, v]) => `<h3>${k}</h3><p class="preserve">${h(v || "—")}</p>`,
           )
           .join("")}
- <h3>Aspek dan kriteria telaah</h3>${planRecord(p)}<h3>Draf kueri per sumber</h3>${SK.proposals(
-   p.terms,
- )
+ <h3>Aspek dan kriteria telaah</h3>${planRecord(p)}<h3>Rencana analisis</h3>${savedPlots()
+   .filter(safeSpec)
+   .map(
+     (s) =>
+       `<p>${h(I.title(s))} · ${h(styles7[s.style])} · ${h(instruction(s))}</p>`,
+   )
+   .join("")}<h3>Draf kueri per sumber</h3>${SK.proposals(p.terms)
    .map(
      (d) =>
        `<p>${h(d.source)} · ${h(p.platformQueries?.[d.source] ?? d.query)}</p>`,
@@ -7414,6 +7773,915 @@ async function saveFigure(format) {
     previewExport("telaah-prisma.png", blob);
   } finally {
     URL.revokeObjectURL(url);
+  }
+}
+
+</script>
+<script>
+// insights.js
+"use strict";
+const Insights = (() => {
+  const norm = (x) =>
+    String(x ?? "")
+      .normalize("NFKC")
+      .trim()
+      .replace(/\s+/g, " ")
+      .toLocaleLowerCase("id");
+  const clean = (x) =>
+    String(x ?? "")
+      .trim()
+      .replace(/\s+/g, " ");
+  const unique = (xs) => Array.from(new Set(xs.filter(Boolean)));
+  const unknown = "Tidak dilaporkan",
+    ambiguous = "Perlu verifikasi";
+  const countries = new Map(),
+    names = new Map();
+  const id = new Intl.DisplayNames("id", { type: "region" }),
+    en = new Intl.DisplayNames("en", { type: "region" });
+  for (const code of "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(
+    " ",
+  )) {
+    const title = id.of(code);
+    names.set(code, title);
+    for (const key of [code, title, en.of(code)])
+      countries.set(norm(key), title);
+  }
+  for (const [alias, code] of Object.entries({
+    "u.s.a.": "US",
+    "u.s.": "US",
+    usa: "US",
+    "united states of america": "US",
+    uk: "GB",
+    "u.k.": "GB",
+    "united kingdom": "GB",
+    inggris: "GB",
+    indonesia: "ID",
+    china: "CN",
+    "p.r. china": "CN",
+    "people's republic of china": "CN",
+    "republic of korea": "KR",
+    "korea selatan": "KR",
+    "south korea": "KR",
+    "russian federation": "RU",
+    turkey: "TR",
+    turkiye: "TR",
+    vietnam: "VN",
+    "viet nam": "VN",
+    ind: "IN",
+    idn: "ID",
+  }))
+    countries.set(norm(alias), names.get(code));
+  const country = (x) => countries.get(norm(x)) || "";
+  function tail(aff) {
+    const v = String(aff).split(",").at(-1).trim();
+    return v.length > 2 && norm(v) !== "ind"
+      ? country(v) || country(v.replace(/\.$/, ""))
+      : "";
+  }
+  function firstCountry(r) {
+    if (clean(r.firstCountry)) return clean(r.firstCountry);
+    if (r.firstAffiliation)
+      return unique(
+        String(r.firstAffiliation)
+          .split(/\s*[;|]\s*/)
+          .map(tail),
+      ).join("; ");
+    // Legacy exports omitted authors without affiliations. Require a name match.
+    const name = norm(String(r.author || "").split(";")[0]);
+    if (!name || !r.byAuthor || r.firstAuthor) return "";
+    const fields = String(r.byAuthor).split(" | ")[0].split(" · ");
+    if (fields.length < 2 || norm(fields.shift()) !== name) return "";
+    return unique(
+      fields.flatMap((x) => x.split(";").map((v) => country(v) || tail(v))),
+    ).join("; ");
+  }
+  function authorCountry(a) {
+    if (a.verifiedCountry) return country(a.verifiedCountry) || ambiguous;
+    if (a.countryConflict) return ambiguous;
+    const entries = a.rows.map(firstCountry).filter(Boolean);
+    if (!entries.length) return unknown;
+    const labels = unique(
+      entries.flatMap((x) =>
+        x.split(/[;|/]/).map((y) => country(y) || ambiguous),
+      ),
+    );
+    return labels.length === 1 ? labels[0] : ambiguous;
+  }
+  const single = (a, key) =>
+    clean(a.rows.find((r) => clean(r[key]))?.[key]) || unknown;
+  const keywords = (a) =>
+    unique(
+      a.rows.flatMap((r) =>
+        String(r.keywords || "")
+          .split(/[;|\n,]/)
+          .map(norm),
+      ),
+    );
+  const labels = {
+    year: "Tahun terbit",
+    country: "Negara afiliasi penulis pertama",
+    journal: "Jurnal",
+    publisher: "Penerbit",
+    language: "Bahasa",
+    keywords: "Kata kunci",
+    codes: "Kategori telaah",
+  };
+  const label = (k) => (k?.startsWith("dim:") ? k.slice(4) : labels[k] || "");
+  function values(a, key, catalog) {
+    if (key === "country") return [authorCountry(a)];
+    if (key === "keywords") return keywords(a);
+    if (key === "codes" || key.startsWith("dim:")) {
+      const codes = unique(a.codes || [])
+        .map((k) => catalog.get(k))
+        .filter(Boolean);
+      return codes
+        .filter((c) => key === "codes" || c.dim === key.slice(4))
+        .map((c) => (key === "codes" ? c.dim + " · " + c.name : c.name));
+    }
+    return [single(a, key)];
+  }
+  function prep(items, cats) {
+    const byId = new Map(cats.map((c) => [c.id, c])),
+      cache = new Map();
+    return (key) => {
+      if (!cache.has(key)) {
+        const spell = new Map();
+        cache.set(
+          key,
+          items.map((a) =>
+            unique(
+              values(a, key, byId).map((v) => {
+                const n = norm(v);
+                if (!spell.has(n)) spell.set(n, v);
+                return spell.get(n);
+              }),
+            ),
+          ),
+        );
+      }
+      return cache.get(key);
+    };
+  }
+  function report(spec, items, get) {
+    const { x, y = "", style } = spec,
+      pair = style === "pairs",
+      grid = style === "grid";
+    const A = get(x),
+      B = grid ? get(y) : [];
+    const rowCounts = new Map(),
+      colCounts = new Map(),
+      cells = new Map();
+    const add = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+    let coverage = 0,
+      missing = 0,
+      known = 0;
+    for (let i = 0; i < items.length; i++) {
+      const ax = A[i],
+        by = grid ? B[i] : [];
+      if (!ax.length || (grid && !by.length) || (pair && ax.length < 2)) {
+        missing++;
+        continue;
+      }
+      coverage++;
+      if (
+        !ax.includes(unknown) &&
+        !ax.includes(ambiguous) &&
+        !by.includes(unknown) &&
+        !by.includes(ambiguous)
+      )
+        known++;
+      if (pair) {
+        const sorted = ax.slice().sort();
+        for (let j = 0; j < sorted.length; j++)
+          for (let k = j + 1; k < sorted.length; k++)
+            add(cells, JSON.stringify([sorted[j], sorted[k]]));
+      } else {
+        for (const v of ax) add(rowCounts, v);
+        if (grid) {
+          for (const w of by) add(colCounts, w);
+          for (const v of ax)
+            for (const w of by) add(cells, JSON.stringify([v, w]));
+        }
+      }
+    }
+    const sortAxis = (m, key) =>
+      [...m].sort(([a, n], [b, k]) =>
+        key === "year" ? a.localeCompare(b) : k - n || a.localeCompare(b, "id"),
+      );
+    const rows = pair
+      ? [...cells]
+          .map(([key, n]) => [...JSON.parse(key), n])
+          .sort((u, v) => v[2] - u[2] || u[0].localeCompare(v[0]))
+      : sortAxis(rowCounts, x);
+    const cols = sortAxis(colCounts, y);
+    const count = (u, v) => cells.get(JSON.stringify([u, v])) || 0;
+    const matches = (u, v) =>
+      items.filter(
+        (a, i) => A[i].includes(u) && (!v || (grid ? B : A)[i].includes(v)),
+      );
+    return {
+      spec,
+      rows,
+      cols,
+      count,
+      coverage,
+      known,
+      missing,
+      items,
+      grid,
+      pair,
+      matches,
+      cells,
+    };
+  }
+  const defaultCharts = () => [
+    { x: "year", style: "trend" },
+    { x: "country", style: "bars" },
+    { x: "journal", style: "bars" },
+    { x: "publisher", style: "bars" },
+    { x: "keywords", style: "pairs" },
+    { x: "codes", style: "pairs" },
+  ];
+  function suggested(dims) {
+    const charts = defaultCharts();
+    for (const dim of dims) charts.push({ x: "dim:" + dim, style: "bars" });
+    if (dims.length)
+      charts.push({ x: "year", y: "dim:" + dims[0], style: "grid" });
+    if (dims.length > 1)
+      charts.push({ x: "dim:" + dims[0], y: "dim:" + dims[1], style: "grid" });
+    return charts;
+  }
+  const title = (s) =>
+    s.title ||
+    (s.style === "pairs"
+      ? "Ko-okurensi · " + label(s.x)
+      : s.style === "grid"
+        ? label(s.x) + " × " + label(s.y)
+        : s.style === "trend"
+          ? "Tren publikasi per tahun"
+          : label(s.x));
+  function interpret(text, dims) {
+    const t = norm(text);
+    const tokens = [
+      ...dims.map((name) => ["dim:" + name, t.indexOf(norm(name))]),
+      ...Object.entries({
+        year: /tahun|year|tren |annual/,
+        country: /negara|countr/,
+        journal: /jurnal|journal/,
+        publisher: /publisher|penerbit/,
+        language: /bahasa|language/,
+        keywords: /kata kunci|keyword/,
+        codes: /kategori|koding|coding/,
+      }).map(([key, re]) => [key, t.search(re)]),
+    ]
+      .filter(([, i]) => i >= 0)
+      .sort((a, b) => a[1] - b[1])
+      .map(([k]) => k);
+    const axes = tokens.filter(
+      (k) => k !== "codes" || !tokens.some((x) => x.startsWith("dim:")),
+    );
+    const [x, y] = axes;
+    if (!x || axes.length > 2) return null;
+    if (y) return { x, y, style: "grid" };
+    if (/ko.?okur|co.?occ|bersama|pasangan/.test(t))
+      return ["keywords", "codes"].includes(x) || x.startsWith("dim:")
+        ? { x, style: "pairs" }
+        : null;
+    return {
+      x,
+      style: x === "year" && !/batang|bar/.test(t) ? "trend" : "bars",
+    };
+  }
+  return {
+    unknown,
+    ambiguous,
+    country,
+    names,
+    firstCountry,
+    authorCountry,
+    tail,
+    keywords,
+    labels,
+    label,
+    prep,
+    report,
+    suggested,
+    title,
+    interpret,
+  };
+})();
+if (typeof module !== "undefined") module.exports = Insights;
+
+</script>
+<script>
+// charts.js
+"use strict";
+const I = Insights,
+  styles7 = {
+    bars: "Diagram batang",
+    trend: "Grafik tren tahunan",
+    grid: "Tabel silang berwarna",
+    pairs: "Tabel ko-okurensi",
+  };
+const isCoding = (k) => k === "codes" || k?.startsWith("dim:");
+const usesCoding = (s) => isCoding(s.x) || isCoding(s.y);
+const chartDims = () =>
+  E.unique([
+    ...(view === "review"
+      ? chosen().map((f) => f.name)
+      : (p.plan?.aspects || []).map((f) => f.name)),
+    ...(view === "review" && !draft.editing ? [] : dimensions()),
+  ]);
+const savedPlots = () =>
+  Array.isArray(p.plots) ? p.plots : I.suggested(chartDims());
+const planPlots = () =>
+  view === "review" ? (draft.plots ??= I.suggested(chartDims())) : savedPlots();
+const safeSpec = (s) =>
+  s &&
+  typeof s.x === "string" &&
+  typeof s.style === "string" &&
+  Object.hasOwn(styles7, s.style) &&
+  (!s.y || typeof s.y === "string") &&
+  !!I.label(s.x) &&
+  (s.style !== "grid" || !!I.label(s.y)) &&
+  (!s.title || typeof s.title === "string");
+const plotList = () => planPlots().filter(safeSpec);
+const chartChoices = (list, value) =>
+  list
+    .map(
+      ([key, name]) =>
+        `<option value="${h(key)}" ${value === key ? "selected" : ""}>${h(name)}</option>`,
+    )
+    .join("");
+const instruction = (s) =>
+  s.style === "pairs"
+    ? "Dua nilai muncul bersama dalam satu artikel."
+    : s.style === "grid"
+      ? `${I.label(s.x)} × ${I.label(s.y)}`
+      : I.label(s.x);
+function planContent() {
+  const planned = plotList();
+  return `<div class="plotIntro"><p>Pilih apa yang ingin dibandingkan setelah seleksi. Grafik metadata terisi otomatis. Grafik aspek mengikuti coding yang sudah disimpan.</p>
+ <div class="row wrap">${button("chart-new", "Tambah grafik", "plus", "primary")}${button("chart-suggest", "Tambahkan saran yang belum ada", "", "link")}</div></div>
+ <div class="specList">${planned.map((s, i) => `<div class="specItem"><span class="square ${usesCoding(s) ? "apricot" : "mint"}">${icon(s.style === "grid" || s.style === "pairs" ? "layers" : "chart-column", 18)}</span><div><strong>${h(I.title(s))}</strong><small>${h(styles7[s.style])} · ${usesCoding(s) ? "Perlu coding" : "Metadata"}${s.title ? " · " + h(instruction(s)) : ""}</small></div><div class="row">${button("chart-edit:" + i, "Ubah", "pencil", "minimal")}${button("chart-drop:" + i, "Lepas", "x", "minimal")}</div></div>`).join("") || "<p>Belum ada grafik pilihan.</p>"}</div>
+ <small>CSV mencakup seluruh hasil grafik. SVG menampilkan halaman aktif. Satu artikel masuk satu kelompok negara afiliasi penulis pertama. Negara yang kosong atau bertentangan tetap ditampilkan terpisah.</small>`;
+}
+function wizardPlots() {
+  if (!draft.plots && draft.editing?.plots)
+    draft.plots = draft.editing.plots.map((s) => ({ ...s }));
+  return `<section class="panel pad chartPlanner"><div class="eyebrow">PERENCANAAN</div><h2>Rencana analisis</h2><div id="chartPlan">${planContent()}</div></section>`;
+}
+function outputs() {
+  return (
+    heading(
+      "Rencana analisis",
+      "Tentukan grafik yang perlu menjawab pertanyaan review. Perubahan tersimpan otomatis di proyek ini.",
+      button("go:analysis", "Lihat analisis", "chart-column", "primary"),
+    ) +
+    panel(
+      "Pertanyaan review",
+      `<div class="pad preserve">${h(p.question || "Isi pertanyaan penelitian di Protokol review.")}</div>`,
+      link("go:protocol", "Buka protokol"),
+    ) +
+    `<section class="panel pad chartPlanner"><div id="chartPlan">${planContent()}</div></section><div class="row wrap">${button("go:codes", "Klasifikasi", "tags")}${button("go:query", "Strategi pencarian", "arrow-right", "primary")}</div>`
+  );
+}
+function storePlots(list) {
+  if (view === "review") draft.plots = list;
+  else {
+    p.plots = list;
+    save("Rencana analisis · " + list.map(I.title).join(" / "));
+  }
+  $("#chartPlan").innerHTML = planContent();
+}
+let editingPlot = -1;
+function editPlot(n = -1) {
+  editingPlot = n;
+  const old = plotList()[n] || {
+    x: chartDims().length ? "dim:" + chartDims()[0] : "country",
+    style: "bars",
+  };
+  const possible = [
+    ...Object.entries(I.labels),
+    ...chartDims().map((d) => ["dim:" + d, d]),
+  ];
+  for (const k of [old.x, old.y])
+    if (k && !possible.some(([v]) => v === k)) possible.push([k, I.label(k)]);
+  const options = (id, name, value, list) =>
+    `<label>${name}<select id="${id}">${chartChoices(list, value)}</select></label>`;
+  const example = chartDims()[0] || "Negara";
+  modal(
+    n < 0 ? "Tambah grafik" : "Ubah grafik",
+    `<div class="form" id="specEditor">
+ <label>Grafik apa yang kamu inginkan?<input id="plotPrompt" placeholder="${h(example)} per tahun" maxlength="250"></label>
+ <div>${button("chart-interpret", "Baca permintaan", "sparkles", "outline")}</div>
+ <small>Tuliskan nama aspek atau metadata. Misalnya “${h(example)} per tahun” atau “ko-okurensi kata kunci”. Pencocokan istilah dilakukan di perangkat. Periksa hasilnya di bawah.</small>
+ ${options("plotStyle", "Bentuk penyajian", old.style, Object.entries(styles7))}
+ ${options("plotX", "Variabel utama", old.x, possible)}
+ ${options("plotY", "Variabel pembanding", old.y || "year", possible)}
+ <label>Judul grafik (opsional)<input maxlength="150" id="plotTitle" value="${h(old.title || "")}" placeholder="Otomatis dari variabel"></label>
+ <div class="accessBox" id="specHint"></div>
+ <div class="actions">${button("chart-apply", "Simpan grafik", "check", "primary")}</div></div>`,
+  );
+  syncSpec();
+}
+function syncSpec() {
+  const style = $("#plotStyle").value,
+    x = $("#plotX"),
+    y = $("#plotY");
+  y.parentElement.hidden = style !== "grid";
+  if (style === "trend") x.value = "year";
+  x.disabled = style === "trend";
+  for (const option of x.options)
+    option.disabled =
+      style === "pairs" &&
+      option.value !== "keywords" &&
+      !isCoding(option.value);
+  if (x.selectedOptions[0]?.disabled) x.value = "keywords";
+  for (const opt of y.options) opt.disabled = opt.value === x.value;
+  if (y.value === x.value) y.value = x.value === "year" ? "country" : "year";
+  const s = { style, x: x.value, y: style === "grid" ? y.value : "" };
+  $("#specHint").innerHTML =
+    `<strong>${h(I.title(s))}</strong><p>${h(instruction(s))} ${usesCoding(s) ? "Peneliti perlu menetapkan kategori dan melakukan coding artikel yang lolos." : "Terisi dari metadata artikel yang lolos telaah full text."}</p>`;
+  $("#error").textContent = "";
+  return s;
+}
+function applySpec() {
+  const s = syncSpec();
+  s.title = $("#plotTitle").value.trim();
+  const list = plotList();
+  if (
+    list.some(
+      (o, i) =>
+        i !== editingPlot &&
+        o.x === s.x &&
+        (o.y || "") === s.y &&
+        o.style === s.style,
+    )
+  )
+    return ($("#error").textContent =
+      "Grafik dengan variabel dan format ini sudah tersedia.");
+  if (editingPlot < 0) list.push(s);
+  else list[editingPlot] = s;
+  dlg.close();
+  storePlots(list);
+  document
+    .querySelectorAll(".specItem")
+    [editingPlot < 0 ? list.length - 1 : editingPlot]?.scrollIntoView({
+      block: "center",
+    });
+}
+function countryField(a) {
+  return `<details><summary>Negara afiliasi penulis pertama · ${h(I.authorCountry(a))}</summary><p>${h(a.rows.map((r) => [r.firstAuthor || r.author?.split(";")[0], r.firstAffiliation, I.firstCountry(r)].filter(Boolean).join(" · ")).join(" / "))}</p><label>Negara yang diverifikasi<select name="verifiedCountry">${chartChoices(
+    [
+      ["", "Ikuti metadata"],
+      ...Array.from(I.names.values())
+        .sort((a, b) => a.localeCompare(b, "id"))
+        .map((n) => [n, n]),
+    ],
+    a.verifiedCountry || "",
+  )}</select></label><small>Pilih hanya setelah memeriksa afiliasi penulis pertama. Rekaman asli tetap tersimpan.</small></details>`;
+}
+let plotReports = [],
+  scope7 = "final";
+const limit7 = 12;
+function analysis() {
+  const available = articles(),
+    items = scope7 === "final" ? available : p.items,
+    coded = available.filter((a) => a.codes.length);
+  const get = I.prep(items, p.cats);
+  plotReports = plotList().map((s) =>
+    scope7 !== "final" && usesCoding(s)
+      ? I.report(s, [], I.prep([], p.cats))
+      : I.report(s, items, get),
+  );
+  const pending = Sel.summarize(p).waiting;
+  return (
+    heading(
+      "Analisis review",
+      "Grafik mengikuti rencana analisis. Pilih angka atau batang untuk memeriksa artikel penyusunnya.",
+      button("go:outputs", "Atur grafik", "chart-column", "primary"),
+    ) +
+    `<div class="panel pad plotScope"><label>Cakupan analisis<select id="scope7">${chartChoices(
+      [
+        ["final", "Artikel lolos full text"],
+        ["project", "Pratinjau pustaka · semua status"],
+      ],
+      scope7,
+    )}</select></label><div><strong>${num(items.length)} artikel</strong><small>${scope7 === "final" ? num(coded.length) + " sudah dikodekan · " + num(available.length - coded.length) + " tanpa kategori" : "Sebelum seleksi akhir · hanya metadata"}</small></div>${button("chart-data", "Data analisis CSV", "download")}</div>` +
+    (p.demo ||
+    pending ||
+    scope7 !== "final" ||
+    !items.length ||
+    p.items.some((a) => a.rows.some((r) => r.partialSearch)) ||
+    E.candidates(p).length
+      ? `<div class="notice">${p.demo ? "Simulasi dengan data fiktif. " : ""}${scope7 !== "final" ? "Pratinjau mencakup seluruh pustaka, termasuk artikel yang belum lolos dan kandidat duplikat. " : !items.length ? "Belum ada artikel yang lolos. Grafik akan terisi setelah seleksi. " : "Hasil sementara. Periksa kelengkapan seleksi dan duplikasi. "}${link("go:prisma", "Periksa PRISMA")}</div>`
+      : "") +
+    `<div class="chartStack">${plotReports.map((r, i) => `<div id="plot-${i}" class="${r.grid || r.pair || r.spec.style === "trend" ? "wide7" : ""}">${plotPanel(r, i)}</div>`).join("") || empty("Pilih grafik di Rencana analisis.")}</div>` +
+    (scope7 === "final"
+      ? `<details class="panel pad"><summary>Seluruh kategori dan tabulasi silang</summary>${frequencyAnalysis()}</details>`
+      : "")
+  );
+}
+function coverage7(r) {
+  const { spec: s, items } = r;
+  let note = `${num(r.coverage)} dari ${num(items.length)} artikel`;
+  if (r.pair)
+    note +=
+      " memuat setidaknya dua nilai berbeda. Tiap pasangan dihitung sekali per artikel. Urutan diabaikan.";
+  else if (r.grid)
+    note +=
+      " mempunyai pasangan nilai. Angka menunjukkan kemunculan bersama di artikel yang sama.";
+  else note += " masuk grafik.";
+  if ([s.x, s.y].includes("country"))
+    note +=
+      " Satu artikel satu kelompok berdasarkan afiliasi penulis pertama. Negara ganda atau konflik masuk “Perlu verifikasi”.";
+  if ([s.x, s.y].some((k) => isCoding(k) || k === "keywords"))
+    note += " Satu artikel dapat muncul pada beberapa baris.";
+  if (r.coverage !== r.known)
+    note += ` ${num(r.coverage - r.known)} artikel memiliki metadata kosong atau ambigu.`;
+  return note;
+}
+function plotPanel(r, i) {
+  const { spec: s, rows, cols, grid, pair } = r;
+  const top = rows.slice(r.start || 0, (r.start || 0) + limit7),
+    left = r.start || 0;
+  const max = Math.max(1, rows[0]?.at(-1) || 0);
+  const page = (start, n, which) =>
+    n > limit7
+      ? `<div class="plotPage">${button("chart-prev:" + i + ":" + which, "Sebelumnya", "chevron-left", "minimal")}<small>${which === "c" ? "Kolom" : "Baris"} ${num(start + 1)}–${num(Math.min(start + limit7, n))} dari ${num(n)}</small>${button("chart-next:" + i + ":" + which, "Berikutnya", "chevron-right", "minimal")}</div>`
+      : "";
+  const cell = (n, a, b, shade) =>
+    `<button class="cell7" data-do="chart-list:${i}:${a}:${b}" style="--shade:${shade || 0}" ${n ? "" : "disabled"}>${num(n)}</button>`;
+  const needs = scope7 !== "final" && usesCoding(s);
+  let body = "";
+  if (needs)
+    body =
+      "<small>Grafik ini tersedia pada cakupan artikel lolos full text.</small>";
+  else if (!rows.length)
+    body = `<div class="quiet7">${!r.items.length ? "Menunggu artikel." : pair ? "Belum ada dua nilai berbeda pada satu artikel." : usesCoding(s) ? "Periksa kategori dan coding pada aspek ini." : "Metadata belum tersedia."}</div>`;
+  else if (pair)
+    body = `<div class="scroll"><table class="matrix7"><thead><tr><th>Nilai pertama</th><th>Nilai kedua</th><th>Artikel bersama</th></tr></thead><tbody>${top.map(([a, b, n], j) => `<tr><td>${h(a)}</td><td>${h(b)}</td><td>${cell(n, left + j, 0, 0.06 + (0.28 * n) / max)}</td></tr>`).join("")}</tbody></table></div>`;
+  else if (grid) {
+    const offset = r.col || 0,
+      columns = cols.slice(offset, offset + limit7);
+    const peak = top.reduce(
+      (m, [a]) => Math.max(m, ...columns.map(([b]) => r.count(a, b))),
+      1,
+    );
+    body =
+      `<div class="scroll"><table class="matrix7"><thead><tr><th>${h(I.label(s.x))}</th>${columns.map(([v]) => `<th>${h(v)}</th>`).join("")}</tr></thead><tbody>${top
+        .map(
+          ([a], j) =>
+            `<tr><td>${h(a)}</td>${columns
+              .map(([b], k) => {
+                const n = r.count(a, b);
+                return `<td>${cell(n, left + j, offset + k, n ? 0.05 + (0.32 * n) / peak : 0)}</td>`;
+              })
+              .join("")}</tr>`,
+        )
+        .join("")}</tbody></table></div>` + page(offset, cols.length, "c");
+  } else if (s.style === "trend") body = trend7(top, left, i);
+  else
+    body = top
+      .map(
+        ([label, n], j) =>
+          `<button class="barrow" data-do="chart-list:${i}:${left + j}:0"><span>${h(label)}<b>${num(n)} · ${((100 * n) / r.items.length).toLocaleString("id-ID", { maximumFractionDigits: 1 })}%</b></span><div class="track"><i style="width:${(100 * n) / max}%;background:${label === I.unknown || label === I.ambiguous ? "#c68b46" : "#19836b"}"></i></div></button>`,
+      )
+      .join("");
+  return panel(
+    h(I.title(s)),
+    `<div class="pad chartBody">${needs ? "" : `<small>${h(coverage7(r))}</small>`}${body}${needs ? "" : page(left, rows.length, "r")}</div>`,
+    !needs && rows.length
+      ? `<div class="row">${button("chart-csv:" + i, "CSV", "download", "minimal")}${button("chart-svg:" + i, "SVG", "", "minimal")}</div>`
+      : "",
+  );
+}
+function trend7(rows, start, id) {
+  const m = Math.max(...rows.map(([, n]) => n));
+  return `<div class="scroll"><div class="trend7" style="min-width:${rows.length * 62}px">${rows.map(([x, n], j) => `<button data-do="chart-list:${id}:${j + start}:0"><b>${num(n)}</b><i style="height:${(n / m) * 150}px"></i><small>${h(x)}</small></button>`).join("")}</div></div>`;
+}
+
+function plotCSV(r, i) {
+  const { spec: s, items, rows, grid, pair } = r;
+  const lines = [];
+  const line = (u, v, n) =>
+    lines.push({
+      Grafik: I.title(s),
+      Cakupan: scope7 === "final" ? "Lolos full text" : "Pratinjau pustaka",
+      Proyek: p.name,
+      "Jumlah artikel": items.length,
+      "Artikel terwakili": r.coverage,
+      "Variabel A": I.label(s.x),
+      "Nilai A": u,
+      "Variabel B": pair ? I.label(s.x) : I.label(s.y),
+      "Nilai B": v,
+      "Artikel pada sel": n,
+      "Persen dari cakupan": ((100 * n) / items.length).toFixed(2),
+      Simulasi: p.demo ? "Ya" : "Tidak",
+    });
+  if (grid)
+    for (const [key, n] of r.cells) {
+      const [u, v] = JSON.parse(key);
+      line(u, v, n);
+    }
+  else for (const [u, v, n] of rows) line(u, pair ? v : "", pair ? n : v);
+  csv("grafik-" + (i + 1), lines);
+}
+function plotSVG(r, i) {
+  const { spec: s, grid, pair } = r,
+    offset = r.start || 0,
+    cols = r.cols.slice(r.col || 0, (r.col || 0) + limit7),
+    rows = r.rows.slice(offset, offset + limit7);
+  const width = grid ? Math.max(980, 400 + cols.length * 144) : 1020;
+  const body = [],
+    text = (
+      x,
+      y,
+      str,
+      size = 16,
+      color = "#173e36",
+      bold = 500,
+      anchor = "start",
+    ) =>
+      body.push(
+        `<text x="${x}" y="${y}" font-size="${size}" font-weight="${bold}" fill="${color}" text-anchor="${anchor}">${h(str)}</text>`,
+      );
+  const wrap = (s, n) =>
+    String(s).match(
+      new RegExp(".{1," + n + "}(?:\\s|$)|.{1," + n + "}", "gu"),
+    ) || [""];
+  let y = 44;
+  for (const t of wrap(I.title(s), Math.floor((width - 80) / 16))) {
+    text(32, y, t, 24, "#16483b", 700);
+    y += 32;
+  }
+  text(
+    32,
+    y,
+    `${p.demo ? "SIMULASI · " : ""}${scope7 === "final" ? "Lolos full text" : "Pratinjau pustaka"} · ${num(r.items.length)} artikel · Baris ${offset + 1}–${offset + rows.length} dari ${r.rows.length}`,
+    16,
+  );
+  y += 26;
+  if (grid) {
+    text(32, y, I.label(s.x) + " × " + I.label(s.y), 14);
+    y += 30;
+    const headers = cols.map(([b]) => wrap(b, 15));
+    headers.forEach((ls, j) =>
+      ls.forEach((l, k) =>
+        text(438 + 144 * j, y + 17 * k, l, 13, "#205747", 600, "middle"),
+      ),
+    );
+    y += Math.max(...headers.map((x) => x.length)) * 17 + 8;
+  }
+  const max = rows.reduce(
+    (m, [a, v, n]) =>
+      grid
+        ? Math.max(m, ...cols.map(([b]) => r.count(a, b)))
+        : Math.max(m, pair ? n : v),
+    1,
+  );
+  for (const [a, b, n] of rows) {
+    const lines = wrap(pair ? a + " × " + b : a, 34),
+      height = 18 * lines.length + 24;
+    lines.forEach((line, k) => text(32, y + 22 + k * 18, line, 15));
+    if (grid)
+      cols.forEach(([v], j) => {
+        const count = r.count(a, v);
+        body.push(
+          `<rect x="${370 + j * 144}" y="${y}" width="137" height="${height - 5}" rx="5" fill="#138c70" opacity="${0.04 + (0.38 * count) / max}"/>`,
+        );
+        text(
+          438 + j * 144,
+          y + height / 2 + 3,
+          count,
+          16,
+          "#153930",
+          600,
+          "middle",
+        );
+      });
+    else {
+      const count = pair ? n : b;
+      body.push(
+        `<rect x="400" y="${y + 6}" width="${(510 * count) / max}" height="18" rx="4" fill="#148068"/>`,
+      );
+      text(width - 36, y + 21, num(count), 16, "#15483a", 700, "end");
+    }
+    y += height;
+  }
+  y += 18;
+  for (const line of wrap(coverage7(r), Math.floor((width - 80) / 9))) {
+    text(32, y, line, 14, "#45605b");
+    y += 20;
+  }
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${y + 15}" font-family="Arial, sans-serif"><rect width="100%" height="100%" fill="white"/>${body.join("")}</svg>`;
+  previewExport(
+    "telaah-grafik-" + (i + 1) + ".svg",
+    new Blob([svg], { type: "image/svg+xml" }),
+  );
+}
+async function sheetProfile() {
+  const job = snapJob(selectedJob),
+    mode = sheetFilter,
+    owner = p;
+  const fields = ["year", "country", "journal", "publisher"],
+    maps = fields.map(() => new Map());
+  let n = 0;
+  modal(
+    "Pratinjau metadata",
+    `<div id="profile7" aria-live="polite">Membaca rekaman yang sudah tersimpan…</div>`,
+  );
+  const slot = $("#profile7");
+  const on = () => slot?.isConnected && dlg.open && owner === p;
+  for await (const batch of H.rows(job, mode)) {
+    if (!on()) return;
+    for (const { row } of batch) {
+      n++;
+      const a = { rows: [row] };
+      const vals = [row.year, I.authorCountry(a), row.journal, row.publisher];
+      for (let i = 0; i < fields.length; i++) {
+        const k = vals[i] || I.unknown;
+        maps[i].set(k, (maps[i].get(k) || 0) + 1);
+      }
+    }
+    slot.textContent = "Sudah membaca " + num(n) + " rekaman…";
+  }
+  if (!on()) return;
+  slot.innerHTML = `<div class="notice">${num(n)} rekaman sesuai filter saat pratinjau dibuka · ${H.complete(job) ? "pencarian selesai" : "hasil parsial"}. Duplikat dan artikel yang belum diseleksi masih termasuk. Buka ulang untuk memperbarui.</div>${fields
+    .map((field, i) => {
+      const entries = [...maps[i]].sort((a, b) => b[1] - a[1]);
+      return `<h3>${h(I.label(field))}</h3>${entries.length > 8 ? `<small>Delapan kelompok terbesar dari ${num(entries.length)} kelompok</small>` : ""}${entries
+        .slice(0, 8)
+        .map(
+          ([v, k]) =>
+            `<div class="barrow"><span>${h(v)}<b>${num(k)}</b></span><div class="track"><i style="width:${(k * 100) / n}%;background:#19836b"></i></div></div>`,
+        )
+        .join("")}`;
+    })
+    .join(
+      "",
+    )}<div class="row wrap">${button("chart-preview", "Perbarui pratinjau", "database")}${button("go:outputs", "Rencana analisis", "chart-column", "primary")}</div>`;
+}
+function chartAction(cmd) {
+  const [, action] = cmd.split("-"),
+    [k, n, m, o] = action.split(":"),
+    i = Number(n);
+  if (k === "preview") return sheetProfile().catch(sheetError);
+  if (k === "new") return editPlot();
+  if (k === "edit") return editPlot(i);
+  if (k === "apply") return applySpec();
+  if (k === "interpret") {
+    const s = I.interpret($("#plotPrompt").value, chartDims());
+    if (!s) {
+      $("#error").textContent =
+        "Sebutkan satu atau dua variabel yang tersedia, atau pilih langsung di bawah.";
+      return;
+    }
+    $("#plotX").value = s.x;
+    if (s.y) $("#plotY").value = s.y;
+    $("#plotStyle").value = s.style;
+    syncSpec();
+    return;
+  }
+  if (k === "drop") return storePlots(plotList().filter((s, n) => i !== n));
+  if (k === "suggest") {
+    const list = plotList();
+    for (const s of I.suggested(chartDims()))
+      if (
+        !list.some(
+          (o) =>
+            o.x === s.x && o.style === s.style && (o.y || "") === (s.y || ""),
+        )
+      )
+        list.push(s);
+    return storePlots(list);
+  }
+  if (k === "data")
+    return csv(
+      "data-analisis",
+      (scope7 === "final" ? articles() : p.items).map((a) => ({
+        ...decisionRow(a),
+        "Negara untuk analisis": I.authorCountry(a),
+        "Negara diperiksa manual": a.verifiedCountry || "",
+        Cakupan: scope7 === "final" ? "Lolos full text" : "Pratinjau pustaka",
+      })),
+    );
+  const r = plotReports[i];
+  if (!r) return;
+  if (k === "next" || k === "prev") {
+    const key = m === "c" ? "col" : "start",
+      max = Math.max(
+        0,
+        Math.floor(((m === "c" ? r.cols : r.rows).length - 1) / limit7) *
+          limit7,
+      );
+    r[key] = Math.min(
+      max,
+      Math.max(0, (r[key] || 0) + (k === "next" ? limit7 : -limit7)),
+    );
+    const host = $("#plot-" + i);
+    host.innerHTML = plotPanel(r, i);
+    host.scrollIntoView({ block: "start" });
+    return;
+  }
+  if (k === "list") {
+    const [a, b] = r.rows[+m],
+      col = r.grid ? r.cols[+o][0] : r.pair ? b : "";
+    viewList = {
+      title: [a, col].filter(Boolean).join(" × "),
+      items: r.matches(a, col),
+      page: 0,
+    };
+    return showListPage();
+  }
+  if (k === "svg") return plotSVG(r, i);
+  if (k === "csv") return plotCSV(r, i);
+}
+document.addEventListener("change", (e) => {
+  if (["plotX", "plotY", "plotStyle"].includes(e.target.id)) syncSpec();
+  if (e.target.id === "scope7") {
+    scope7 = e.target.value;
+    render();
+  }
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && e.target.id === "plotPrompt") {
+    e.preventDefault();
+    chartAction("chart-interpret");
+  }
+});
+
+let readinessState;
+async function measureReadiness(job) {
+  const root = $("#readiness");
+  if (!root) return;
+  if (readinessState?.id !== job.id)
+    readinessState = {
+      id: job.id,
+      processed: 0,
+      totals: [0, 0, 0, 0, 0, 0],
+      busy: false,
+    };
+  const state = readinessState;
+  function draw() {
+    if (!root.isConnected || state !== readinessState) return;
+    const labels = [
+      "Tahun",
+      "Negara penulis pertama",
+      "Jurnal",
+      "Penerbit",
+      "Kata kunci",
+      "Abstrak",
+    ];
+    root.innerHTML = `<div class="row wrap"><b>Kelengkapan metadata</b><small>${num(state.processed)} dari ${num(job.count)} rekaman tersimpan diperiksa</small></div>
+ <div class="readyGrid">${labels.map((label, i) => `<div><span>${label}</span><b>${state.processed ? ((100 * state.totals[i]) / state.processed).toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "%" : "—"}</b><progress value="${state.totals[i]}" max="${state.processed || 1}"></progress></div>`).join("")}</div>
+ <small>Semua rekaman dalam pencarian ini, sebelum seleksi dan penggabungan. Negara dihitung jika ada satu negara afiliasi penulis pertama yang dapat dikenali.</small>`;
+  }
+  draw();
+  if (state.busy || job.count <= state.processed) return;
+  state.busy = true;
+  try {
+    let last = 0;
+    while (
+      root.isConnected &&
+      state === readinessState &&
+      state.processed < job.count
+    ) {
+      const chunk = await H.read(job, "all", state.processed, 500);
+      if (!chunk.length) break;
+      for (const { row: r, n } of chunk) {
+        const geo = I.authorCountry({ rows: [r] });
+        [
+          r.year,
+          geo !== I.unknown && geo !== I.ambiguous,
+          r.journal,
+          r.publisher,
+          r.keywords,
+          r.abstract,
+        ].forEach((v, i) => {
+          if (v) state.totals[i]++;
+        });
+        state.processed = n;
+      }
+      if (Date.now() - last > 350) {
+        draw();
+        last = Date.now();
+      }
+    }
+    draw();
+  } catch {
+    if (root.isConnected)
+      root.textContent = "Kelengkapan metadata belum dapat dihitung.";
+  } finally {
+    state.busy = false;
+    if (
+      !root.isConnected &&
+      $("#readiness") &&
+      state === readinessState &&
+      selectedJob?.id === job.id
+    )
+      measureReadiness(selectedJob);
   }
 }
 
@@ -7532,7 +8800,8 @@ function save(msg) {
     });
 }
 const menu = {
-  home: ["layout-dashboard", "Ringkasan"],
+  home: ["layout-dashboard", "Beranda proyek"],
+  outputs: ["chart-column", "Rencana analisis"],
   protocol: ["notebook-pen", "Protokol review"],
   query: ["search", "Strategi pencarian"],
   sheet: ["database", "Datasheet artikel"],
@@ -7548,6 +8817,8 @@ const menu = {
   log: ["history", "Riwayat"],
 };
 function go(v, s = null) {
+  if (v === "analysis" && view !== "analysis") scope7 = "final";
+  if (v !== "analysis") plotReports = [];
   view = v;
   resetPhase();
   subset = s;
@@ -7573,15 +8844,16 @@ function render() {
   $("#side").innerHTML =
     `<button data-do="landing" class="brand" aria-label="Telaah · Halaman utama"><img width="37" src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgNDAgNDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHBhdGggZD0iTTMgOFExMiA4IDE5IDE1VjM2UTExIDI5IDMgMjlaIiBmaWxsPSIjZTBmOGRjIi8+PHBhdGggZD0iTTIyIDE1UTI4IDggMzcgOFYyOVEyOCAyOSAyMiAzNloiIGZpbGw9IiM3NWNmYjAiLz48cGF0aCBkPSJNOSAyUTE2IDMgMjAgOVEyNSAzIDMyIDJWNlEyNSA4IDIwIDEzUTE1IDggOSA2WiIgZmlsbD0iI2Y1YzU4OCIvPjwvc3ZnPgo=" alt="">Telaah</button>
   <button class="project" data-do="projects">${icon("folder-open", 18)}<span>${p.demo ? "Proyek simulasi" : h(p.name)}</span>${icon("chevrons-up-down", 16)}</button>
-  <nav><small>PERENCANAAN</small>${nav("home")}${nav("protocol")}${nav("codes")}
+  <nav>${nav("home")}<small>PERENCANAAN</small>${nav("protocol")}${nav("codes")}${nav("outputs")}
   <small>IDENTIFIKASI</small>${nav("query")}${nav("sheet")}${nav("dupes")}
   <small>SELEKSI</small>${nav("meta")}${nav("access")}${nav("full")}${nav("prisma")}
   <small>REVIEW</small>${nav("ready")}${nav("library")}${nav("analysis")}</nav>
-  <footer>${nav("log")}${button("help", "Panduan", "circle-help", "")}<div class="version">Telaah &nbsp; / &nbsp; v0.6.0</div></footer>`;
+  <footer>${nav("log")}${button("help", "Panduan", "circle-help", "")}<div class="version">Telaah &nbsp; / &nbsp; v0.7.0</div></footer>`;
   $("#top").innerHTML =
     `<div class="row">${button("menu", "Menu", "menu", "mobile")}${button("projects", "Proyek saya", "folder-open", "trail")}${icon("chevron-right", 14)}<strong>${menu[view][1]}</strong></div><div class="row"><span class="local ${local ? "" : "warn"}">${icon("hard-drive", 16)}${local ? "Tersimpan lokal" : "Belum tersimpan"}</span>${button("export", "Ekspor", "download")}</div>`;
   $("main").innerHTML = {
     home,
+    outputs,
     protocol,
     query,
     sheet,
@@ -7612,6 +8884,22 @@ function metric(label, n, ic, color, act) {
   return `<button data-do="${act}" class="metric"><span class="square ${color}">${icon(ic, 21)}</span><span>${h(label)}<b>${num(n)}</b></span>${icon("arrow-up-right", 16)}</button>`;
 }
 function home() {
+  if (!p.items.length)
+    return (
+      heading(
+        h(p.name),
+        "Proyek ini masih dalam tahap persiapan.",
+        button("go:protocol", "Buka protokol", "notebook-pen", "primary"),
+      ) +
+      panel(
+        "Rencana review",
+        `<div class="pad"><p class="preserve">${h(p.question || "Tentukan pertanyaan, aspek, dan kriteria telaah.")}</p><div class="row wrap">${button("go:codes", "Klasifikasi", "tags")}${button("go:outputs", "Rencana analisis", "chart-column")}</div></div>`,
+      ) +
+      panel(
+        "Identifikasi artikel",
+        `<div class="pad"><p>Jika pencarian sudah berjalan, periksa rekaman di datasheet.</p><div class="row wrap">${button("go:query", "Strategi pencarian", "search")}${button("go:sheet", "Datasheet artikel", "database")}${button("import", "Impor artikel", "plus")}</div></div>`,
+      )
+    );
   const total = raw().length,
     n = p.items.length;
   return `<div class="heading banner"><div><div class="eyebrow">SYSTEMATIC LITERATURE REVIEW ${p.demo ? pill("Data simulasi", "gold") : ""}</div><h1>${h(p.name)}</h1></div>${button("import", "Impor artikel", "plus", "primary")}</div>
@@ -7713,6 +9001,10 @@ function refreshLibrary() {
             r.journal,
             r.affiliation,
             r.country,
+            r.firstCountry,
+            r.firstAffiliation,
+            r.firstAuthor,
+            r.publisher,
             r.keywords,
             "#" + a.id,
           ]
@@ -7869,7 +9161,7 @@ function codes() {
     heading(
       "Klasifikasi",
       "Pisahkan dimensi yang berbeda. Satu artikel bisa memiliki beberapa kategori dalam satu atau beberapa dimensi.",
-      `<div class="row wrap">${button("cat", "Tambah kategori", "plus")}${button("go:query", "Susun kueri", "search", "primary")}</div>`,
+      `<div class="row wrap">${button("cat", "Tambah kategori", "plus")}${button("go:outputs", "Rencana analisis", "chart-column", "primary")}</div>`,
     ) +
     (dimensions()
       .map((dim) =>
@@ -7892,7 +9184,7 @@ function codes() {
       empty("Tambahkan kategori beserta definisi operasional dan landasannya."))
   );
 }
-function analysis() {
+function frequencyAnalysis() {
   const inc = articles(),
     used = inc.filter((a) => a.codes.length),
     dims = dimensions();
@@ -7972,6 +9264,7 @@ function article(a) {
     "Tinjau artikel",
     `<div><h3>${h(r.title)}</h3><p>${h([r.author, r.year, r.doi].filter(Boolean).join(" · "))}</p>${refLinks(r)}<small>${h([r.journal, r.volume, r.issue, r.pages].filter(Boolean).join(" · "))}</small>${r.abstract ? `<details><summary>Abstrak</summary><p>${h(r.abstract)}</p></details>` : ""}<details><summary>Rekaman sumber (${a.rows.length})</summary>${details(a)}</details></div>
  <label class="check"><input type="checkbox" name="seed" ${a.seed ? "checked" : ""}> Artikel acuan untuk uji pencarian</label>
+ ${countryField(a)}
  ${stageLinks(a)}
  <div id="coding" ${a.status === 1 ? "" : "hidden"}>${
    dimensions()
@@ -7988,7 +9281,7 @@ function article(a) {
      .join("") || "<p>Tambahkan kategori di menu Klasifikasi.</p>"
  }${field("Bukti dan lokasi kutipan", "note", a.note, 'placeholder="Wajib untuk coding"', true)}</div>`,
     "decision",
-    Sel.eligible(a) ? "Simpan coding" : "Simpan acuan",
+    Sel.eligible(a) ? "Simpan coding" : "Simpan artikel",
   );
 }
 function pair(id) {
@@ -8037,6 +9330,7 @@ function drill(label, test) {
   go("library", { label, test });
 }
 function action(s) {
+  if (s.startsWith("chart-")) return chartAction(s);
   if (welcomeAction(s)) return;
   if (s.startsWith("sel-"))
     return stageAction(s).catch((err) => {
@@ -8158,6 +9452,15 @@ function action(s) {
             legacy: b.legacy,
           },
         ];
+        if (
+          a.verifiedCountry &&
+          b.verifiedCountry &&
+          a.verifiedCountry !== b.verifiedCountry
+        ) {
+          a.verifiedCountry = "";
+          a.countryConflict = true;
+        } else if (!a.verifiedCountry && b.verifiedCountry)
+          a.verifiedCountry = b.verifiedCountry;
         a.rows.push(...b.rows);
         a.seed = !!(a.seed || b.seed);
         p.items = p.items.filter((i) => i !== b);
@@ -8266,6 +9569,7 @@ function action(s) {
           ...SK.toCSV(i.rows[0]),
           "Semua database": E.sources(i).join(" | "),
           Status: names[i.status],
+          "Negara untuk analisis": I.authorCountry(i),
           ...decisionRow(i),
           Kategori: cats(i)
             .map((c) => c.dim + " / " + c.name)
@@ -8290,7 +9594,7 @@ function action(s) {
     case "help":
       modal(
         "Panduan singkat",
-        `<div class="guide"><h3>1. Mulai dari proyek baru</h3><p>Pilih Mulai review, tulis tema, lalu diskusikan fokus. Pilih aspek utama dan tambahkan pendamping bila perlu. Sunting pertanyaan serta kriteria telaah. Untuk proyek lama, buka Protokol review → Diskusikan aspek. Periksa sumber dan centang kategori yang sesuai. Lengkapi protokol dan buat daftar alasan eksklusi sebelum menyusun kueri.</p><h3>2. Uji strategi</h3><p>Impor artikel acuan terpisah melalui Strategi pencarian agar tidak masuk hitungan pustaka. Uji istilah. Pilih OpenAlex atau Crossref dan tekan Cari semua artikel. Buka Datasheet artikel untuk meninjau progres dan DOI. Untuk sumber lain salin kueri dan jalankan di situs masing-masing. Unduh CSV lengkap atau pilih hanya rekaman dengan DOI.</p><h3>3. Impor dan verifikasi</h3><p>Impor CSV, TSV atau RIS, atau tambah artikel manual di Irisan &amp; duplikat. Hindari memasukkan dua kali rekaman yang sama. Tinjau kandidat duplikat, lalu periksa artikel satu per satu.</p><h3>4. Klasifikasi dan analisis</h3><p>Lakukan skrining metadata, catat perolehan naskah, lalu periksa full text. Buka Laporan PRISMA. Di Siap direview pilih artikel, tandai kategori dan catat bukti. Klik grafik atau angka analisis untuk meninjau daftar artikel.</p><h3>5. Cadangkan data</h3><p>Data berada di browser dan bisa hilang saat data situs dihapus. Ekspor JSON secara rutin. Hindari data sensitif dan publikasi berkas riset di repo.</p>${button("new", "Buat proyek", "plus", "primary")}</div>`,
+        `<div class="guide"><h3>1. Mulai dari proyek baru</h3><p>Pilih Mulai review, tulis tema, lalu diskusikan fokus. Pilih aspek utama dan tambahkan pendamping bila perlu. Sunting pertanyaan dan kriteria telaah. Di akhir perencanaan, pilih grafik di Rencana analisis. Kamu dapat memakai nama aspek dan tahun, negara, jurnal, penerbit, atau kata kunci sebagai variabel. Lihat hasil di Analisis setelah seleksi. Untuk proyek lama, buka Protokol review → Diskusikan aspek. Periksa sumber dan centang kategori yang sesuai. Lengkapi protokol dan buat daftar alasan eksklusi sebelum menyusun kueri.</p><h3>2. Uji strategi</h3><p>Impor artikel acuan terpisah melalui Strategi pencarian agar tidak masuk hitungan pustaka. Uji istilah. Pilih OpenAlex atau Crossref dan tekan Cari semua artikel. Buka Datasheet artikel untuk meninjau progres dan DOI. Untuk sumber lain salin kueri dan jalankan di situs masing-masing. Unduh CSV lengkap atau pilih hanya rekaman dengan DOI.</p><h3>3. Impor dan verifikasi</h3><p>Impor CSV, TSV atau RIS, atau tambah artikel manual di Irisan &amp; duplikat. Hindari memasukkan dua kali rekaman yang sama. Tinjau kandidat duplikat, lalu periksa artikel satu per satu.</p><h3>4. Klasifikasi dan analisis</h3><p>Lakukan skrining metadata, catat perolehan naskah, lalu periksa full text. Buka Laporan PRISMA. Di Siap direview pilih artikel, tandai kategori dan catat bukti. Klik grafik atau angka analisis untuk meninjau daftar artikel.</p><h3>5. Cadangkan data</h3><p>Data berada di browser dan bisa hilang saat data situs dihapus. Ekspor JSON secara rutin. Hindari data sensitif dan publikasi berkas riset di repo.</p>${button("new", "Buat proyek", "plus", "primary")}</div>`,
       );
       break;
   }
@@ -8461,12 +9765,16 @@ document.addEventListener("submit", async (event) => {
         if (Sel.eligible(a) && codes.length && !d.note)
           fail("Lengkapi bukti atau alasan keputusan.");
         Object.assign(a, {
+          verifiedCountry: d.verifiedCountry || "",
+          countryConflict: !!a.countryConflict && !d.verifiedCountry,
           codes,
           note: Sel.eligible(a) ? d.note : a.note,
           seed: !!d.seed,
         });
         done(
-          `#${a.id} ${a.rows[0].title} · ${names[a.status]} · ${cats(a)
+          `#${a.id} ${a.rows[0].title} · ${names[a.status]} · Negara afiliasi pertama · ${I.authorCountry(a)} · ${cats(
+            a,
+          )
             .map((c) => c.name)
             .join(", ")} · ${a.note}`,
         );
@@ -8485,6 +9793,15 @@ document.addEventListener("submit", async (event) => {
         d.dim =
           dimensions().find((s) => E.normalize(s) === E.normalize(d.dim)) ||
           d.dim;
+        if (
+          context &&
+          context.dim !== d.dim &&
+          !p.cats.some((c) => c !== context && c.dim === context.dim)
+        ) {
+          for (const s of p.plots || [])
+            for (const key of ["x", "y"])
+              if (s[key] === "dim:" + context.dim) s[key] = "dim:" + d.dim;
+        }
         if (context) Object.assign(context, d);
         else
           p.cats.push({
@@ -8581,8 +9898,16 @@ async function initialize() {
       return;
     }
   }
-  for (const q of workspace.projects) Sel.migrate(q);
-  save();
+  for (const q of workspace.projects) {
+    Sel.migrate(q);
+    if (q.demo)
+      for (const a of q.items)
+        if (a.simulated)
+          for (const r of a.rows)
+            if (r.batch === "Simulasi" && !r.journal && !r.publisher)
+              Object.assign(r, samplePublication(a.id - 1));
+  }
+  // Opening the landing page should not rewrite a project open in a different tab.
   render();
 }
 initialize();
